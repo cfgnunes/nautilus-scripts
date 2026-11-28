@@ -617,38 +617,31 @@ _run_in_sandbox() {
 # Function: _parse_parameters
 #
 # Description:
-#   Assigns variables from a string of 'name=value' pairs, without 'eval'.
+#   Assigns variables from a string of 'name=value' pairs.
 #   Use 'name+=value' to append. Pairs are separated by newlines or ';'.
 #
 # Parameters:
 #   $1 (parameters): The string with the assignments.
 _parse_parameters() {
-    local line=""
+    local parameters=${1:-}
     local name=""
     local operator=""
     local value=""
-    local re_assign='^\s*(\w+)(\+?)=(.*[^[:space:];])?[[:space:];]*$'
 
-    # The 'sed' puts each assignment on its own line ('a=1; b=2').
-    while IFS= read -r line; do
-        [[ "$line" =~ $re_assign ]] || continue
-        name=${BASH_REMATCH[1]}
-        operator=${BASH_REMATCH[2]}
-        value=${BASH_REMATCH[3]}
-
-        # Remove one pair of matching outer quotes.
-        if [[ "$value" =~ ^(\'.*\'|\".*\")$ ]]; then
-            value=${value:1:-1}
-        fi
-
+    # The 'sed' prints each assignment as a 'name|operator|value' line.
+    while IFS='|' read -r name operator value; do
         # Append the new value to the existing variable if the operator is '+'.
-        if [[ -n "$operator" ]]; then
-            value="${!name:-}$value"
-        fi
-
-        # Assign the value to the variable using 'printf -v' to avoid 'eval'.
+        [[ -n "$operator" ]] && value="${!name:-}$value"
+        # Assign the value using 'printf -v' to avoid 'eval'.
         printf -v "$name" '%s' "$value"
-    done < <(sed -E 's/;\s*(\w+\+?=)/\n\1/g' <<<"${1:-}")
+    done < <(
+        # Put each assignment on its own line ('a=1; b=2').
+        sed -E 's/;\s*(\w+\+?=)/\n\1/g' <<<"$parameters" |
+            # Trim, remove outer quotes and print only 'name|operator|value'.
+            sed -E -n 's/^\s+//; s/(\s|;)+$//
+                s/^(\w+\+?=)(["'\''])(.*)\2$/\1\3/
+                s/^(\w+)(\+?)=/\1|\2|/p'
+    )
 }
 
 # -----------------------------------------------------------------------------
