@@ -3183,9 +3183,11 @@ _get_max_procs() {
 #   This function unset global variables that may have been set by different
 #   file managers (Nautilus, Nemo, Caja) during script execution.
 _unset_global_variables_file_manager() {
-    local -a vars=()
-    IFS=$'\n' read -r -d '' -a vars < <(compgen -v -X '!*_SCRIPT_*') || true
-    unset "${vars[@]}"
+    local var=""
+
+    while IFS= read -r var; do
+        unset "$var" 2>/dev/null || true
+    done < <(compgen -v -X '!*_SCRIPT_*')
 }
 
 # Function: _xdg_get_default_app
