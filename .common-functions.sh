@@ -3961,6 +3961,7 @@ _open_items_locations() {
 
     local file_manager=""
     file_manager=$(_get_available_file_manager)
+    [[ -z "$file_manager" ]] && return 1
 
     local working_dir=""
     working_dir=$(_get_working_directory)
