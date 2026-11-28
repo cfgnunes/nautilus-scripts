@@ -22,9 +22,11 @@ _close_file_manager_pcmanfm() {
         if [[ "${XDG_CURRENT_DESKTOP,,}" == *"lxde"* ||
             "${XDG_CURRENT_DESKTOP,,}" == *"lxqt"* ]]; then
             session_cmd=$(pgrep -a -x "$file_manager" |
-                grep -o -P -m1 "[0-9]+\s*\K.*")
+                grep -o -P "[0-9]+\s*\K.*" | grep -m1 "desktop")
             # Kill all existing PCManFM processes.
             killall "$file_manager" &>/dev/null
+            # Give some time to terminate before restarting.
+            sleep 1
             if [[ -n "$session_cmd" ]]; then
                 # Split the list into an array.
                 local -a session_args=()
