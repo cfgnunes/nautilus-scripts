@@ -55,6 +55,7 @@ _open_app() {
         "kate"              # KDE default.
         "xed"               # Cinnamon/MATE default.
         "mousepad"          # XFCE default.
+        "featherpad"        # LXQt default.
     )
     available_app=$(_get_available_app "apps")
 
@@ -62,7 +63,11 @@ _open_app() {
         available_app=$(_xdg_get_default_app "text/plain")
     fi
 
-    "$available_app" -- "${input_files[@]}" &
+    if [[ "$available_app" == "featherpad" ]]; then
+        "$available_app" "${input_files[@]}" &
+    else
+        "$available_app" -- "${input_files[@]}" &
+    fi
 }
 
 _main "$@"
