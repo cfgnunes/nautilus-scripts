@@ -6,7 +6,7 @@
 # Author: Cristiano Fraga G. Nunes
 # Repository: https://github.com/cfgnunes/nautilus-scripts
 # License: MIT License
-# Version: 34
+# Version: 34.0.1
 # =============================================================================
 
 # shellcheck disable=SC2001
