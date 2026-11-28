@@ -2282,7 +2282,8 @@ _display_select_box_action() {
     local collapsed_list=""
     collapsed_list=$(_str_collapse_char "$list" "$ITEM_SEP")
     if [[ -n "$collapsed_list" ]]; then
-        items_count=$(printf "%s" "$collapsed_list" | tr -cd "$ITEM_SEP" | wc -c)
+        items_count=$(printf "%s" "$collapsed_list" |
+            tr -cd "$ITEM_SEP" | wc -c)
         ((items_count++))
     fi
 
@@ -4511,8 +4512,8 @@ _recent_scripts_add() {
         else
             links+=("$link")
         fi
-    done < <(find "$dir" -maxdepth 1 -type l \
-        -print0 2>/dev/null | LC_ALL=C.UTF-8 sort --zero-terminated --numeric-sort)
+    done < <(find "$dir" -maxdepth 1 -type l -print0 2>/dev/null |
+        LC_ALL=C.UTF-8 sort --zero-terminated --numeric-sort)
 
     # Process the links, keeping only the '$ACCESSED_RECENTLY_LINKS_TO_KEEP'
     # most recent.
