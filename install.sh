@@ -400,8 +400,17 @@ _bootstrap_repository() {
 
     _echo_info "Downloading the installer package..."
 
-    # Download and extract the HEAD of the branch.
-    local tarball_url="https://github.com/${repo_owner}/${repo_name}/archive/refs/heads/${branch}.tar.gz"
+    # Get the latest tag from the GitHub API.
+    local latest_tag=""
+    latest_tag=$(_get_latest_version_github)
+
+    # Only accept safe tag names, otherwise fall back to the branch.
+    local tarball_url=""
+    if [[ "$latest_tag" =~ ^[A-Za-z0-9._-]+$ ]]; then
+        tarball_url="https://github.com/${repo_owner}/${repo_name}/archive/refs/tags/${latest_tag}.tar.gz"
+    else
+        tarball_url="https://github.com/${repo_owner}/${repo_name}/archive/refs/heads/${branch}.tar.gz"
+    fi
     {
         if [[ "$downloader" == "curl" ]]; then
             curl -fsL "$tarball_url" | tar -xz -C "$TEMP_DIR"
@@ -431,6 +440,21 @@ _bootstrap_repository() {
     install_exit=$?
 
     return "$install_exit"
+}
+
+_get_latest_version_github() {
+    local owner="cfgnunes"
+    local name="nautilus-scripts"
+    local url="https://api.github.com/repos/${owner}/${name}/tags?per_page=1"
+    local output=""
+    local timeout_max=5
+
+    if _command_exists "curl"; then
+        output=$(curl -fsL --max-time "$timeout_max" "$url" 2>/dev/null)
+    elif _command_exists "wget"; then
+        output=$(wget -qO- --timeout="$timeout_max" "$url" 2>/dev/null)
+    fi
+    grep -o -m1 -P '"name":\s*"\K[^"]+' <<<"$output"
 }
 
 # -----------------------------------------------------------------------------
