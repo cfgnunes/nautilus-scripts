@@ -93,12 +93,8 @@ _main_task() {
         if [[ $(head -c 1 -- "$file" 2>/dev/null) == "-" ]]; then
             header=$(head -n 1 -- "$file" 2>/dev/null)
             header=${header%$'\r'}
-            if [[ "$header" == "-----BEGIN PGP SIGNATURE"* ]]; then
-                return 0
-            fi
-            if [[ "$header" == "-----BEGIN PGP "* ]]; then
-                return 1
-            fi
+            [[ "$header" == "-----BEGIN PGP SIGNATURE"* ]] && return 0
+            [[ "$header" == "-----BEGIN PGP "* ]] && return 1
         fi
 
         packets=$(LC_ALL=C.UTF-8 gpg --batch --yes --list-packets -- "$file" 2>/dev/null) || return 1

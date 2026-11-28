@@ -41,9 +41,7 @@ _main_task() {
     local file_encoding=""
     file_encoding=$(_get_file_encoding "$input_file")
 
-    if [[ -z "$file_encoding" || "$file_encoding" == "binary" ]]; then
-        return
-    fi
+    [[ -z "$file_encoding" || "$file_encoding" == "binary" ]] && return
 
     # Run the main process.
     std_output="$file_encoding$COL_SEP$input_file"

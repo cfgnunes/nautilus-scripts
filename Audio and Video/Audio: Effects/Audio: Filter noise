@@ -34,9 +34,7 @@ _main() {
 
 _download_model() {
     local msg=""
-    if [[ -s "$MODEL_FILE" ]]; then
-        return
-    fi
+    [[ -s "$MODEL_FILE" ]] && return
 
     mkdir -p "$INSTALL_DIR"
 

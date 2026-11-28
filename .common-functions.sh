@@ -882,9 +882,7 @@ _deps_get_dependency_value() {
 
     # If the key does not exist or has no associated values, return success
     # with empty output.
-    if [[ -z "$pairs" ]]; then
-        return 0
-    fi
+    [[ -z "$pairs" ]] && return 0
 
     # Replace newlines with '$ITEM_SEP' for iteration.
     pairs=$(tr "\n" "$ITEM_SEP" <<<"$pairs")
@@ -1290,9 +1288,7 @@ _download_file() {
     local output_file=$2
     local -a cmd_array=()
 
-    if [[ -z "$url" || -z "$output_file" ]]; then
-        return 1
-    fi
+    [[ -z "$url" || -z "$output_file" ]] && return 1
 
     local output_dir=""
     output_dir=$(dirname -- "$output_file")
@@ -1353,9 +1349,7 @@ _precompiled_resolve_url() {
     *) resolved_url="$spec" ;;
     esac
 
-    if [[ -z "$resolved_url" ]]; then
-        return 1
-    fi
+    [[ -z "$resolved_url" ]] && return 1
 
     printf "%s" "$resolved_url"
 }
@@ -1373,9 +1367,7 @@ _url_grep() {
     local regex=$2
     local -a cmd_array=()
 
-    if [[ -z "$url" || -z "$regex" ]]; then
-        return 1
-    fi
+    [[ -z "$url" || -z "$regex" ]] && return 1
 
     if _command_exists "curl"; then
         cmd_array=(curl --fail --silent --location)
@@ -1407,9 +1399,7 @@ _tarball_install_url() {
     local tarball_url=$3
     local tarball_file=""
 
-    if [[ -z "$base_dir" || -z "$output_dir" || -z "$tarball_url" ]]; then
-        return 1
-    fi
+    [[ -z "$base_dir" || -z "$output_dir" || -z "$tarball_url" ]] && return 1
 
     tarball_file=$(basename "$tarball_url")
 
@@ -1845,14 +1835,10 @@ _move_file() {
     local file_dst=$3
 
     # Ensure both source and destination are provided.
-    if [[ -z "$file_src" || -z "$file_dst" ]]; then
-        return 1
-    fi
+    [[ -z "$file_src" || -z "$file_dst" ]] && return 1
 
     # Abort if the source file does not exist.
-    if [[ ! -e "$file_src" ]]; then
-        return 1
-    fi
+    [[ ! -e "$file_src" ]] && return 1
 
     # Add the './' prefix in the path.
     if [[ ! "$file_src" == "/"* && ! "$file_src" == "./"* &&
@@ -1865,9 +1851,7 @@ _move_file() {
     fi
 
     # Skip moving if source and destination are the same file.
-    if [[ "$file_src" == "$file_dst" ]]; then
-        return 0
-    fi
+    [[ "$file_src" == "$file_dst" ]] && return 0
 
     # Case-only rename on case-insensitive filesystems (e.g. FAT32).
     # Skip when the exact destination name exists as its own directory
@@ -1914,9 +1898,7 @@ _move_file() {
         if [[ -e "$file_dst" ]]; then
             # Skip empty source files (0 bytes), considered invalid or
             # incomplete.
-            if [[ ! -s "$file_src" ]]; then
-                return 1
-            fi
+            [[ ! -s "$file_src" ]] && return 1
 
             # Skip if both files are identical to avoid unnecessary overwrite.
             if cmp --silent -- "$file_src" "$file_dst"; then
@@ -3158,9 +3140,7 @@ _is_file_manager_session() {
 #   0 (true): If is a GUI session.
 #   1 (false): If is not a GUI session.
 _is_gui_session() {
-    if [[ -n "${DISPLAY:-}" || -n "${WAYLAND_DISPLAY:-}" ]]; then
-        return 0
-    fi
+    [[ -n "${DISPLAY:-}" || -n "${WAYLAND_DISPLAY:-}" ]] && return 0
     return 1
 }
 
@@ -3177,17 +3157,13 @@ _is_qt_desktop() {
     local -a qt_desktops=("kde" "lxqt" "tde" "trinity" "razor" "lumina")
     local current_desktop=""
 
-    if [[ -z "${XDG_CURRENT_DESKTOP:-}" ]]; then
-        return 1
-    fi
+    [[ -z "${XDG_CURRENT_DESKTOP:-}" ]] && return 1
 
     current_desktop=${XDG_CURRENT_DESKTOP,,}
 
     local qt_desktop=""
     for qt_desktop in "${qt_desktops[@]}"; do
-        if [[ "$current_desktop" == *"$qt_desktop"* ]]; then
-            return 0
-        fi
+        [[ "$current_desktop" == *"$qt_desktop"* ]] && return 0
     done
 
     return 1
@@ -3238,9 +3214,7 @@ _xdg_get_default_app() {
     # Get '.desktop' file from XDG MIME database.
     desktop_file=$(xdg-mime query default "$mime" 2>/dev/null)
     if [[ -z "$desktop_file" ]]; then
-        if [[ "$quiet" == "true" ]]; then
-            return 1
-        fi
+        [[ "$quiet" == "true" ]] && return 1
         msg="$(_i18n 'No default application is set for the type:')"
         _display_error_box "$msg '$mime'!"
         _exit_script
@@ -3273,9 +3247,7 @@ _xdg_get_default_app() {
     done
 
     if [[ -z "$default_app" ]]; then
-        if [[ "$quiet" == "true" ]]; then
-            return 1
-        fi
+        [[ "$quiet" == "true" ]] && return 1
         msg="$(_i18n 'Could not find an application for the MIME type:')"
         _display_error_box "$msg '$mime'!"
         _exit_script
@@ -4057,9 +4029,7 @@ _get_file_encoding() {
     std_output=$(LC_ALL=C.UTF-8 file --dereference --brief --mime-encoding \
         -- "$filename" 2>/dev/null)
 
-    if [[ "$std_output" == "cannot"* ]]; then
-        return
-    fi
+    [[ "$std_output" == "cannot"* ]] && return
 
     printf "%s" "$std_output"
 }
@@ -4078,9 +4048,7 @@ _get_file_mime() {
     std_output=$(LC_ALL=C.UTF-8 file --dereference --brief --mime-type \
         -- "$filename" 2>/dev/null)
 
-    if [[ "$std_output" == "cannot"* ]]; then
-        return
-    fi
+    [[ "$std_output" == "cannot"* ]] && return
 
     printf "%s" "$std_output"
 }
@@ -4119,9 +4087,7 @@ _storage_text_write() {
     local input_text=$1
     local temp_file=""
 
-    if [[ -z "$input_text" || "$input_text" == $'\n' ]]; then
-        return
-    fi
+    [[ -z "$input_text" || "$input_text" == $'\n' ]] && return
 
     # Save the text to be compiled into a single file.
     temp_file=$(mktemp --tmpdir="$TEMP_DIR_STORAGE_TEXT" 2>/dev/null) ||
@@ -4404,9 +4370,7 @@ _pkgx_in_sandbox() {
 #   corresponding '.po' translation file into the '$I18N_DATA' array.
 _i18n_initialize() {
     # LANG not set: nothing to load.
-    if [[ -z "${LANG:-}" ]]; then
-        return
-    fi
+    [[ -z "${LANG:-}" ]] && return
 
     local lang_full="${LANG%%.*}"      # e.g. 'pt_BR.UTF-8' to 'pt_BR'.
     local lang_base="${lang_full%%_*}" # e.g. 'pt_BR' to 'pt'.

@@ -46,9 +46,7 @@ _main_task() {
 
     # Run the main process.
     std_output=$(hexdump -v -e '/1 "%02X-" ' -- "$input_file")
-    if [[ -z "$std_output" ]]; then
-        return
-    fi
+    [[ -z "$std_output" ]] && return
 
     if [[ "$std_output" == *"0D-0A-"* ]]; then
         std_output="CRLF (Windows)"

@@ -87,9 +87,7 @@ _main_task() {
 _extract_git_urls() {
     local data=$1
 
-    if [[ -z "$data" ]]; then
-        return
-    fi
+    [[ -z "$data" ]] && return
 
     # Convert HTTPS to SSH form (URLs with credentials or a port are kept as is).
     data=$(sed -E 's#https://([^/@:]+)/([^/]+)/([^ ]+)#git@\1:\2/\3#g' <<<"$data")

@@ -31,9 +31,7 @@ _main_task() {
     filename=$(basename -- "$input_file")
 
     # Ignore files that already follow the expected timestamp prefix.
-    if [[ "$filename" == [0-9]???-??-??_??-??-??_* ]]; then
-        return
-    fi
+    [[ "$filename" == [0-9]???-??-??_??-??-??_* ]] && return
 
     # Extract the creation date from metadata (first match only).
     local date=""
@@ -42,9 +40,7 @@ _main_task() {
         "$input_file" 2>/dev/null | sed -n "1p" | sed "s|:|-|g; s| |_|g")
 
     # Abort if no creation date is available.
-    if [[ -z "$date" ]]; then
-        return
-    fi
+    [[ -z "$date" ]] && return
 
     # Run the main process.
     _move_file "skip" "$input_file" "$dir/${date}_$filename" || return 1

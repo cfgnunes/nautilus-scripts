@@ -34,9 +34,7 @@ _main_task() {
     # Run the main process.
     std_output=$(file --brief --no-pad -- "$input_file")
 
-    if [[ -z "$std_output" ]]; then
-        return
-    fi
+    [[ -z "$std_output" ]] && return
 
     _storage_text_write "$std_output: \"$(_text_remove_pwd "$input_file")\""
 }

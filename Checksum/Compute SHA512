@@ -34,9 +34,7 @@ _main_task() {
 
     # Run the main process.
     std_output=$(sha512sum -- "$input_file" 2>/dev/null)
-    if [[ -z "$std_output" ]]; then
-        return
-    fi
+    [[ -z "$std_output" ]] && return
 
     std_output=$(_text_remove_pwd "$std_output")
 

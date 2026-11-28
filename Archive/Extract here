@@ -133,9 +133,7 @@ _get_dependencies() {
     command=$(_get_command "$input_file" "available")
 
     # If there is an available command, skip the dependency.
-    if [[ -n "$command" ]]; then
-        return
-    fi
+    [[ -n "$command" ]] && return
 
     command=$(_get_command "$input_file" "default")
 

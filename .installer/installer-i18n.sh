@@ -30,9 +30,7 @@ _i18n_get_translation() {
 
 _i18n_initialize() {
     # LANG not set: nothing to load
-    if [[ -z "${LANG:-}" ]]; then
-        return
-    fi
+    [[ -z "${LANG:-}" ]] && return
 
     local lang_full="${LANG%%.*}"      # e.g. 'pt_BR.UTF-8' to 'pt_BR'.
     local lang_base="${lang_full%%_*}" # e.g. 'pt_BR' to 'pt'.

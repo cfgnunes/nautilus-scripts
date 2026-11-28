@@ -104,9 +104,7 @@ _extract_urls() {
         re_plain="(?<![@\w.-])[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$re_port_path"
     fi
 
-    if [[ -z "$data" ]]; then
-        return
-    fi
+    [[ -z "$data" ]] && return
 
     data=$(grep --only-matching --perl-regexp \
         "($re_ip$re_port_path|$re_domain$re_port_path|$re_plain)" <<<"$data" |

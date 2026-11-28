@@ -443,9 +443,7 @@ _echo() {
         _log "[MSG] $message"
     fi
 
-    if [[ "$OPT_QUIET_INSTALL" == "true" ]]; then
-        return
-    fi
+    [[ "$OPT_QUIET_INSTALL" == "true" ]] && return
 
     echo "$message"
 }
@@ -454,9 +452,7 @@ _echo_info() {
     local message=$1
     _log "[MSG] $message"
 
-    if [[ "$OPT_QUIET_INSTALL" == "true" ]]; then
-        return
-    fi
+    [[ "$OPT_QUIET_INSTALL" == "true" ]] && return
 
     local msg_info="[\033[0;32m INFO \033[0m]"
     echo -e "$msg_info $message"
