@@ -15,7 +15,8 @@ _close_file_manager_caja() {
         if [[ "${XDG_CURRENT_DESKTOP,,}" == *"mate"* ]]; then
             # Close Caja.
             caja -q &>/dev/null
-            nohup caja --force-desktop --no-default-window &>/dev/null &
+            (cd "$HOME" &&
+                nohup caja --force-desktop --no-default-window &>/dev/null &)
         fi
     fi
 }

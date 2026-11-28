@@ -30,10 +30,10 @@ _close_file_manager_pcmanfm() {
                 local -a session_args=()
                 IFS=" " read -r -a session_args <<<"$session_cmd"
 
-                nohup "${session_args[@]}" &>/dev/null &
+                (cd "$HOME" && nohup "${session_args[@]}" &>/dev/null &)
             else
                 # Fallback: start PCManFM with default settings.
-                nohup "$file_manager" --desktop &>/dev/null &
+                (cd "$HOME" && nohup "$file_manager" --desktop &>/dev/null &)
             fi
         fi
     fi
