@@ -212,7 +212,7 @@ _get_command() {
         ["xar"]="bsdtar"
         ["xz"]="xz 7za"
         ["z"]="gzip"
-        ["zip"]="7za bsdtar"
+        ["zip"]="7za bsdtar unzip"
         ["zpaq"]="zpaq"
         ["zstd"]="zstd"
     )
@@ -747,6 +747,15 @@ _run_command() {
     "unsquashfs")
         std_output=$(__sandbox unsquashfs "$input_file" 2>&1)
         exit_code=$?
+        ;;
+    "unzip")
+        std_output=$(__sandbox unzip -P "$TASK_PASSWORD" -- "$input_file" 2>&1)
+        exit_code=$?
+        if ((exit_code != 0)) && grep --quiet --ignore-case "incorrect password" <<<"$std_output"; then
+            __get_password || return 1
+            std_output=$(__sandbox unzip -P "$password" -- "$input_file" 2>&1)
+            exit_code=$?
+        fi
         ;;
     "xorriso")
         std_output=$(__sandbox xorriso -osirrox on -indev "$input_file" -- -extract / . -rollback_end 2>&1)
