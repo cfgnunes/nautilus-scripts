@@ -20,12 +20,6 @@ _check_dependencies() {
         is_termux="true"
     fi
 
-    # Skip Bubblewrap installation on Termux.
-    if [[ "$is_termux" == "false" ]]; then
-        # Bubblewrap is used for running commands inside a sandbox.
-        _command_exists "bwrap" || packages+="bubblewrap "
-    fi
-
     # HACK: Workaround for Termux (Android).
     # Check if the 'file' command is available and functional. Some minimal
     # GNU/Linux distributions (such as Termux) may have a non-functional 'file'
