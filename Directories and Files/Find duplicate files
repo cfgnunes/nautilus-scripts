@@ -21,7 +21,7 @@ _main() {
     temp_file=$(_make_temp_file)
 
     # Run the main process.
-    # NOTE: The 'rdfind' does not support '--' in the command line.
+    # NOTE: 'rdfind' does not support '--' in the command line.
     _run_in_sandbox "" "false" \
         rdfind -dryrun true -removeidentinode false -outputname \
         "$temp_file" "${input_files[@]}" &>/dev/null

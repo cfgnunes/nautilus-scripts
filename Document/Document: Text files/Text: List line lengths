@@ -42,7 +42,7 @@ _main_task() {
     local std_output=""
 
     # Run the main process.
-    # NOTE: Read the file from stdin, because 'wc' quotes some file names.
+    # NOTE: 'wc' reads the file from stdin to avoid quoting the file names.
     std_output=$(wc --max-line-length <"$input_file" 2>/dev/null)
     std_output=${std_output// /}
     [[ -n "$std_output" ]] || return

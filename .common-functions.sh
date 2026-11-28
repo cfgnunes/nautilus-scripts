@@ -108,9 +108,9 @@ INPUT_FILES=$*
 # i18n initialization by '_i18n_initialize'.
 declare -A I18N_DATA=()
 
-# FIXME: The associative array 'I18N_DATA' is not exported to child processes.
-# Flag present only in this process. Parallel tasks use the '_i18n' function
-# without the associative array, and must not index it.
+# HACK: Bash cannot export associative arrays to child processes.
+# The 'I18N_DATA' is only available in this process. The 'I18N_READY' flag
+# allows '_i18n' to detect whether the array is accessible.
 I18N_READY=1
 
 # Flag indicating whether the sandbox (Bubblewrap) is available for use.

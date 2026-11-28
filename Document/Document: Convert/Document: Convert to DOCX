@@ -108,7 +108,7 @@ _run_command() {
         temp_dir=$(_make_temp_dir)
 
         # NOTE: LibreOffice does not support '--' in the command line.
-        # NOTE: LibreOffice does not support defining the output file manually.
+        # Also, it does not support defining the output file manually.
         std_output=$(libreoffice \
             --headless \
             --convert-to "$output_format" \

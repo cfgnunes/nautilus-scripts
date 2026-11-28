@@ -36,7 +36,7 @@ _main_task() {
         exiftool -preserve -ignoreMinorErrors -all= -out "$output_file" "$input_file" 2>&1)
     _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
 
-    # NOTE: ExifTool appends an incremental update, so the old metadata remains
+    # NOTE: 'exiftool' appends an incremental update, so the old metadata remains
     # in the file. Rewriting the file with qpdf discards it.
     std_output=$(_run_in_sandbox "$output_dir" "false" \
         qpdf --stream-data=compress --linearize --replace-input "$output_file" 2>&1)

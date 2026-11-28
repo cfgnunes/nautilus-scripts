@@ -49,7 +49,7 @@ _main_task() {
     local str_low="🔴 __MSG_Low__"
     local status=$str_low
 
-    # NOTE: The 'sinc' filter fails when the band is not below the Nyquist
+    # NOTE: 'sinc' filter fails when the band is not below the Nyquist
     # frequency, and rates up to 40 kHz cannot contain the 19k-20k band.
     local sample_rate=""
     sample_rate=$(_run_in_sandbox "$output_dir" "false" \

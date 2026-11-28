@@ -33,7 +33,7 @@ _main_task() {
         "par_extension_opt=preserve; par_suffix='($pages pages, landscape)'")
 
     # Run the main process.
-    # NOTE: The 'pdfcpu' does not support '--' in the command line.
+    # NOTE: 'pdfcpu' does not support '--' in the command line.
     std_output=$(_run_in_sandbox "$output_dir" "false" \
         pdfcpu nup form:A4L,border:off,margin:0 "$output_file" \
         "$pages" "$input_file" 2>&1)

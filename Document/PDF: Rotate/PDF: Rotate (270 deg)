@@ -33,7 +33,7 @@ _main_task() {
         "par_extension_opt=preserve; par_suffix='($value deg)'")
 
     # Run the main process.
-    # NOTE: The 'qpdf' (< 10.6.2) do not support '--' in the command line.
+    # NOTE: 'qpdf' (< 10.6.2) do not support '--' in the command line.
     std_output=$(_run_in_sandbox "$output_dir" "false" \
         qpdf --rotate=+"$value":1-z "$input_file" "$output_file" 2>&1)
     # NOTE: 'qpdf' exits with 3 when it only emitted warnings (output is written).

@@ -33,7 +33,7 @@ _main_task() {
     temp_file1=$(_make_temp_file)
     temp_file2=$(_make_temp_file)
 
-    # NOTE: Sometimes 'file' command returns 'us-ascii' for 'utf-8' files.
+    # NOTE: 'file' sometimes returns 'us-ascii' for 'utf-8' files.
     local input_encoding=""
     input_encoding=$(_get_file_encoding "$input_file")
     [[ -z "$input_encoding" || "$input_encoding" == "binary" ]] && return
