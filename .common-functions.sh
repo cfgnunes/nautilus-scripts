@@ -1950,10 +1950,8 @@ _get_working_directory() {
 
     # Try to use the information provided by the file manager.
     local var=""
-    var=$(compgen -v | grep -m1 "_SCRIPT_CURRENT_URI$")
-    if [[ -n "$var" ]]; then
-        eval "working_dir=\$$var"
-    fi
+    var=$(compgen -v -X '!*_SCRIPT_CURRENT_URI' | head -n1)
+    [[ -n "$var" ]] && working_dir=${!var}
 
     case "$working_dir" in
     "file://"*)
@@ -3126,7 +3124,7 @@ _get_script_name() {
 #   0 (true): If running inside a file manager session.
 #   1 (false): If not running inside one of these file managers.
 _is_file_manager_session() {
-    compgen -v | grep --quiet -m1 "_SCRIPT_SELECTED_URIS$"
+    compgen -v -X '!*_SCRIPT_SELECTED_URIS' >/dev/null
 }
 
 # Function: _is_gui_session
@@ -3186,7 +3184,7 @@ _get_max_procs() {
 #   file managers (Nautilus, Nemo, Caja) during script execution.
 _unset_global_variables_file_manager() {
     local -a vars=()
-    IFS=$'\n' read -r -d '' -a vars < <(compgen -v | grep "_SCRIPT_") || true
+    IFS=$'\n' read -r -d '' -a vars < <(compgen -v -X '!*_SCRIPT_*') || true
     unset "${vars[@]}"
 }
 
