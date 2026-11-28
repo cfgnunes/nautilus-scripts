@@ -1879,7 +1879,7 @@ _move_file() {
         file_dst_id=$(stat -c "%d:%i" -- "$file_dst" 2>/dev/null)
         if [[ "$file_src_id" == "$file_dst_id" &&
             -z "$(find "$(dirname -- "$file_dst")" -maxdepth 1 \
-                -name "$(basename -- "$file_dst")" \
+                -name "$(basename -- "$file_dst" | sed 's/[][\*?]/\\&/g')" \
                 -print -quit 2>/dev/null)" ]]; then
             local temp_file=""
             temp_file=$(mktemp --tmpdir="$(dirname -- "$file_src")" \
@@ -4527,7 +4527,7 @@ _recent_scripts_add() {
     _directory_push "$dir" || return 1
 
     # Remove any existing links pointing to the same script.
-    find "$dir" -lname "$running_script" \
+    find "$dir" -lname "$(sed 's/[][\*?]/\\&/g' <<<"$running_script")" \
         -exec rm -f -- {} +
 
     # Create a new symbolic link with a ".00" prefix.
