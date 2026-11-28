@@ -1,4 +1,8 @@
-# This file defines standard code formatting rules.
+# -*- mode: ini -*-
+# =============================================================================
+# Description: This file contains EditorConfig settings for the project.
+# It defines coding style rules for different file types within the project.
+# =============================================================================
 
 root = true
 

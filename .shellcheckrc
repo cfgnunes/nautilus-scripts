@@ -1,3 +1,13 @@
+# -*- mode: ini -*-
+# =============================================================================
+# Description: This file contains ShellCheck directives for the project.
+# It specifies which ShellCheck warnings should be disabled.
+# =============================================================================
+
+# NOTE: Regarding SC2001, this project prefers 'sed' over Bash's built-in
+# string operations (e.g., ${var//pattern/replacement}) for large strings,
+# as Bash string operations can be significantly slower in such cases.
+
 # SC1091: Not following sourced files.
 # SC2034: Variables filled through namerefs (local -n) look unused.
 disable=SC1091,SC2034
