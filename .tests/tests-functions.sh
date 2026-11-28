@@ -33,6 +33,15 @@ readonly \
     _TEMP_FILE2_CONTENT \
     _TEMP_FILE3_CONTENT
 
+# Remove '_TEMP_DIR' on any exit, then run the cleanup defined in
+# '.common-functions.sh'.
+__cleanup_tests() {
+    rm -rf -- "$_TEMP_DIR"
+    _cleanup_on_exit
+}
+trap __cleanup_tests EXIT
+trap 'exit 130' INT TERM
+
 # -----------------------------------------------------------------------------
 # SECTION: Global variables
 # -----------------------------------------------------------------------------
