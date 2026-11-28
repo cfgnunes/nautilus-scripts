@@ -4255,8 +4255,8 @@ _text_remove_empty_lines() {
 # Function: _text_remove_pwd
 #
 # Description:
-#   This function replaces the current working directory path in a given string
-#   with a dot ('.') for brevity.
+#   This function removes every occurrence of the current working directory
+#   path from a given string, leaving the paths relative to it.
 #
 # Parameters:
 #   $1 (input_text): The input string that may contain the current
@@ -4265,7 +4265,7 @@ _text_remove_empty_lines() {
 # Example:
 #   - Input: "/home/user/project/file.txt" (assuming current directory is
 #     "/home/user/project")
-#   - Output: "./file.txt"
+#   - Output: "file.txt"
 _text_remove_pwd() {
     local input_text=$1
     local working_dir=""
@@ -4438,7 +4438,7 @@ _i18n_load_file() {
     local key=""
     local val=""
 
-    # Read line-by-line (handles multi-line strings).
+    # Read line-by-line (single-line values only).
     local line=""
     while IFS= read -r line || [[ -n "$line" ]]; do
         case "$line" in
