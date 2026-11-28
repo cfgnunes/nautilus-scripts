@@ -28,7 +28,7 @@ _main() {
     output_dir=$(_get_output_dir "par_use_same_dir=true")
 
     # Execute the function '_main_task' for each file in parallel.
-    readarray -d "$ITEM_SEP" -t url_items < <(_prepare_input "${input_files[@]}")
+    read -r -d "" -a url_items < <(_prepare_input "${input_files[@]}")
     _run_task_parallel "url_items" "$output_dir"
     _display_result_box "$output_dir"
 }

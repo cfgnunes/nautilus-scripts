@@ -1641,7 +1641,9 @@ _find_filtered_files() {
     fi
     find_args+=(-print0)
 
-    readarray -d "" -t ref_filtered_files < <(find "${find_args[@]}" 2>/dev/null)
+    read -r -d "" -a ref_filtered_files < <(
+        find "${find_args[@]}" 2>/dev/null | tr '\0' "$ITEM_SEP"
+    )
 }
 
 # Function: _get_dirname
@@ -2333,8 +2335,7 @@ _display_select_box_action() {
     # Open the selected items.
     if ((items_count > 0)) && [[ -n "$selected_items" ]]; then
         local -a selected_array=()
-        readarray -d "$ITEM_SEP" -t selected_array \
-            < <(printf "%s" "$selected_items")
+        read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
         case "$par_action" in
         "open_file")
             local item=""
@@ -3398,7 +3399,7 @@ _get_filenames_file_manager() {
     else
         input_items=$INPUT_FILES
     fi
-    readarray -d "$ITEM_SEP" -t raw_items < <(printf "%s" "$input_items")
+    read -r -d "" -a raw_items < <(printf "%s" "$input_items")
 
     local item=""
     for item in "${raw_items[@]}"; do
@@ -3493,8 +3494,7 @@ _get_files() {
 
         selected_items=$(_display_file_selection_box "$msg_select_type" "" \
             "par_multiple=true; par_select_type=$select_type")
-        readarray -d "$ITEM_SEP" -t ref_input_files \
-            < <(printf "%s" "$selected_items")
+        read -r -d "" -a ref_input_files < <(printf "%s" "$selected_items")
     fi
 
     local find_parameters=""
@@ -3563,9 +3563,10 @@ _get_files() {
 
     # Sort file list if requested.
     if [[ "$par_sort_list" == "true" ]] && ((${#ref_input_files[@]} > 0)); then
-        readarray -d "" -t ref_input_files < <(
+        read -r -d "" -a ref_input_files < <(
             printf "%s\0" "${ref_input_files[@]}" |
-                LC_ALL=C.UTF-8 sort --zero-terminated --version-sort
+                LC_ALL=C.UTF-8 sort --zero-terminated --version-sort |
+                tr '\0' "$ITEM_SEP"
         )
     fi
 
@@ -3697,7 +3698,7 @@ _validate_file_mime_parallel() {
 
     # Compile valid files in a single array. Each valid file is stored
     # followed by '$ITEM_SEP'.
-    readarray -d "$ITEM_SEP" -t ref_mime_files < <(_storage_text_read_all)
+    read -r -d "" -a ref_mime_files < <(_storage_text_read_all)
     _storage_text_clean
 }
 

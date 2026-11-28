@@ -63,10 +63,11 @@ _main_task() {
     # more reliable as reference images for comparison.
     __find_fps() {
         local -n _fps_array=$1
-        readarray -d "" -t _fps_array < <(
+        read -r -d "" -a _fps_array < <(
             find "$TEMP_DIR_TASK" -type f -name "$fp_file" \
                 -printf "%s %p\0" 2>/dev/null |
-                sort --zero-terminated -r -n | sed -z "s|^[0-9]* ||g"
+                sort --zero-terminated -r -n | sed -z "s|^[0-9]* ||g" |
+                tr '\0' "$ITEM_SEP"
         )
     }
 
@@ -99,7 +100,7 @@ _main_task() {
         _storage_text_clean
         std_output=$(_str_sort "$std_output" "$ITEM_SEP" "true")
         local -a similar_files=()
-        readarray -d "$ITEM_SEP" -t similar_files < <(printf "%s" "$std_output")
+        read -r -d "" -a similar_files < <(printf "%s" "$std_output")
         # Skip if less than two similar items.
         if ((${#similar_files[@]} < 2)); then
             continue

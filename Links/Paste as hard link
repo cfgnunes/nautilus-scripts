@@ -17,7 +17,7 @@ _main() {
     output_dir=$(_get_output_dir "par_use_same_dir=true")
 
     # Execute the function '_main_task' for each file in parallel.
-    readarray -d "$ITEM_SEP" -t uri_items < <(_get_uris)
+    read -r -d "" -a uri_items < <(_get_uris)
     _run_task_parallel "uri_items" "$output_dir"
     _display_result_box "$output_dir"
 }
