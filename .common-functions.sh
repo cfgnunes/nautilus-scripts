@@ -2235,8 +2235,8 @@ _display_list_box() {
     if ! _is_gui_session; then
         _display_list_box_terminal "$list"
     elif _command_exists "zenity" || _command_exists "yad"; then
-        _display_select_box_action "$list" \
-            "$par_columns" "$par_check_type" "$par_check_select" \
+        _display_select_box "$list" \
+            "$par_columns" "$par_check_type" "$par_check_select" "" \
             "$par_item_name" "$par_action" "$par_resolve_links"
     elif _command_exists "xmessage"; then
         _display_list_box_xmessage "$list" "$par_columns"
@@ -2255,84 +2255,22 @@ _display_list_box_terminal() {
     fi
 }
 
-_display_select_box_action() {
-    local list=$1
-    local par_columns=$2
-    local par_check_type=$3
-    local par_check_select=$4
-    local par_item_name=$5
-    local par_action=$6
-    local par_resolve_links=$7
-    local columns_count=0
-    local items_count=0
-    local selected_items=""
-    local header_label=""
-
-    [[ -z "$par_item_name" ]] && par_item_name=$(_i18n 'items')
-
-    list=$(_str_collapse_char "$list" "$ITEM_SEP")
-    if [[ -n "$list" ]]; then
-        items_count=$(printf "%s" "$list" | tr -cd "$ITEM_SEP" | wc -c)
-        ((items_count++))
-    fi
-
-    local total_msg=""
-    total_msg="$(_i18n 'Total:')"
-
-    # Set the selection list based on the action and item count.
-    if ((items_count > 0)); then
-        local msg=""
-        case "$par_action" in
-        "open_file")
-            msg="$(_i18n 'Select the ones to open:')"
-            ;;
-        "open_location")
-            msg="$(_i18n 'Select the ones to show in the file manager:')"
-            ;;
-        "open_url")
-            msg="$(_i18n 'Select the ones to open in the web browser:')"
-            ;;
-        "delete_item")
-            msg="$(_i18n 'Select the ones to delete:')"
-            ;;
-        esac
-        header_label="$total_msg $items_count $par_item_name. $msg"
-    else
-        header_label="$total_msg $items_count $par_item_name."
-    fi
-
-    selected_items=$(_display_select_box "$list" "$par_columns" \
-        "$par_check_type" "$par_check_select" "$header_label")
-
-    # Open the selected items.
-    if ((items_count > 0)) && [[ -n "$selected_items" ]]; then
-        local -a selected_array=()
-        read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
-        case "$par_action" in
-        "open_file")
-            local item=""
-            for item in "${selected_array[@]}"; do
-                xdg-open "$item" &>/dev/null &
-            done
-            ;;
-        "open_location")
-            _open_items_locations "selected_array" "$par_resolve_links"
-            ;;
-        "open_url") _open_urls "selected_array" ;;
-        "delete_item") _delete_items "selected_array" ;;
-        esac
-    fi
-}
-
 _display_select_box() {
     local list=$1
     local par_columns=$2
     local par_check_type=$3
     local par_check_select=$4
-    local header_label=$5
+    local header_label=${5:-}
+    local par_item_name=${6:-}
+    local par_action=${7:-}
+    local par_resolve_links=${8:-}
     local columns_count=0
     local items_count=0
     local selected_items=""
+
+    [[ -z "$par_item_name" ]] && par_item_name=$(_i18n 'items')
+
+    list=$(_str_collapse_char "$list" "$ITEM_SEP")
 
     if [[ -z "$par_columns" ]]; then
         par_columns="--column="
@@ -2341,6 +2279,32 @@ _display_select_box() {
     if [[ -n "$list" ]]; then
         items_count=$(printf "%s" "$list" | tr -cd "$ITEM_SEP" | wc -c)
         ((items_count++))
+    fi
+
+    # Build the header label if none was given.
+    if [[ -z "$header_label" ]]; then
+        local total_msg=""
+        total_msg="$(_i18n 'Total:')"
+        if ((items_count > 0)); then
+            local msg=""
+            case "$par_action" in
+            "open_file")
+                msg="$(_i18n 'Select the ones to open:')"
+                ;;
+            "open_location")
+                msg="$(_i18n 'Select the ones to show in the file manager:')"
+                ;;
+            "open_url")
+                msg="$(_i18n 'Select the ones to open in the web browser:')"
+                ;;
+            "delete_item")
+                msg="$(_i18n 'Select the ones to delete:')"
+                ;;
+            esac
+            header_label="$total_msg $items_count $par_item_name. $msg"
+        else
+            header_label="$total_msg $items_count $par_item_name."
+        fi
     fi
 
     # Add the selection column (if any) and define the selection state of the
@@ -2431,7 +2395,6 @@ _display_select_box() {
                 --rest="$TEMP_DIR/list.txt" \
                 "${columns_array[@]}" 2>/dev/null) || _exit_script
         fi
-
     else
         # Default strategy for '--list'. Pass '$cells' directly as
         # arguments. This strategy is very fast.
@@ -2472,6 +2435,27 @@ _display_select_box() {
         selected_items=$(_str_collapse_char "$selected_items" "$ITEM_SEP")
     fi
     selected_items=$(printf "%s" "$selected_items" | tr "$nl_mark" "\n")
+
+    # Run the action on the selected items.
+    if [[ -n "$par_action" ]] && ((items_count > 0)) &&
+        [[ -n "$selected_items" ]]; then
+        local -a selected_array=()
+        read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
+        case "$par_action" in
+        "open_file")
+            local item=""
+            for item in "${selected_array[@]}"; do
+                xdg-open "$item" &>/dev/null &
+            done
+            ;;
+        "open_location")
+            _open_items_locations "selected_array" "$par_resolve_links"
+            ;;
+        "open_url") _open_urls "selected_array" ;;
+        "delete_item") _delete_items "selected_array" ;;
+        esac
+        return
+    fi
     printf "%s" "$selected_items"
 }
 
