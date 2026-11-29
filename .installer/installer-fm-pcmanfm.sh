@@ -14,7 +14,7 @@ _close_file_manager_pcmanfm() {
     local profile_name=""
     local desktop="${XDG_CURRENT_DESKTOP:-}"
 
-    # Reload the file manager in background to restore desktop session.
+    # Close PCManFM.
     killall "$file_manager" &>/dev/null
 
     # Only restart if running under LXDE or LXQT.

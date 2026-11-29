@@ -9,16 +9,17 @@
 # =============================================================================
 
 _close_file_manager_caja() {
-    # Reload the file manager in background to restore desktop session.
-    if [[ -n "${XDG_CURRENT_DESKTOP:-}" ]]; then
-        # Only restart if running under MATE.
-        if [[ "${XDG_CURRENT_DESKTOP,,}" == *"mate"* ]]; then
-            # Close Caja.
-            caja -q &>/dev/null
-            (cd "$HOME" &&
-                nohup caja --force-desktop --no-default-window &>/dev/null &)
-        fi
+    local desktop="${XDG_CURRENT_DESKTOP:-}"
+
+    # Close Caja.
+    caja -q &>/dev/null
+
+    # Only restart if running under MATE session.
+    if [[ "${desktop,,}" != *"mate"* ]]; then
+        return
     fi
+
+    (cd "$HOME" && nohup caja --force-desktop --no-default-window &>/dev/null &)
 }
 
 _install_accels_caja() {
