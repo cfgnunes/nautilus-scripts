@@ -2269,12 +2269,9 @@ _display_select_box_action() {
     local selected_items=""
     local header_label=""
 
-    # Count the rows (skip empty rows).
-    local collapsed_list=""
-    collapsed_list=$(_str_collapse_char "$list" "$ITEM_SEP")
-    if [[ -n "$collapsed_list" ]]; then
-        items_count=$(printf "%s" "$collapsed_list" |
-            tr -cd "$ITEM_SEP" | wc -c)
+    list=$(_str_collapse_char "$list" "$ITEM_SEP")
+    if [[ -n "$list" ]]; then
+        items_count=$(printf "%s" "$list" | tr -cd "$ITEM_SEP" | wc -c)
         ((items_count++))
     fi
 
@@ -2340,8 +2337,6 @@ _display_select_box() {
         par_columns="--column="
     fi
 
-    # Remove empty rows and count the remaining ones.
-    list=$(_str_collapse_char "$list" "$ITEM_SEP")
     if [[ -n "$list" ]]; then
         items_count=$(printf "%s" "$list" | tr -cd "$ITEM_SEP" | wc -c)
         ((items_count++))
@@ -4204,10 +4199,9 @@ _str_sort() {
     local unique_opt=""
     [[ "$unique" == "true" ]] && unique_opt="--unique"
 
-    input_str=$(printf "%s" "$input_str" | tr "$separator" "\0" |
+    printf "%s" "$input_str" | tr "$separator" "\0" |
         LC_ALL=C.UTF-8 sort --zero-terminated --version-sort $unique_opt |
-        tr "\0" "$separator")
-    _str_collapse_char "$input_str" "$separator"
+        head --bytes=-1 | tr "\0" "$separator"
 }
 
 # Function: _text_remove_empty_lines
