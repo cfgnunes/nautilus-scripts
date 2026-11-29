@@ -2904,10 +2904,9 @@ _wait_box_close() {
     rm -f -- "$TEMP_CONTROL_WAIT_BOX_DELAY"
     _wait_box_unlock
 
-    # Check if Zenity 'wait box' is open, (waiting for an input in the FIFO).
-    if pgrep -fl "$TEMP_CONTROL_WAIT_BOX_FIFO" &>/dev/null; then
-        # Close the Zenity using the FIFO.
-        printf "100\n" >"$TEMP_CONTROL_WAIT_BOX_FIFO"
+    # Close the Zenity 'wait box' (waiting for an input in the FIFO), if open.
+    if [[ -p "$TEMP_CONTROL_WAIT_BOX_FIFO" ]]; then
+        printf "100\n" 1<>"$TEMP_CONTROL_WAIT_BOX_FIFO"
     fi
 }
 
