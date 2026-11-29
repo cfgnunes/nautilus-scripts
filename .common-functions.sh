@@ -40,9 +40,9 @@ TEMP_DIR_TASK="$TEMP_DIR/task"
 
 # Temporary files.
 TEMP_CONTROL_BATCH_ENABLED="$TEMP_DIR/control_batch_enabled"
-TEMP_CONTROL_DISPLAY_LOCKED="$TEMP_DIR/control_display_locked"
 TEMP_CONTROL_WAIT_BOX_DELAY="$TEMP_DIR/control_wait_box_delay"
 TEMP_CONTROL_WAIT_BOX_FIFO="$TEMP_DIR/control_wait_box_fifo"
+TEMP_CONTROL_WAIT_BOX_LOCKED="$TEMP_DIR/control_wait_box_locked"
 TEMP_DATA_TEXT_BOX="$TEMP_DIR/data_text_box"
 
 # Directories for user-installed third-party software.
@@ -80,9 +80,9 @@ readonly \
     PKG_MANAGER_PRIORITY \
     PREFIX_ERROR_LOG_FILE \
     PREFIX_OUTPUT_DIR \
-    TEMP_CONTROL_DISPLAY_LOCKED \
     TEMP_CONTROL_WAIT_BOX_DELAY \
     TEMP_CONTROL_WAIT_BOX_FIFO \
+    TEMP_CONTROL_WAIT_BOX_LOCKED \
     TEMP_DATA_TEXT_BOX \
     TEMP_DIR \
     TEMP_DIR_FILENAME_LOCKS \
@@ -181,7 +181,7 @@ trap _cleanup_on_exit EXIT
 # Description:
 #   This function exits the script by terminating all processes.
 _exit_script() {
-    _close_wait_box
+    _wait_box_close
 
     # Lock the main temporary directory to prevent
     # any active process from writing to it.
@@ -383,7 +383,7 @@ _run_function_parallel() {
         INPUT_FILES \
         PKGX_AVAILABLE \
         SANDBOX_AVAILABLE \
-        TEMP_CONTROL_DISPLAY_LOCKED \
+        TEMP_CONTROL_WAIT_BOX_LOCKED \
         TEMP_DIR \
         TEMP_DATA_TEXT_BOX \
         TEMP_DIR_FILENAME_LOCKS \
@@ -402,8 +402,6 @@ _run_function_parallel() {
         _convert_text_to_delimited_string \
         _directory_pop \
         _directory_push \
-        _display_lock \
-        _display_unlock \
         _display_password_box \
         _exit_script \
         _get_dirname \
@@ -413,15 +411,15 @@ _run_function_parallel() {
         _get_filename_next_suffix \
         _get_max_procs \
         _get_output_filename \
-        _gio_translate_path \
-        _make_temp_dir \
-        _make_temp_dir_local \
-        _make_temp_file \
         _get_working_directory \
+        _gio_translate_path \
         _i18n \
         _is_directory_empty \
         _is_gui_session \
         _log_error \
+        _make_temp_dir \
+        _make_temp_dir_local \
+        _make_temp_file \
         _move_file \
         _parse_parameters \
         _run_in_sandbox \
@@ -430,7 +428,9 @@ _run_function_parallel() {
         _strip_filename_extension \
         _text_remove_empty_lines \
         _text_remove_pwd \
-        _text_uri_decode
+        _text_uri_decode \
+        _wait_box_lock \
+        _wait_box_unlock
 
     # Appends the item after the function name and the extra arguments.
     # shellcheck disable=SC2016
@@ -988,7 +988,7 @@ _deps_install_packages() {
 
     local msg=""
     msg="$(_i18n 'Installing the packages. Please wait...')"
-    _display_wait_box_message "$msg" "0"
+    _wait_box_display_message "$msg" "0"
 
     # Iterate over each detected package manager.
     for pkg_manager in "${!pkg_map[@]}"; do
@@ -1094,7 +1094,7 @@ _deps_install_packages() {
     done
 
     # Close the installation progress dialog.
-    _close_wait_box
+    _wait_box_close
 }
 
 # Function: _deps_installation_check
@@ -2053,7 +2053,7 @@ _display_file_selection_box() {
     [[ "$par_save" == "true" ]] && save_flag="--save"
     [[ -n "$par_filename" ]] && filename_flag="--filename=$par_filename"
 
-    _display_lock
+    _wait_box_lock
     if _command_exists "zenity"; then
         # FIXME: Zenity cannot select files and directories in the same dialog.
         # See: https://gitlab.gnome.org/GNOME/zenity/-/issues/116
@@ -2072,7 +2072,7 @@ _display_file_selection_box() {
             ${file_filter:+--file-filter="$file_filter"} \
             --separator="$ITEM_SEP" 2>/dev/null) || selection_status=$?
     fi
-    _display_unlock
+    _wait_box_unlock
 
     if [[ "$par_save" == "true" ]]; then
         if ((selection_status != 0)); then
@@ -2109,7 +2109,7 @@ _display_error_box() {
     local btn_ok=""
     btn_ok="$(_i18n 'OK')"
 
-    _display_lock
+    _wait_box_lock
     if ! _is_gui_session; then
         # For non-GUI sessions, simply print the message to the console.
         echo -e "$MSG_ERROR $message" >&2
@@ -2130,7 +2130,7 @@ _display_error_box() {
             -buttons "${btn_ok}:0" \
             "Error: $message" &>/dev/null
     fi
-    _display_unlock
+    _wait_box_unlock
 }
 
 # Function: _display_info_box
@@ -2150,7 +2150,7 @@ _display_info_box() {
     local btn_ok=""
     btn_ok="$(_i18n 'OK')"
 
-    _display_lock
+    _wait_box_lock
     if ! _is_gui_session; then
         # For non-GUI sessions, simply print the message to the console.
         echo -e "$MSG_INFO $message" >&2
@@ -2171,7 +2171,7 @@ _display_info_box() {
             -buttons "${btn_ok}:0" \
             "Info: $message" &>/dev/null
     fi
-    _display_unlock
+    _wait_box_unlock
 }
 
 # Function: _display_list_box
@@ -2228,7 +2228,7 @@ _display_list_box() {
     # Read the values from the '$parameters' variable.
     _parse_parameters "$parameters"
 
-    _close_wait_box
+    _wait_box_close
     _logs_consolidate ""
 
     if ! _is_gui_session; then
@@ -2408,7 +2408,7 @@ _display_select_box() {
     # Placeholder for '\n' in the cells. For handling filenames with newlines.
     local nl_mark=$'\x1e'
 
-    _display_lock
+    _wait_box_lock
     if ((msg_size > arg_max - safe_margin)); then
         cells=$(printf "%s" "$cells" | tr "\n$COL_SEP" "$nl_mark\n")
 
@@ -2463,7 +2463,7 @@ _display_select_box() {
             ) || _exit_script
         fi
     fi
-    _display_unlock
+    _wait_box_unlock
 
     # HACK: Workaround for YAD.
     # Its output appends an extra field separator at the end.
@@ -2489,13 +2489,13 @@ _display_list_box_xmessage() {
     list=$(tr "$ITEM_SEP$COL_SEP" "\n\t" <<<"$list")
     list="$par_columns"$'\n'$'\n'"$list"
 
-    _display_lock
+    _wait_box_lock
     printf "%s" "$list" >"$TEMP_DATA_TEXT_BOX"
     xmessage -title "$(_get_script_name)" \
         -buttons "${btn_ok}:0" \
         -file "$TEMP_DATA_TEXT_BOX" \
         &>/dev/null || _exit_script
-    _display_unlock
+    _wait_box_unlock
 }
 
 # Function: _display_input_text_box
@@ -2517,7 +2517,7 @@ _display_input_text_box() {
     local btn_cancel=""
     btn_cancel="$(_i18n 'Cancel')"
 
-    _display_lock
+    _wait_box_lock
     # Ask the user for the input.
     if ! _is_gui_session; then
         echo -e -n "$MSG_INFO $message " >&2
@@ -2536,7 +2536,7 @@ _display_input_text_box() {
             --entry ${default_value:+--entry-text="$default_value"} \
             2>/dev/null) || _exit_script
     fi
-    _display_unlock
+    _wait_box_unlock
 
     printf "%s" "$input"
 }
@@ -2565,7 +2565,7 @@ _display_password_box() {
     local btn_cancel=""
     btn_cancel="$(_i18n 'Cancel')"
 
-    _display_lock
+    _wait_box_lock
     # Ask the user for the password.
     if ! _is_gui_session; then
         echo -e -n "$MSG_INFO $message " >&2
@@ -2582,7 +2582,7 @@ _display_password_box() {
             --button="${btn_cancel}:1" --button="${btn_ok}:0" \
             --entry --hide-text 2>/dev/null) || cancelled=1
     fi
-    _display_unlock
+    _wait_box_unlock
 
     if ((cancelled != 0)); then
         return 1
@@ -2639,7 +2639,7 @@ _display_question_box() {
     local btn_no=""
     btn_no="$(_i18n 'No')"
 
-    _display_lock
+    _wait_box_lock
     if ! _is_gui_session; then
         if [[ "${DEBUG:-}" != "true" ]]; then
             echo -e -n "$message [Y/n] " >&2
@@ -2662,7 +2662,7 @@ _display_question_box() {
             -buttons "${btn_no}:1,${btn_yes}:0" \
             "$message" &>/dev/null || cancelled=1
     fi
-    _display_unlock
+    _wait_box_unlock
 
     if ((cancelled != 0)); then
         return 1
@@ -2684,7 +2684,7 @@ _display_text_box() {
     local save_filename=${2:-"Results.txt"}
     local font="Monospace"
 
-    _close_wait_box
+    _wait_box_close
     _logs_consolidate ""
 
     if [[ -z "$message" ]]; then
@@ -2700,7 +2700,7 @@ _display_text_box() {
     btn_cancel="$(_i18n 'Cancel')"
     local export_requested="false"
 
-    _display_lock
+    _wait_box_lock
     if ! _is_gui_session; then
         printf "%s\n" "$message"
     elif _command_exists "zenity"; then
@@ -2725,7 +2725,7 @@ _display_text_box() {
             -buttons "${btn_ok}:0" \
             -file "$TEMP_DATA_TEXT_BOX" &>/dev/null || _exit_script
     fi
-    _display_unlock
+    _wait_box_unlock
 
     [[ "$export_requested" == "true" ]] || return 0
 
@@ -2761,7 +2761,7 @@ _display_result_box() {
     local output_dir=$1
     local msg=""
 
-    _close_wait_box
+    _wait_box_close
     _logs_consolidate "$output_dir"
 
     # If '$output_dir' parameter is defined.
@@ -2801,10 +2801,10 @@ _display_wait_box() {
     local msg=""
     msg="$(_i18n 'Running the task. Please wait...')"
 
-    _display_wait_box_message "$msg" "$open_delay"
+    _wait_box_display_message "$msg" "$open_delay"
 }
 
-# Function: _display_wait_box_message
+# Function: _wait_box_display_message
 #
 # Description:
 #   This function displays a wait box (progress indicator) to inform the user
@@ -2815,7 +2815,7 @@ _display_wait_box() {
 #      "Running the task. Please wait...").
 #   $2 (open_delay): Optional. The delay (in seconds) before the wait box
 #      is shown. Defaults to 1.5 seconds if not provided.
-_display_wait_box_message() {
+_wait_box_display_message() {
     local message=$1
     local open_delay=${2:-"1.5"}
 
@@ -2858,7 +2858,7 @@ _display_wait_box_message() {
             sleep 0.5
 
             # Monitor lock file until the window closes.
-            while [[ -f "$TEMP_CONTROL_DISPLAY_LOCKED" ]]; do
+            while [[ -f "$TEMP_CONTROL_WAIT_BOX_LOCKED" ]]; do
                 # Small delay to prevent high CPU usage.
                 sleep 0.5
             done
@@ -2875,7 +2875,7 @@ _display_wait_box_message() {
                 "$(<"$TEMP_CONTROL_WAIT_BOX_DELAY")" == "$id_wait" ]] ||
                 return 0
 
-            _display_lock
+            _wait_box_lock
             if _command_exists "zenity"; then
                 tail -f -- "$TEMP_CONTROL_WAIT_BOX_FIFO" | (zenity \
                     --title="$(_get_script_name)" \
@@ -2889,20 +2889,20 @@ _display_wait_box_message() {
                     --progress --auto-close --button="${btn_cancel}:1" \
                     --text="$message" || _exit_script)
             fi
-            _display_unlock
+            _wait_box_unlock
         ) &
     fi
 }
 
-# Function: _close_wait_box
+# Function: _wait_box_close
 #
 # Description:
 #   This function is responsible for closing any open 'wait box' (progress
 #   indicators) that were displayed during the execution of a task.
-_close_wait_box() {
+_wait_box_close() {
     # Cancel the future open of any 'wait box'.
     rm -f -- "$TEMP_CONTROL_WAIT_BOX_DELAY"
-    _display_unlock
+    _wait_box_unlock
 
     # Check if Zenity 'wait box' is open, (waiting for an input in the FIFO).
     if pgrep -fl "$TEMP_CONTROL_WAIT_BOX_FIFO" &>/dev/null; then
@@ -2911,23 +2911,23 @@ _close_wait_box() {
     fi
 }
 
-# Function: _display_lock
+# Function: _wait_box_lock
 #
 # Description:
 #   This function creates a temporary lock file used to indicate that the wait
 #   box should not be opened at this time. In this case, '_display_wait_box'
-#   will wait until '_display_unlock' is executed.
-_display_lock() {
-    touch -- "$TEMP_CONTROL_DISPLAY_LOCKED"
+#   will wait until '_wait_box_unlock' is executed.
+_wait_box_lock() {
+    touch -- "$TEMP_CONTROL_WAIT_BOX_LOCKED"
 }
 
-# Function: _display_unlock
+# Function: _wait_box_unlock
 #
 # Description:
-#   This function removes the temporary lock file created by '_display_lock'.
+#   This function removes the temporary lock file created by '_wait_box_lock'.
 #   By doing so, it signals that the wait box can now be displayed.
-_display_unlock() {
-    rm -f -- "$TEMP_CONTROL_DISPLAY_LOCKED"
+_wait_box_unlock() {
+    rm -f -- "$TEMP_CONTROL_WAIT_BOX_LOCKED"
 }
 
 # Function: _display_gdbus_notify

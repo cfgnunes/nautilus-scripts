@@ -38,12 +38,12 @@ _main() {
 
     # Display a wait box while checking for updates.
     msg="$(_i18n 'Checking for updates. Please wait...')"
-    _display_wait_box_message "$msg" "1"
+    _wait_box_display_message "$msg" "1"
     local installed_version=""
     local latest_version=""
     installed_version=$(_get_file_variable "$LOG_FILE" "APP_VERSION")
     latest_version=$(_get_latest_version_github)
-    _close_wait_box
+    _wait_box_close
 
     # Skip the update if the installed version is already the latest one.
     if [[ -n "$installed_version" && -n "$latest_version" &&
@@ -71,7 +71,7 @@ _main() {
 
     # Display a wait box while updating the scripts.
     msg="$(_i18n 'Updating the scripts. Please wait...')"
-    _display_wait_box_message "$msg" "0"
+    _wait_box_display_message "$msg" "0"
 
     # Prepare the arguments for the installation script.
     local -a install_args=(
@@ -103,7 +103,7 @@ _main() {
         bash <(wget -qO- https://cfgnunes.github.io/nautilus-scripts/install.sh) \
             "${install_args[@]}"
     fi
-    _close_wait_box
+    _wait_box_close
 
     # Check if the installation was successful.
     if grep --ignore-case --quiet --fixed-strings -m1 \
