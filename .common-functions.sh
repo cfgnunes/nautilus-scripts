@@ -2225,7 +2225,6 @@ _display_list_box() {
     local par_resolve_links="true"
     local par_check_type="none"
     local par_check_select="none"
-    par_item_name=$(_i18n 'items')
 
     # Read the values from the '$parameters' variable.
     _parse_parameters "$parameters"
@@ -2268,6 +2267,8 @@ _display_select_box_action() {
     local items_count=0
     local selected_items=""
     local header_label=""
+
+    [[ -z "$par_item_name" ]] && par_item_name=$(_i18n 'items')
 
     list=$(_str_collapse_char "$list" "$ITEM_SEP")
     if [[ -n "$list" ]]; then
