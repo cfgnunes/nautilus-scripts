@@ -42,8 +42,8 @@ _close_file_manager_pcmanfm() {
 }
 
 _install_actions_pcmanfm() {
-    local menu_file=""
     local menus_path="$HOME/.local/share/file-manager/actions"
+    local menu_file=""
 
     # Create a temporary directory for the new menu files. Write to a temporary
     # directory first, then move the files to the final location.
@@ -78,63 +78,43 @@ _install_actions_pcmanfm() {
     chmod +x -- "$menu_file"
 
     # -------------------------------------------------------------------------
-    # Create a '.desktop' file for each sub-category (sub-menus).
+    # Create the '.desktop' files for the sub-categories and scripts, in
+    # parallel (one process per file).
     # -------------------------------------------------------------------------
-    local dir_items=""
-    local name=""
-    local filename=""
-    while IFS= read -r -d '' filename; do
-        name=${filename##*/}
-        dir_items=$(find -L "$filename" -mindepth 1 -maxdepth 1 \
-            "${IGNORE_FIND_PATHS[@]}" \
-            -printf "$APP_NAME-%f\0" 2>/dev/null |
-            sort --zero-terminated | tr "\0" ";" | _sanitize_string)
-        if [[ -z "$dir_items" ]]; then
-            continue
-        fi
+    local max_procs=""
+    max_procs=$(nproc --all 2>/dev/null || echo 4)
 
-        menu_file=$(_sanitize_string <<<"$name")
-        menu_file="${menu_file}.desktop"
-        menu_file="$temp_dir/$APP_NAME-$menu_file"
-        {
-            printf "%s\n" "[Desktop Entry]"
-            printf "%s\n" "Type=Menu"
-            printf "%s\n" "Name=$name"
-            _i18n_print_desktop_name "Name" "$name"
-            printf "%s\n" "Icon=inode-directory"
-            printf "%s\n" "ItemsList=$dir_items"
+    local IGNORE_FIND_PATHS_STR=""
+    IGNORE_FIND_PATHS_STR=$(printf "%s\n" "${IGNORE_FIND_PATHS[@]}")
 
-        } | _tee_file "$menu_file"
-        chmod +x -- "$menu_file"
+    # Each file is written by a separate process, so the worker and the
+    # functions and variables it uses must be exported.
+    export \
+        APP_NAME \
+        I18N_DIR \
+        I18N_FILE \
+        IGNORE_FIND_PATHS_STR
+    export -f \
+        _i18n_get_translation \
+        _i18n_print_desktop_name \
+        _list_traslation_files \
+        _pcmanfm_create_action_file \
+        _pcmanfm_create_submenu_file \
+        _sanitize_string
 
-    done < <(find -L "$INSTALL_DIR" -mindepth 1 -type d \
-        "${IGNORE_FIND_PATHS[@]}" \
-        -print0 2>/dev/null | sort --zero-terminated)
+    # Sub-categories (sub-menus).
+    # shellcheck disable=SC2016
+    find -L "$INSTALL_DIR" -mindepth 1 -type d \
+        "${IGNORE_FIND_PATHS[@]}" -print0 2>/dev/null |
+        xargs --null --no-run-if-empty --max-procs="$max_procs" \
+            -I {} bash -c '_pcmanfm_create_submenu_file "$1" "$2"' _ {} \
+            "$temp_dir" || return 1
 
-    # -------------------------------------------------------------------------
-    # Create a '.desktop' file for each script.
-    # -------------------------------------------------------------------------
-    local action_name=""
-    while IFS= read -r -d '' filename; do
-        name=${filename##*/}
-
-        action_name=$(_sanitize_string <<<"$name")
-        menu_file="${action_name}.desktop"
-        menu_file="$temp_dir/$APP_NAME-$menu_file"
-        {
-            printf "%s\n" "[Desktop Entry]"
-            printf "%s\n" "Type=Action"
-            printf "%s\n" "Name=$name"
-            _i18n_print_desktop_name "Name" "$name"
-            printf "%s\n" "Profiles=$action_name"
-            printf "\n"
-            printf "%s\n" "[X-Action-Profile $action_name]"
-            printf "%s\n" "Exec=bash \"$filename\" %F"
-
-        } | _tee_file "$menu_file"
-        chmod +x -- "$menu_file"
-
-    done < <(_list_scripts)
+    # Scripts (actions).
+    # shellcheck disable=SC2016
+    _list_scripts | xargs --null --no-run-if-empty --max-procs="$max_procs" \
+        -I {} bash -c '_pcmanfm_create_action_file "$1" "$2"' _ {} \
+        "$temp_dir" || return 1
 
     # -------------------------------------------------------------------------
     # Replace the old files only after all new files were created.
@@ -152,4 +132,59 @@ _install_actions_pcmanfm() {
     # Delete only the files that still have the old date (the stale ones).
     find "$menus_path" -maxdepth 1 -type f -name "$APP_NAME-*.desktop" \
         ! -newermt '@1' -delete
+}
+
+_pcmanfm_create_submenu_file() {
+    local filename=$1
+    local temp_dir=$2
+    local name=${filename##*/}
+    local dir_items=""
+    local menu_file=""
+
+    # Arrays cannot be exported, so rebuild it from the exported string.
+    local -a IGNORE_FIND_PATHS=()
+    IFS=$'\n' read -r -d '' -a IGNORE_FIND_PATHS <<<"$IGNORE_FIND_PATHS_STR"
+
+    dir_items=$(find -L "$filename" -mindepth 1 -maxdepth 1 \
+        "${IGNORE_FIND_PATHS[@]}" \
+        -printf "$APP_NAME-%f\0" 2>/dev/null |
+        sort --zero-terminated | tr "\0" ";" | _sanitize_string)
+
+    if [[ -z "$dir_items" ]]; then
+        return 0
+    fi
+
+    menu_file=$(_sanitize_string <<<"$name")
+    menu_file="$temp_dir/$APP_NAME-${menu_file}.desktop"
+    {
+        printf "%s\n" "[Desktop Entry]"
+        printf "%s\n" "Type=Menu"
+        printf "%s\n" "Name=$name"
+        _i18n_print_desktop_name "Name" "$name"
+        printf "%s\n" "Icon=inode-directory"
+        printf "%s\n" "ItemsList=$dir_items"
+    } >"$menu_file" || return 1
+    chmod +x -- "$menu_file"
+}
+
+_pcmanfm_create_action_file() {
+    local filename=$1
+    local temp_dir=$2
+    local name=${filename##*/}
+    local action_name=""
+    local menu_file=""
+
+    action_name=$(_sanitize_string <<<"$name")
+    menu_file="$temp_dir/$APP_NAME-${action_name}.desktop"
+    {
+        printf "%s\n" "[Desktop Entry]"
+        printf "%s\n" "Type=Action"
+        printf "%s\n" "Name=$name"
+        _i18n_print_desktop_name "Name" "$name"
+        printf "%s\n" "Profiles=$action_name"
+        printf "\n"
+        printf "%s\n" "[X-Action-Profile $action_name]"
+        printf "%s\n" "Exec=bash \"$filename\" %F"
+    } >"$menu_file" || return 1
+    chmod +x -- "$menu_file"
 }
