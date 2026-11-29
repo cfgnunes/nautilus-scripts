@@ -2236,8 +2236,8 @@ _display_list_box() {
         _display_list_box_terminal "$list"
     elif _command_exists "zenity" || _command_exists "yad"; then
         _display_select_box "$list" \
-            "$par_columns" "$par_check_type" "$par_check_select" "" \
-            "$par_item_name" "$par_action" "$par_resolve_links"
+            "$par_columns" "$par_check_type" "$par_check_select" \
+            "$par_item_name" "$par_action" "$par_resolve_links" ""
     elif _command_exists "xmessage"; then
         _display_list_box_xmessage "$list" "$par_columns"
     fi
@@ -2260,10 +2260,10 @@ _display_select_box() {
     local par_columns=$2
     local par_check_type=$3
     local par_check_select=$4
-    local header_label=${5:-}
-    local par_item_name=${6:-}
-    local par_action=${7:-}
-    local par_resolve_links=${8:-}
+    local par_item_name=${5:-}
+    local par_action=${6:-}
+    local par_resolve_links=${7:-}
+    local header_label=${8:-}
     local columns_count=0
     local items_count=0
     local selected_items=""
