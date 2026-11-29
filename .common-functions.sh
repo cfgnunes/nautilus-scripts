@@ -173,7 +173,7 @@ _cleanup_on_exit() {
     { chmod -R u+w -- "$TEMP_DIR" && rm -rf -- "$TEMP_DIR"; } 2>/dev/null
 
     if ! _is_gui_session; then
-        echo -e "$MSG_INFO $(_i18n 'Done!')" >&2
+        printf '%b %s\n' "$MSG_INFO" "$(_i18n 'Done!')" >&2
     fi
 }
 trap _cleanup_on_exit EXIT
@@ -458,7 +458,8 @@ _sandbox_initialize() {
         SANDBOX_AVAILABLE="true"
     else
         SANDBOX_AVAILABLE="false"
-        echo -e "$MSG_WARNING 'bwrap' not found! Running without sandbox." >&2
+        printf '%b %s\n' "$MSG_WARNING" \
+            "'bwrap' not found! Running without sandbox." >&2
     fi
 }
 
@@ -2114,7 +2115,7 @@ _display_error_box() {
     _wait_box_lock
     if ! _is_gui_session; then
         # For non-GUI sessions, simply print the message to the console.
-        echo -e "$MSG_ERROR $message" >&2
+        printf '%b %s\n' "$MSG_ERROR" "$message" >&2
     elif [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
         _display_gdbus_notify "dialog-error" "$(_get_script_name)" \
             "$message" "1" "$open_item" "false"
@@ -2155,7 +2156,7 @@ _display_info_box() {
     _wait_box_lock
     if ! _is_gui_session; then
         # For non-GUI sessions, simply print the message to the console.
-        echo -e "$MSG_INFO $message" >&2
+        printf '%b %s\n' "$MSG_INFO" "$message" >&2
     elif [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
         _display_gdbus_notify "dialog-information" "$(_get_script_name)" \
             "$message" "1" "$open_item" "true"

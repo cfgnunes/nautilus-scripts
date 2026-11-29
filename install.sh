@@ -479,7 +479,7 @@ _echo_info() {
     [[ "$OPT_QUIET_INSTALL" == "true" ]] && return
 
     local msg_info="[\033[0;32m INFO \033[0m]"
-    echo -e "$msg_info $message"
+    printf '%b %s\n' "$msg_info" "$message"
 }
 
 _echo_error() {
@@ -487,7 +487,7 @@ _echo_error() {
     _log "[ERR] $message"
 
     local msg_error="[\033[0;31mFAILED\033[0m]"
-    echo -e "$msg_error $message"
+    printf '%b %s\n' "$msg_error" "$message"
 }
 
 _print_date() {
