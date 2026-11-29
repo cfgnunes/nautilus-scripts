@@ -36,7 +36,7 @@ USER_OPT_DIR="$HOME/.local/opt"
 INSTALL_DIR="$USER_OPT_DIR/$APP_NAME"
 
 # Constants for logging.
-if [[ -z "${TEMP_DIR:-}" ]]; then
+if [[ -z "${TEMP_DIR:-}" || ! -w "$TEMP_DIR" ]]; then
     TEMP_DIR=$(mktemp --directory)
     export TEMP_DIR
 fi
