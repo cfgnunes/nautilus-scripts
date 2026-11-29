@@ -2268,8 +2268,6 @@ _display_select_box() {
     local items_count=0
     local selected_items=""
 
-    [[ -z "$par_item_name" ]] && par_item_name=$(_i18n 'items')
-
     list=$(_str_collapse_char "$list" "$ITEM_SEP")
 
     if [[ -z "$par_columns" ]]; then
@@ -2283,28 +2281,25 @@ _display_select_box() {
 
     # Build the header label if none was given.
     if [[ -z "$header_label" ]]; then
-        local total_msg=""
-        total_msg="$(_i18n 'Total:')"
+        local msg=""
         if ((items_count > 0)); then
-            local msg=""
             case "$par_action" in
             "open_file")
-                msg="$(_i18n 'Select the ones to open:')"
+                msg=" $(_i18n 'Select the ones to open:')"
                 ;;
             "open_location")
-                msg="$(_i18n 'Select the ones to show in the file manager:')"
+                msg=" $(_i18n 'Select the ones to show in the file manager:')"
                 ;;
             "open_url")
-                msg="$(_i18n 'Select the ones to open in the web browser:')"
+                msg=" $(_i18n 'Select the ones to open in the web browser:')"
                 ;;
             "delete_item")
-                msg="$(_i18n 'Select the ones to delete:')"
+                msg=" $(_i18n 'Select the ones to delete:')"
                 ;;
             esac
-            header_label="$total_msg $items_count $par_item_name. $msg"
-        else
-            header_label="$total_msg $items_count $par_item_name."
         fi
+        [[ -z "$par_item_name" ]] && par_item_name=$(_i18n 'items')
+        header_label="$(_i18n 'Total:') $items_count $par_item_name.$msg"
     fi
 
     # Add the selection column (if any) and define the selection state of the
@@ -2436,27 +2431,28 @@ _display_select_box() {
     fi
     selected_items=$(printf "%s" "$selected_items" | tr "$nl_mark" "\n")
 
-    # Run the action on the selected items.
-    if [[ -n "$par_action" ]] && ((items_count > 0)) &&
-        [[ -n "$selected_items" ]]; then
-        local -a selected_array=()
-        read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
-        case "$par_action" in
-        "open_file")
-            local item=""
-            for item in "${selected_array[@]}"; do
-                xdg-open "$item" &>/dev/null &
-            done
-            ;;
-        "open_location")
-            _open_items_locations "selected_array" "$par_resolve_links"
-            ;;
-        "open_url") _open_urls "selected_array" ;;
-        "delete_item") _delete_items "selected_array" ;;
-        esac
-        return
+    # Run the action on the selected items, or print the selection.
+    if [[ -n "$par_action" ]]; then
+        if ((items_count > 0)) && [[ -n "$selected_items" ]]; then
+            local -a selected_array=()
+            read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
+            case "$par_action" in
+            "open_file")
+                local item=""
+                for item in "${selected_array[@]}"; do
+                    xdg-open "$item" &>/dev/null &
+                done
+                ;;
+            "open_location")
+                _open_items_locations "selected_array" "$par_resolve_links"
+                ;;
+            "open_url") _open_urls "selected_array" ;;
+            "delete_item") _delete_items "selected_array" ;;
+            esac
+        fi
+    else
+        printf "%s" "$selected_items"
     fi
-    printf "%s" "$selected_items"
 }
 
 _display_list_box_xmessage() {
