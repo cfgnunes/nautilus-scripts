@@ -3165,7 +3165,7 @@ _is_qt_desktop() {
 #   This function returns the maximum number of processing units (CPU cores)
 #   available on the system.
 _get_max_procs() {
-    nproc --all 2>/dev/null
+    nproc 2>/dev/null || getconf "_NPROCESSORS_ONLN" 2>/dev/null || echo 2
 }
 
 # Function: _unset_global_variables_file_manager

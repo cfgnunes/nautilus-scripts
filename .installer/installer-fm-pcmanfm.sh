@@ -82,7 +82,8 @@ _install_actions_pcmanfm() {
     # parallel (one process per file).
     # -------------------------------------------------------------------------
     local max_procs=""
-    max_procs=$(nproc --all 2>/dev/null || echo 4)
+    max_procs=$(nproc 2>/dev/null ||
+        getconf "_NPROCESSORS_ONLN" 2>/dev/null || echo 2)
 
     local IGNORE_FIND_PATHS_STR=""
     IGNORE_FIND_PATHS_STR=$(printf "%s\n" "${IGNORE_FIND_PATHS[@]}")

@@ -29,7 +29,8 @@ _install_actions_kio_servicemenus() {
     # Create a '.desktop' file for each script, in parallel.
     # -------------------------------------------------------------------------
     local max_procs=""
-    max_procs=$(nproc --all 2>/dev/null || echo 4)
+    max_procs=$(nproc 2>/dev/null ||
+        getconf "_NPROCESSORS_ONLN" 2>/dev/null || echo 2)
 
     # Each file is written by a separate process, so the worker and the
     # functions and variables it uses must be exported.
