@@ -14,13 +14,13 @@ _close_file_manager_pcmanfm() {
     local profile_name=""
     local desktop="${XDG_CURRENT_DESKTOP:-}"
 
+    # Reload the file manager in background to restore desktop session.
+    killall "$file_manager" &>/dev/null
+
     # Only restart if running under LXDE or LXQT.
     if [[ "${desktop,,}" != *"lxde"* && "${desktop,,}" != *"lxqt"* ]]; then
         return
     fi
-
-    # Reload the file manager in background to restore desktop session.
-    killall "$file_manager" &>/dev/null
 
     # Give some time to terminate before restarting.
     sleep 1
