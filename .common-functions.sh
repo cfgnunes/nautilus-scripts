@@ -2390,9 +2390,15 @@ _display_select_box() {
     # Get the system limit for arguments.
     local arg_max=""
     local msg_size=""
+    local env_size=""
     local safe_margin=65536 # Reserve space for extra args.
     arg_max=$(getconf "ARG_MAX")
-    msg_size=$(printf "%s" "$cells" | wc -c)
+    msg_size=$(
+        LC_ALL=C
+        printf "%s" "${#cells}"
+    )
+    env_size=$(env | wc -c)
+    msg_size=$((msg_size + items_count * columns_count * 8 + env_size))
 
     local btn_ok=""
     btn_ok="$(_i18n 'OK')"
