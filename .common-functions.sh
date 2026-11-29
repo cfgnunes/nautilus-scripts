@@ -155,6 +155,8 @@ mkdir -p "$TEMP_DIR_TASK"
 #   temporary directories or files that were created during the script's
 #   execution.
 _cleanup_on_exit() {
+    _wait_box_close
+
     # Remove local temporary dirs or files.
     local items_to_remove=""
     items_to_remove=$(cat -- "$TEMP_DIR_ITEMS_TO_REMOVE/"* 2>/dev/null)
