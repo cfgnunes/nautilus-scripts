@@ -11,33 +11,30 @@
 
 _close_file_manager_pcmanfm() {
     local file_manager=$1
+    local profile_name=""
+    local desktop="${XDG_CURRENT_DESKTOP:-}"
 
-    # NOTE: PCManFM does not reload automatically after quitting.
-    # We need to capture its current launch command to restart it.
-    local session_cmd=""
+    # Only restart if running under LXDE or LXQT.
+    if [[ "${desktop,,}" != *"lxde"* && "${desktop,,}" != *"lxqt"* ]]; then
+        return
+    fi
 
     # Reload the file manager in background to restore desktop session.
-    if [[ -n "${XDG_CURRENT_DESKTOP:-}" ]]; then
-        # Only restart if running under LXDE or LXQT.
-        if [[ "${XDG_CURRENT_DESKTOP,,}" == *"lxde"* ||
-            "${XDG_CURRENT_DESKTOP,,}" == *"lxqt"* ]]; then
-            session_cmd=$(pgrep -a -x "$file_manager" |
-                grep -o -P "[0-9]+\s*\K.*" | grep -m1 "desktop")
-            # Kill all existing PCManFM processes.
-            killall "$file_manager" &>/dev/null
-            # Give some time to terminate before restarting.
-            sleep 1
-            if [[ -n "$session_cmd" ]]; then
-                # Split the list into an array.
-                local -a session_args=()
-                IFS=" " read -r -a session_args <<<"$session_cmd"
+    killall "$file_manager" &>/dev/null
 
-                (cd "$HOME" && nohup "${session_args[@]}" &>/dev/null &)
-            else
-                # Fallback: start PCManFM with default settings.
-                (cd "$HOME" && nohup "$file_manager" --desktop &>/dev/null &)
-            fi
-        fi
+    # Give some time to terminate before restarting.
+    sleep 1
+
+    # Get the profile name from the PCManFM settings.
+    profile_name=$(find "/usr/share/pcmanfm"* \
+        -name "settings.conf" -type f 2>/dev/null |
+        sed "s|/settings.conf||g; s|.*/||g" | head -n 1)
+
+    if [[ -n "$profile_name" ]]; then
+        (cd "$HOME" && nohup "$file_manager" --desktop --profile "$profile_name" &>/dev/null &)
+    else
+        # Fallback: start PCManFM with default settings.
+        (cd "$HOME" && nohup "$file_manager" --desktop &>/dev/null &)
     fi
 }
 
