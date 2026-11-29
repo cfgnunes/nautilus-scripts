@@ -2826,7 +2826,7 @@ _wait_box_display_message() {
 
     if ! _is_gui_session; then
         # For non-GUI sessions, simply print the message to the console.
-        echo -e "$MSG_INFO $message" >&2
+        printf '%b %s\n' "$MSG_INFO" "$message" >&2
 
     # Check if Zenity or YAD is available.
     elif _command_exists "zenity" || _command_exists "yad"; then
@@ -2907,6 +2907,7 @@ _wait_box_close() {
     # Close the Zenity 'wait box' (waiting for an input in the FIFO), if open.
     if [[ -p "$TEMP_CONTROL_WAIT_BOX_FIFO" ]]; then
         printf "100\n" 1<>"$TEMP_CONTROL_WAIT_BOX_FIFO"
+        rm -f -- "$TEMP_CONTROL_WAIT_BOX_FIFO"
     fi
 }
 
