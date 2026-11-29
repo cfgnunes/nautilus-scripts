@@ -2857,7 +2857,7 @@ _wait_box_display_message() {
             # Wait for a possible previous window to finish opening.
             sleep 0.5
 
-            # Monitor lock file until the window closes.
+            # Wait while another dialog holds the lock file.
             while [[ -f "$TEMP_CONTROL_WAIT_BOX_LOCKED" ]]; do
                 # Small delay to prevent high CPU usage.
                 sleep 0.5
@@ -2875,7 +2875,6 @@ _wait_box_display_message() {
                 "$(<"$TEMP_CONTROL_WAIT_BOX_DELAY")" == "$id_wait" ]] ||
                 return 0
 
-            _wait_box_lock
             if _command_exists "zenity"; then
                 tail -f -- "$TEMP_CONTROL_WAIT_BOX_FIFO" | (zenity \
                     --title="$(_get_script_name)" \
@@ -2889,7 +2888,6 @@ _wait_box_display_message() {
                     --progress --auto-close --button="${btn_cancel}:1" \
                     --text="$message" || _exit_script)
             fi
-            _wait_box_unlock
         ) &
     fi
 }
@@ -2914,8 +2912,8 @@ _wait_box_close() {
 #
 # Description:
 #   This function creates a temporary lock file used to indicate that the wait
-#   box should not be opened at this time. In this case, '_display_wait_box'
-#   will wait until '_wait_box_unlock' is executed.
+#   box should not be opened at this time. In this case, the function
+#   '_wait_box_display_message' will wait until '_wait_box_unlock' is executed.
 _wait_box_lock() {
     touch -- "$TEMP_CONTROL_WAIT_BOX_LOCKED"
 }
