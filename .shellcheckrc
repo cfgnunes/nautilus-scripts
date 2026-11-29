@@ -4,10 +4,17 @@
 # It specifies which ShellCheck warnings should be disabled.
 # =============================================================================
 
-# NOTE: Regarding SC2001, this project prefers 'sed' over Bash's built-in
-# string operations (e.g., ${var//pattern/replacement}) for large strings,
-# as Bash string operations can be significantly slower in such cases.
+disable=SC1091,SC2001,SC2034
 
-# SC1091: Not following sourced files.
-# SC2034: Variables filled through namerefs (local -n) look unused.
-disable=SC1091,SC2034
+# SC1091: "Not following sourced files."
+# NOTE: The scripts of this project source 'common-functions.sh', which
+#       ShellCheck cannot locate in the analysis.
+
+# SC2001: "See if you can use ${variable//search/replace} instead".
+# NOTE: This project prefers 'sed' over Bash's built-in string operations
+#       when processing large strings, as Bash string operations can be
+#       significantly slower in such cases.
+
+# SC2034: "foo appears unused. Verify it or export it."
+# NOTE: In this project, variables populated through namerefs (local -n) may
+#       appear unused to ShellCheck, even though they are accessed indirectly.

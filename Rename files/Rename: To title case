@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2001
 # install_icon_kde=edit-rename
 
 # Source the file '.common-functions.sh'.

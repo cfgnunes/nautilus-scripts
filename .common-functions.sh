@@ -9,8 +9,6 @@
 # Version: 34.0.1
 # =============================================================================
 
-# shellcheck disable=SC2001
-
 set -u
 
 # Use the home directory from the passwd database if '$HOME' is undefined.

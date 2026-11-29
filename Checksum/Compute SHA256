@@ -21,7 +21,6 @@ _main() {
     std_output=$(_storage_text_read_all)
     std_output=$(_str_sort "$std_output" "$ITEM_SEP" "false")
     std_output=$(tr "$ITEM_SEP" "\n" <<<"$std_output")
-    # shellcheck disable=SC2001
     std_output=$(sed "s|\(.*\)$COL_SEP\(.*\)|\2  \1|g" <<<"$std_output")
 
     _display_text_box "$std_output" "sha256sum.txt"
@@ -38,7 +37,6 @@ _main_task() {
 
     std_output=$(_text_remove_pwd "$std_output")
 
-    # shellcheck disable=SC2001
     std_output=$(sed "s|^\([^ ]*\) [ *]\(.*\)$|\2$COL_SEP\1|" <<<"$std_output")
 
     _storage_text_write "$std_output"

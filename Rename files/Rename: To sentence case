@@ -30,7 +30,6 @@ _main_task() {
     filename=$(basename -- "$input_file")
 
     # Transform to sentence case.
-    # shellcheck disable=SC2001
     if [[ "$filename" == .* ]]; then
         # Hidden files: keep the leading dots and do not capitalize the name.
         output_file=$(sed "s|\(\.\s\s*\)\(\w\)|\1\U\2|g" <<<"${filename,,}")

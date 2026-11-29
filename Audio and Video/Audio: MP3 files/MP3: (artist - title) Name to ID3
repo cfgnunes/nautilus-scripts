@@ -41,7 +41,6 @@ _main_task() {
     basename=$(basename -- "$input_file")
     basename=$(_strip_filename_extension "$basename")
     basename=$(tr -s " " <<<"$basename")
-    # shellcheck disable=SC2001
     basename=$(sed "s| - |$ITEM_SEP|" <<<"$basename")
 
     local audio_artist=""
