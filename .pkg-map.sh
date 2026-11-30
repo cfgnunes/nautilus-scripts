@@ -651,7 +651,7 @@ declare -A PKG_MAP=(
         zypper: rzip
         guix:
         xbps:
-        pkgx:
+        pkgx:   salsa.debian.org/salvage-team/rzip
     "
 
     ["tar"]="
