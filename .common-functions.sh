@@ -2441,7 +2441,9 @@ _display_select_box() {
             "open_file")
                 local item=""
                 for item in "${selected_array[@]}"; do
-                    xdg-open "$item" &>/dev/null &
+                    {
+                        xdg-open "$item" || gio open "$item"
+                    } &>/dev/null &
                 done
                 ;;
             "open_location")
@@ -2957,7 +2959,9 @@ _display_gdbus_notify() {
     timeout 10s dbus-monitor "interface='$dest',member='ActionInvoked'" |
         while read -r line; do
             if [[ "$line" == *"$action_id"* ]]; then
-                xdg-open "$open_item" &>/dev/null &
+                {
+                    xdg-open "$open_item" || gio open "$open_item"
+                } &>/dev/null &
                 _exit_script
             fi
         done
@@ -3981,7 +3985,9 @@ _open_urls() {
             url="https://$url"
         fi
 
-        xdg-open "$url" &>/dev/null &
+        {
+            xdg-open "$url" || gio open "$url"
+        } &>/dev/null &
     done
 }
 

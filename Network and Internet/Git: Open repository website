@@ -114,7 +114,8 @@ _open_repository_website() {
 
         # If a valid web URL was generated, open it in the default web browser.
         if [[ -n "$web_url" ]]; then
-            xdg-open "$web_url" &>/dev/null &
+            local -a web_urls=("$web_url")
+            _open_urls "web_urls"
         else
             local msg=""
             msg="$(_i18n 'No remote URL found.')"
