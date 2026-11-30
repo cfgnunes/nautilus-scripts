@@ -14,6 +14,12 @@ _close_file_manager_pcmanfm() {
     local profile_name=""
     local desktop="${XDG_CURRENT_DESKTOP:-}"
 
+    # Get the profile name from the running PCManFM process, if available.
+    if _command_exists "pgrep"; then
+        profile_name=$(pgrep -a -x "$file_manager" 2>/dev/null |
+            grep -o -P -m1 " --profile\s+\K.*")
+    fi
+
     # Close PCManFM.
     killall "$file_manager" &>/dev/null
 
@@ -25,10 +31,13 @@ _close_file_manager_pcmanfm() {
     # Give some time to terminate before restarting.
     sleep 1
 
-    # Get the profile name from the PCManFM settings.
-    profile_name=$(find "/usr/share/pcmanfm"* \
-        -name "settings.conf" -type f 2>/dev/null |
-        sed "s|/settings.conf||g; s|.*/||g" | head -n 1)
+    # If the profile name could not be determined from the running process,
+    # try to find it from the system-wide PCManFM settings.
+    if [[ -z "$profile_name" ]]; then
+        profile_name=$(find "/usr/share/pcmanfm"* \
+            -name "settings.conf" -type f 2>/dev/null |
+            sed "s|/settings.conf||g; s|.*/||g" | head -n 1)
+    fi
 
     if [[ -n "$profile_name" ]]; then
         (cd "$HOME" && nohup "$file_manager" \
