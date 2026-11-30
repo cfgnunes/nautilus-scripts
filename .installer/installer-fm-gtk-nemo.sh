@@ -13,7 +13,8 @@ _close_file_manager_nemo() {
 }
 
 _install_accels_nemo() {
-    _install_accels_gnome2 "$HOME/.gnome2/accels/nemo" "$HOME/.local/share/nemo/scripts"
+    _install_accels_gnome2 \
+        "$HOME/.gnome2/accels/nemo" "$HOME/.local/share/nemo/scripts"
 }
 
 _install_actions_nemo() {

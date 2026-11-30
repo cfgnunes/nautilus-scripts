@@ -19,11 +19,13 @@ _close_file_manager_caja() {
         return
     fi
 
-    (cd "$HOME" && nohup caja --force-desktop --no-default-window &>/dev/null &)
+    (cd "$HOME" &&
+        nohup caja --force-desktop --no-default-window &>/dev/null &)
 }
 
 _install_accels_caja() {
-    _install_accels_gnome2 "$HOME/.config/caja/accels" "$HOME/.config/caja/scripts"
+    _install_accels_gnome2 \
+        "$HOME/.config/caja/accels" "$HOME/.config/caja/scripts"
 }
 
 _install_actions_caja() {

@@ -31,10 +31,12 @@ _close_file_manager_pcmanfm() {
         sed "s|/settings.conf||g; s|.*/||g" | head -n 1)
 
     if [[ -n "$profile_name" ]]; then
-        (cd "$HOME" && nohup "$file_manager" --desktop --profile "$profile_name" &>/dev/null &)
+        (cd "$HOME" && nohup "$file_manager" \
+            --desktop --profile "$profile_name" &>/dev/null &)
     else
         # Fallback: start PCManFM with default settings.
-        (cd "$HOME" && nohup "$file_manager" --desktop &>/dev/null &)
+        (cd "$HOME" && nohup "$file_manager" \
+            --desktop &>/dev/null &)
     fi
 }
 
