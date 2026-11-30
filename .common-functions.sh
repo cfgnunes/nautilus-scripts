@@ -3172,7 +3172,7 @@ _unset_global_variables_file_manager() {
 #
 # Description:
 #   This function retrieves the default application associated with a specific
-#   MIME type using XDG MIME database.
+#   MIME type.
 #
 # Parameters:
 #   $1 (mime): MIME type (e.g., 'application/pdf', 'image/png').
@@ -3190,8 +3190,13 @@ _xdg_get_default_app() {
     local default_app=""
     local msg=""
 
-    # Get '.desktop' file from XDG MIME database.
-    desktop_file=$(xdg-mime query default "$mime" 2>/dev/null)
+    if _command_exists xdg-mime; then
+        desktop_file=$(xdg-mime query default "$mime" 2>/dev/null)
+    fi
+    if [[ -z "$desktop_file" ]] && _command_exists "gio"; then
+        desktop_file=$(gio mime "$mime" 2>/dev/null |
+            grep -o -P -m1 "[^ ]*\.desktop")
+    fi
     if [[ -z "$desktop_file" ]]; then
         [[ "$quiet" == "true" ]] && return 1
         msg="$(_i18n 'No default application is set for the type:')"
