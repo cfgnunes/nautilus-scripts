@@ -28,16 +28,17 @@ _main() {
     [[ -d "$file_2" ]] && file_2+="/"
 
     # Run the main process.
-    std_output=$(diff --no-dereference --brief --recursive --exclude=".git" \
+    std_output=$(diff --brief --recursive --exclude=".git" \
         -- "$file_1" "$file_2" 2>&1)
 
-    # If no differences are found, set a default message.
     if [[ -z "$std_output" ]]; then
-        std_output="$(_i18n '(No differences)')"
-    else
-        std_output=$(_text_remove_pwd "$std_output")
-        std_output=$(LC_ALL=C.UTF-8 sort --version-sort <<<"$std_output")
+        msg="$(_i18n 'The selected items are identical.')"
+        _display_info_box "$msg"
+        _exit_script
     fi
+
+    std_output=$(_text_remove_pwd "$std_output")
+    std_output=$(LC_ALL=C.UTF-8 sort --version-sort <<<"$std_output")
 
     _display_text_box "$std_output" "Diff.txt"
 }

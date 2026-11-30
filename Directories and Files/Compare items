@@ -186,7 +186,7 @@ _compare_identical() {
     local diff_1_3=""
 
     # Compare the first and second items. Use 'diff' to check for differences.
-    diff_1_2=$(diff --brief --recursive --no-dereference -- "$file_1" "$file_2" 2>&1)
+    diff_1_2=$(diff --brief --recursive -- "$file_1" "$file_2" 2>&1)
 
     # If a third item is not provided, check if 'file_1' and 'file_2' are
     # identical.
@@ -198,7 +198,7 @@ _compare_identical() {
         fi
     else
         # If a third item is provided, compare it with the first item.
-        diff_1_3=$(diff --brief --recursive --no-dereference -- "$file_1" "$file_3" 2>&1)
+        diff_1_3=$(diff --brief --recursive -- "$file_1" "$file_3" 2>&1)
 
         # Check if all three items are identical.
         if [[ -z "$diff_1_2" && -z "$diff_1_3" ]]; then
