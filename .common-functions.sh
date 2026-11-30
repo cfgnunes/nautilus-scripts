@@ -2442,7 +2442,7 @@ _display_select_box() {
                 local item=""
                 for item in "${selected_array[@]}"; do
                     {
-                        xdg-open "$item" || gio open "$item"
+                        xdg-open "$item" || gio open -- "$item"
                     } &>/dev/null &
                 done
                 ;;
@@ -2960,7 +2960,7 @@ _display_gdbus_notify() {
         while read -r line; do
             if [[ "$line" == *"$action_id"* ]]; then
                 {
-                    xdg-open "$open_item" || gio open "$open_item"
+                    xdg-open "$open_item" || gio open -- "$open_item"
                 } &>/dev/null &
                 _exit_script
             fi
@@ -3986,7 +3986,7 @@ _open_urls() {
         fi
 
         {
-            xdg-open "$url" || gio open "$url"
+            xdg-open "$url" || gio open -- "$url"
         } &>/dev/null &
     done
 }
