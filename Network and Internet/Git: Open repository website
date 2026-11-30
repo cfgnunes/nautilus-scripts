@@ -112,15 +112,16 @@ _open_repository_website() {
         local web_url=""
         web_url=$(_convert_git_to_web_url "$git_url")
 
-        # If a valid web URL was generated, open it in the default web browser.
-        if [[ -n "$web_url" ]]; then
-            local -a web_urls=("$web_url")
-            _open_urls "web_urls"
-        else
+        if [[ -z "$web_url" ]]; then
             local msg=""
             msg="$(_i18n 'No remote URL found.')"
             _log_error "$msg" "$input_file" "" ""
+            continue
         fi
+
+        # If a valid web URL was generated, open it in the default web browser.
+        local -a web_urls=("$web_url")
+        _open_items "web_urls"
     done
 }
 

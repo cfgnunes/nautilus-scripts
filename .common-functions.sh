@@ -2431,29 +2431,33 @@ _display_select_box() {
     fi
     selected_items=$(printf "%s" "$selected_items" | tr "$nl_mark" "\n")
 
-    # Run the action on the selected items, or print the selection.
-    if [[ -n "$par_action" ]]; then
-        if ((items_count > 0)) && [[ -n "$selected_items" ]]; then
-            local -a selected_array=()
-            read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
-            case "$par_action" in
-            "open_file")
-                local item=""
-                for item in "${selected_array[@]}"; do
-                    {
-                        xdg-open "$item" || gio open -- "$item"
-                    } &>/dev/null &
-                done
-                ;;
-            "open_location")
-                _open_items_locations "selected_array" "$par_resolve_links"
-                ;;
-            "open_url") _open_urls "selected_array" ;;
-            "delete_item") _delete_items "selected_array" ;;
-            esac
-        fi
-    else
+    if [[ -z "$par_action" ]]; then
         printf "%s" "$selected_items"
+        return 0
+    fi
+
+    # Run the action on the selected items, or print the selection.
+    if ((items_count > 0)) && [[ -n "$selected_items" ]]; then
+        local -a selected_array=()
+        case "$par_action" in
+        "open_file")
+            read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
+            _open_items "selected_array"
+            ;;
+        "open_location")
+            read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
+            _open_items_locations "selected_array" "$par_resolve_links"
+            ;;
+        "open_url")
+            local urls=$selected_items
+            urls=$(printf "%s" "$urls" |
+                sed -E "s_(^|$ITEM_SEP)([^$ITEM_SEP]+)_\1https://\2_g" |
+                sed -E "s_https://(https?://)_\1_g")
+            read -r -d "" -a selected_array < <(printf "%s" "$urls")
+            _open_items "selected_array"
+            ;;
+        "delete_item") _delete_items "selected_array" ;;
+        esac
     fi
 }
 
@@ -2958,9 +2962,8 @@ _display_gdbus_notify() {
     timeout 10s dbus-monitor "interface='$dest',member='ActionInvoked'" |
         while read -r line; do
             if [[ "$line" == *"$action_id"* ]]; then
-                {
-                    xdg-open "$open_item" || gio open -- "$open_item"
-                } &>/dev/null &
+                local open_item_array=("$open_item")
+                _open_items "open_item_array"
                 _exit_script
             fi
         done
@@ -3968,27 +3971,12 @@ _open_items_locations() {
     esac
 }
 
-# Function: _open_urls
-#
-# Description:
-#   This function opens a list of URLs in the system's default web browser.
-#
-# Parameters:
-#   $1 (array_name): The name of an array variable containing the URLs to be
-#      opened. Each URL should be a valid web address (e.g.,
-#      "http://example.com").
-_open_urls() {
-    local -n ref_url_items=$1
-    local url=""
-
-    for url in "${ref_url_items[@]}"; do
-        # Ensure the URL starts with "http://" or "https://".
-        if [[ ! "$url" =~ ^https?:// ]]; then
-            url="https://$url"
-        fi
-
+_open_items() {
+    local -n ref_items_open=$1
+    local item=""
+    for item in "${ref_items_open[@]}"; do
         {
-            xdg-open "$url" || gio open -- "$url"
+            gio open -- "$item" || xdg-open "$item"
         } &>/dev/null &
     done
 }
