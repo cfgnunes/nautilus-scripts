@@ -29,7 +29,7 @@ _close_file_manager_pcmanfm() {
     fi
 
     # Give some time to terminate before restarting.
-    sleep 1
+    sleep 0.5
 
     # If the profile name could not be determined from the running process,
     # try to find it from the system-wide PCManFM settings.
