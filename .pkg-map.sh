@@ -982,11 +982,10 @@ declare -A POST_INSTALL=(
 )
 
 # Description:
-#   This array defines download URLs for precompiled binaries. Each entry maps
-#   a dependency key to architecture-specific URLs, selected from the machine
-#   architecture. A value may be a full URL, or a GitHub in the format:
-#   "github|username/repository|regex".
-#   The regular expression selects the tarball URL from the latest release.
+#   This array defines download URLs for precompiled binaries. A value may be a
+#   URL for a tarball, or a specification in one of these formats:
+#   "github|username/repository|regex" to match an asset URL from the latest
+#   GitHub release, or "url_regex|url|regex" to match a URL found on that page.
 declare -A PRECOMPILED_URL=(
     ["pdfcpu"]="
         x86_64:  github|pdfcpu/pdfcpu|https.*/pdfcpu.*linux.*x86.64.*\.tar\.\w*
