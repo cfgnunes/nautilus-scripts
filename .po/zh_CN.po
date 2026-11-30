@@ -385,9 +385,6 @@ msgstr "HTTP 状态码"
 msgid "URL"
 msgstr "URL"
 
-msgid "(No differences)"
-msgstr "（无差异）"
-
 msgid "(No line break)"
 msgstr "（无换行）"
 

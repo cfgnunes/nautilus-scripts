@@ -385,9 +385,6 @@ msgstr "Code HTTP"
 msgid "URL"
 msgstr "URL"
 
-msgid "(No differences)"
-msgstr "(Aucune différence)"
-
 msgid "(No line break)"
 msgstr "(Pas de saut de ligne)"
 

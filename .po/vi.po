@@ -385,9 +385,6 @@ msgstr "Mã HTTP"
 msgid "URL"
 msgstr "URL"
 
-msgid "(No differences)"
-msgstr "(Không có khác biệt)"
-
 msgid "(No line break)"
 msgstr "(Không có xuống dòng)"
 

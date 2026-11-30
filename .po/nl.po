@@ -385,9 +385,6 @@ msgstr "Http-code"
 msgid "URL"
 msgstr "Url"
 
-msgid "(No differences)"
-msgstr "(geen verschillen)"
-
 msgid "(No line break)"
 msgstr "(geen regel-einde)"
 

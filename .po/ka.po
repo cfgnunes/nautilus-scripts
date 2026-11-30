@@ -385,9 +385,6 @@ msgstr "HTTP-ის კოდი"
 msgid "URL"
 msgstr "URL"
 
-msgid "(No differences)"
-msgstr "(სხვაობების გარეშე)"
-
 msgid "(No line break)"
 msgstr "(ხაზის გადატანის გარეშე)"
 

@@ -385,9 +385,6 @@ msgstr "HTTP kodu"
 msgid "URL"
 msgstr "URL"
 
-msgid "(No differences)"
-msgstr "(Fərq yoxdur)"
-
 msgid "(No line break)"
 msgstr "(Sətirsonu yoxdur)"
 
