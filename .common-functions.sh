@@ -367,6 +367,7 @@ _run_function_parallel() {
     local max_procs=${2:-""}
     local func=$3
     shift 3
+
     ((${#ref_parallel_items[@]} == 0)) && return 0
 
     if [[ -z "$max_procs" ]]; then
@@ -1595,9 +1596,7 @@ _find_filtered_files() {
     local -a find_args=()
     local -a find_extra_args=()
 
-    if ((${#ref_filtered_files[@]} == 0)); then
-        return 0
-    fi
+    ((${#ref_filtered_files[@]} == 0)) && return 0
 
     # Build the 'find' arguments.
     find_args+=("${ref_filtered_files[@]}")
@@ -3910,10 +3909,8 @@ _get_output_filename() {
 _open_items_locations() {
     local -n ref_location_items=$1
     local par_resolve_links=$2
-    # Exit if no items are provided.
-    if ((${#ref_location_items[@]} == 0)); then
-        return
-    fi
+
+    ((${#ref_location_items[@]} == 0)) && return 0
 
     local file_manager=""
     file_manager=$(_get_available_file_manager)
