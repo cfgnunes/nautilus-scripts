@@ -3189,12 +3189,12 @@ _xdg_get_default_app() {
     local default_app=""
     local msg=""
 
-    if _command_exists xdg-mime; then
-        desktop_file=$(xdg-mime query default "$mime" 2>/dev/null)
-    fi
-    if [[ -z "$desktop_file" ]] && _command_exists "gio"; then
+    if _command_exists "gio"; then
         desktop_file=$(gio mime "$mime" 2>/dev/null |
             grep -o -P -m1 "[^ ]*\.desktop")
+    fi
+    if [[ -z "$desktop_file" ]] && _command_exists xdg-mime; then
+        desktop_file=$(xdg-mime query default "$mime" 2>/dev/null)
     fi
     if [[ -z "$desktop_file" ]]; then
         [[ "$quiet" == "true" ]] && return 1
