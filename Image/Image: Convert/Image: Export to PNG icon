@@ -70,7 +70,6 @@ _main_task() {
     if [[ "${filename_extension,,}" == ".svg"* ]]; then
 
         std_output=$(inkscape \
-            --export-area-drawing \
             --export-height=$((TASK_DIMENSION * 2)) \
             --export-filename="$output_file" \
             -- "$input_file" 2>&1)

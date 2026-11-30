@@ -56,7 +56,6 @@ _main_task() {
 
     # Run the main process.
     std_output=$(inkscape \
-        --export-area-drawing \
         --export-height="$TASK_DIMENSION" \
         --export-filename="$output_file" \
         -- "$input_file" 2>&1)
