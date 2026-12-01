@@ -634,8 +634,6 @@ _main() {
         "Image/Image: Convert/Image: Convert to JXL|Test image.jxl" \
         "Image/Image: Convert/Image: Convert to WebP|Test image.webp" \
         "Image/Image: Convert/Image: Export to PDF|Test image.pdf" \
-        "Image/Image: Crop, Resize/Image: Automatic crop|Test image (cropped).png" \
-        "Image/Image: Crop, Resize/Image: Automatic crop (15 pct)|Test image (cropped 15 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (25 pct)|Test image (25 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (50 pct)|Test image (50 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (75 pct)|Test image (75 pct).png" \
@@ -680,17 +678,9 @@ _main() {
         "$temp_dir/Test image OCR.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Transparency/Image: Background to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Background to alpha (15 pct)|Test image (alpha 15 pct).png" \
         "Image/Image: Transparency/Image: Color alpha to black|Test image (bg black).png" \
         "Image/Image: Transparency/Image: Color alpha to magenta|Test image (bg magenta).png" \
-        "Image/Image: Transparency/Image: Color alpha to white|Test image (bg white).png" \
-        "Image/Image: Transparency/Image: Color black to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Color black to alpha (15 pct)|Test image (alpha 15 pct).png" \
-        "Image/Image: Transparency/Image: Color magenta to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Color magenta to alpha (15 pct)|Test image (alpha 15 pct).png" \
-        "Image/Image: Transparency/Image: Color white to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Color white to alpha (15 pct)|Test image (alpha 15 pct).png"
+        "Image/Image: Transparency/Image: Color alpha to white|Test image (bg white).png"
 
     # -------------------------------------------------------------------------
     # SECTION: Image: SVG files

@@ -10,11 +10,31 @@ source "$ROOT_DIR/.common-functions.sh"
 _main() {
     local -a input_files=()
     local output_dir=""
+    local msg=""
+    local default_input=15
 
     # Execute initial checks.
     _check_dependencies "magick"
     _display_wait_box ""
     _get_files "par_type=file; par_select_mime=image/" "input_files"
+
+    # Ask the user for input and validate it.
+    msg="$(_i18n 'Enter the tolerance (0-100%).')"
+    msg+="\n\n"
+    msg+="$(_i18n 'Example:') $default_input"
+    TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
+    if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*%?[[:space:]]*$ ]] ||
+        ((BASH_REMATCH[1] > 100)); then
+        msg="$(_i18n 'Invalid input!')"
+        _display_error_box "$msg"
+        _exit_script
+    fi
+    # Parse a single number (percentage).
+    TASK_USER_INPUT="${BASH_REMATCH[1]}"
+    export TASK_USER_INPUT
+
+    # Check output directory only after displaying dialog boxes to the user.
     output_dir=$(_get_output_dir "par_use_same_dir=true")
 
     # Execute the function '_main_task' for each file in parallel.
@@ -44,6 +64,7 @@ _main_task() {
         -alpha off \
         -bordercolor "$first_pixel_color" \
         -border 1 \( +clone \
+        -fuzz "$TASK_USER_INPUT%" \
         -fill none \
         -floodfill +0+0 "$first_pixel_color" \
         -alpha extract \
