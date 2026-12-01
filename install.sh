@@ -679,17 +679,4 @@ _close_file_manager() {
     esac
 }
 
-# HACK: Ensure compatibility with older systems.
-_compat_older_systems() {
-    if _command_exists "bwrap"; then
-        # Check whether 'bwrap' supports '--clearenv'. If not, remove it from
-        # '.common-functions.sh' (for Ubuntu 20.04 and similar older systems).
-        if ! bwrap --help 2>/dev/null | grep -q -- "--clearenv"; then
-            sed -i '/^\s*--clearenv[ \\]*$/d' \
-                "$INSTALL_DIR/.common-functions.sh"
-            _log "[INF] '--clearenv' not supported by 'bwrap'."
-        fi
-    fi
-}
-
 _main "$@"
