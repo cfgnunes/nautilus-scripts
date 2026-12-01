@@ -10,6 +10,7 @@ _main() {
     local -a input_files=()
     local output_dir=""
     local msg=""
+    local default_input="5M"
 
     # Execute initial checks.
     _display_wait_box ""
@@ -17,8 +18,9 @@ _main() {
 
     msg="$(_i18n 'Enter the size of the output files.')"
     msg+="\n\n"
-    msg+="$(_i18n 'Example:') 5M"
+    msg+="$(_i18n 'Example:') $default_input"
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
     TASK_USER_INPUT=${TASK_USER_INPUT^^}
 
     # Parse a size accepted by GNU split. Unitless values are megabytes.

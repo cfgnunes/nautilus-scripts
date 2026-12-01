@@ -11,6 +11,7 @@ _main() {
     local -a input_files=()
     local output_dir=""
     local msg=""
+    local default_input="0.5"
 
     # Execute initial checks.
     _check_dependencies "pdfcpu"
@@ -19,8 +20,9 @@ _main() {
 
     msg="$(_i18n 'Enter the margin to crop (cm).')"
     msg+="\n\n"
-    msg+="$(_i18n 'Example:') 0.5"
+    msg+="$(_i18n 'Example:') $default_input"
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
     if [[ -z "$TASK_USER_INPUT" ]]; then
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"

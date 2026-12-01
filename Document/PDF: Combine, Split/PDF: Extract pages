@@ -11,6 +11,7 @@ _main() {
     local -a input_files=()
     local output_dir=""
     local msg=""
+    local default_input="6-10,2"
 
     # Execute initial checks.
     _check_dependencies "qpdf"
@@ -19,9 +20,10 @@ _main() {
 
     msg="$(_i18n 'Enter the pages to extract.')"
     msg+="\n\n"
-    msg+="$(_i18n 'Example:') 6-10,2"
+    msg+="$(_i18n 'Example:') $default_input"
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
     TASK_USER_INPUT="${TASK_USER_INPUT// /}"
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
     if [[ -z "$TASK_USER_INPUT" ]]; then
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"

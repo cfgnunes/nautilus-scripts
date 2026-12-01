@@ -11,6 +11,7 @@ _main() {
     local -a input_files=()
     local output_dir=""
     local msg=""
+    local default_input="512"
 
     # Execute initial checks.
     _check_dependencies "inkscape"
@@ -22,8 +23,9 @@ _main() {
 
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
-    msg+="$(_i18n 'Example:') 512"
+    msg+="$(_i18n 'Example:') $default_input"
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
 
     # Parse a single number (height in pixels).
     if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*$ ]]; then
