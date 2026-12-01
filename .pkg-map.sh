@@ -11,7 +11,6 @@
 #   For termux: https://github.com/termux/termux-packages
 # =============================================================================
 
-
 # NOTE: If the package name contains the '~' character, it means that the part
 # before '~' represents the package name used for installation, while the part
 # after '~' represents the package name used for installation verification.
@@ -787,7 +786,6 @@ declare -A PKG_MAP=(
         pkgx:   facebook.com/zstd
     "
 
-
     ["localc"]="
         termux:
         apt:    libreoffice-calc
@@ -956,7 +954,6 @@ declare -A PKG_MAP=(
         xbps:   tesseract-ocr tesseract-ocr-spa
         pkgx:   tesseract-ocr.github.io tesseract-ocr.github.io/tessdata
     "
-
 
     ["tmux"]="
         termux: tmux
