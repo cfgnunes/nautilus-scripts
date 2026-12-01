@@ -18,6 +18,7 @@ _main() {
     _display_wait_box ""
     _get_files "par_type=file; par_select_mime=video/" "input_files"
 
+    # Ask the user for input and validate it.
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
     msg+="$(_i18n 'Example:') $default_input"

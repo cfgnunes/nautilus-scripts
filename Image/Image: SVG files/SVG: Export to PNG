@@ -21,6 +21,7 @@ _main() {
         par_select_mime='image/svg+xml|application/gzip'
     " "input_files"
 
+    # Ask the user for input and validate it.
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
     msg+="$(_i18n 'Example:') $default_input"

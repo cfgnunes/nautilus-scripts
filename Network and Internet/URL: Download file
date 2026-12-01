@@ -172,6 +172,7 @@ _prepare_input() {
     fi
 
     if [[ -z "$urls" ]]; then
+        # Ask the user for input and validate it.
         msg+="$(_i18n 'Enter the URLs.')"
         msg+="\n\n"
         msg+="$(_i18n 'Example:') https://google.com/favicon.ico"
