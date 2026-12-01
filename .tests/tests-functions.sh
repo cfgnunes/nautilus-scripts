@@ -1646,7 +1646,6 @@ __run_storage_text_edge_cases() {
     file_count=$(find "$TEMP_DIR_STORAGE_TEXT" -type f 2>/dev/null | wc -l)
     __test_equal "Empty write creates no files." "0" "$file_count"
 
-
     _storage_text_write "alpha"
     _storage_text_clean
     output=$(_storage_text_read_all)
@@ -2075,8 +2074,8 @@ __run_xdg_get_default_app() {
     # Hide the MIME tools so that no default application is found.
     # shellcheck disable=SC2329
     __xdg_without_tools() {
+        # shellcheck disable=SC2317,SC2329
         (
-            # shellcheck disable=SC2317,SC2329
             _command_exists() { return 1; }
             "$@"
         )
