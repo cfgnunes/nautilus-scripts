@@ -67,8 +67,8 @@ _i18n_translate_path() {
     local path=$1
     local IFS='/'
 
-    # shellcheck disable=SC2206
-    local -a components=($path)
+    local -a components=()
+    read -r -a components <<<"$path" || true
     local -a translated_components=()
     local translated_path=""
 

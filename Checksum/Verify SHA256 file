@@ -69,10 +69,7 @@ _verify_checksum() {
     # '\\'). Decode only in this case.
     if [[ "$saved_checksum" == \\* ]]; then
         saved_checksum=${saved_checksum#\\}
-        # Use a separate variable with '%' escaped for 'printf'.
-        local format=${saved_file//%/%%}
-        # shellcheck disable=SC2059
-        saved_file_decoded=$(printf -- "$format")
+        saved_file_decoded=$(printf '%b' "$saved_file")
     fi
 
     # If the checksum is invalid or the file does not exist, report and skip.

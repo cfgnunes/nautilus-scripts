@@ -64,9 +64,8 @@ _encode_path_gtk() {
     local i=""
     for ((i = 0; i < length; i++)); do
         c="${string:i:1}"
-        # shellcheck disable=SC1001
         case "$c" in
-        [a-zA-Z0-9\:\'\(\)\.\_\~\-\\]) printf "%s" "$c" ;;
+        [a-zA-Z0-9:\'\(\).~\\_-]) printf "%s" "$c" ;;
         *) printf "%s" "$c" | hexdump -v -e '/1 "-%02X" ' | sed "s|-|\%|g" ;;
         esac
     done

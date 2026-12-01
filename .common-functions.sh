@@ -2836,7 +2836,6 @@ _wait_box_display_message() {
         #   - Waits for the defined delay.
         #   - Opens the Zenity 'wait box' if the control flag still exists.
         #   - If Zenity 'wait box' fails or is cancelled, exit the script.
-        # shellcheck disable=SC2002
         (
             # Wait for a possible previous window to finish opening.
             sleep 0.5
