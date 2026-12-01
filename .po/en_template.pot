@@ -246,6 +246,9 @@ msgstr ""
 msgid "Select an image to use as the watermark"
 msgstr ""
 
+msgid "Enter the tolerance (0-100%)."
+msgstr ""
+
 msgid "Enter the target size."
 msgstr ""
 
@@ -1033,15 +1036,7 @@ msgid "Image: Automatic crop"
 msgstr ""
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr ""
-
-#: Menu
 msgid "Image: Background to alpha"
-msgstr ""
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
 msgstr ""
 
 #: Menu
@@ -1061,15 +1056,7 @@ msgid "Image: Color black to alpha"
 msgstr ""
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr ""
-
-#: Menu
 msgid "Image: Color magenta to alpha"
-msgstr ""
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
 msgstr ""
 
 #: Menu
@@ -1078,10 +1065,6 @@ msgstr ""
 
 #: Menu
 msgid "Image: Color white to alpha"
-msgstr ""
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
 msgstr ""
 
 #: Menu

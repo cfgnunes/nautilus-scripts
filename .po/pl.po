@@ -247,6 +247,9 @@ msgstr "Pliki graficzne"
 msgid "Select an image to use as the watermark"
 msgstr "Wybierz obraz do użycia jako znak wodny"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Wprowadź tolerancję (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Wprowadź rozmiar."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Obraz: Automatyczne przycięcie"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Obraz: Automatyczne przycięcie (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Obraz: Tło na przezroczyste"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Obraz: Tło na przezroczyste (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,24 +1057,12 @@ msgid "Image: Color black to alpha"
 msgstr "Obraz: Czarny na przezroczysty"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Obraz: Czarny na przezroczysty (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Obraz: Magenta na przezroczysty"
 
 #: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Obraz: Magenta na przezroczysty (15 pct)"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Obraz: Biały na przezroczysty"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Obraz: Biały na przezroczysty (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"

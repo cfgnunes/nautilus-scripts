@@ -247,6 +247,9 @@ msgstr "画像ファイル"
 msgid "Select an image to use as the watermark"
 msgstr "透かしとして使用する画像を選択"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "許容値を入力してください (0-100%)。"
+
 msgid "Enter the target size."
 msgstr "サイズを入力してください。"
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "画像：自動切り抜き"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "画像：自動切り抜き (15％)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "画像：背景をアルファに変換"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "画像：背景をアルファに変換 (15％)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "画像：黒をアルファに変換"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "画像：黒をアルファに変換 (15％)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "画像：マゼンタをアルファに変換"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "画像：マゼンタをアルファに変換 (15％)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "画像：カラースペースをグレースケールに変換"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "画像：白をアルファに変換"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "画像：白をアルファに変換 (15％)"
 
 #: Menu
 msgid "Image: Combine into GIF"

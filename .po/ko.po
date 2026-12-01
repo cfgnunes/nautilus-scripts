@@ -247,6 +247,9 @@ msgstr "이미지 파일"
 msgid "Select an image to use as the watermark"
 msgstr "워터마크로 사용할 이미지를 선택하세요"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "허용 오차를 입력하세요 (0-100%)."
+
 msgid "Enter the target size."
 msgstr "크기를 입력하세요."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "이미지: 자동 자르기"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "이미지: 자동 자르기 (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "이미지: 배경을 투명으로"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "이미지: 배경을 투명으로 (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "이미지: 검은색을 투명으로"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "이미지: 검은색을 투명으로 (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "이미지: 마젠타를 투명으로"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "이미지: 마젠타를 투명으로 (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "이미지: 색 공간을 회색으로"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "이미지: 흰색을 투명으로"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "이미지: 흰색을 투명으로 (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

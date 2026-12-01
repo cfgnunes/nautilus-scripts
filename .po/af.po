@@ -247,6 +247,9 @@ msgstr "Beeldlêers"
 msgid "Select an image to use as the watermark"
 msgstr "Kies 'n beeld om as watermerk te gebruik"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Voer die toleransie in (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Voer die teikengrootte in."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Beeld: Outomatiese snoei"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Beeld: Outomatiese snoei (15 persent)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Beeld: Agtergrond na alfa"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Beeld: Agtergrond na alfa (15 persent)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Beeld: Kleur swart na alfa"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Beeld: Kleur swart na alfa (15 persent)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Beeld: Kleur magenta na alfa"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Beeld: Kleur magenta na alfa (15 persent)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Beeld: Kleurruimte na grys"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Beeld: Kleur wit na alfa"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Beeld: Kleur wit na alfa (15 persent)"
 
 #: Menu
 msgid "Image: Combine into GIF"

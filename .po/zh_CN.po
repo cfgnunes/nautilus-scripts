@@ -247,6 +247,9 @@ msgstr "图像文件"
 msgid "Select an image to use as the watermark"
 msgstr "选择一张图像作为水印"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "请输入容差 (0-100%)。"
+
 msgid "Enter the target size."
 msgstr "请输入尺寸。"
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "图像：自动裁剪"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "图像：自动裁剪（15％）"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "图像：背景转为透明"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "图像：背景转为透明（15％）"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "图像：颜色黑色转Alpha通道"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "图像：颜色黑色转Alpha通道（15％）"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "图像：颜色洋红转Alpha通道"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "图像：颜色洋红转Alpha通道（15％）"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "图像：色彩空间转灰度"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "图像：颜色白色转Alpha通道"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "图像：颜色白色转Alpha通道（15％）"
 
 #: Menu
 msgid "Image: Combine into GIF"

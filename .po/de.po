@@ -247,6 +247,9 @@ msgstr "Bilddateien"
 msgid "Select an image to use as the watermark"
 msgstr "Wählen Sie ein Bild als Wasserzeichen aus"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Geben Sie die Toleranz ein (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Geben Sie die Größe ein."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Bild: Automatischer Zuschnitt"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Bild: Automatischer Zuschnitt (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Bild: Hintergrund zu Alpha"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Bild: Hintergrund zu Alpha (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Bild: Schwarz zu Alpha"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Bild: Schwarz zu Alpha (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Bild: Magenta zu Alpha"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Bild: Magenta zu Alpha (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Bild: In Graustufen umwandeln"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Bild: Weiß zu Alpha"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Bild: Weiß zu Alpha (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

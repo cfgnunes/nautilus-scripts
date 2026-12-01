@@ -247,6 +247,9 @@ msgstr "Fișiere imagine"
 msgid "Select an image to use as the watermark"
 msgstr "Selectați o imagine de folosit ca filigran"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Introduceți toleranța (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Introduceți dimensiunea țintă."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Imagine: decupare automată"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Imagine: decupare automată (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Imagine: fundal în alfa"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Imagine: fundal în alfa (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Imagine: negru în alfa"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Imagine: negru în alfa (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Imagine: magenta în alfa"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Imagine: magenta în alfa (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Imagine: spațiu de culoare în gri"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Imagine: alb în alfa"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Imagine: alb în alfa (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

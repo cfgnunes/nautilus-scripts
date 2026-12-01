@@ -247,6 +247,9 @@ msgstr "छवि फ़ाइलें"
 msgid "Select an image to use as the watermark"
 msgstr "वॉटरमार्क के रूप में उपयोग करने के लिए एक छवि चुनें"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "सहनशीलता दर्ज करें (0-100%)।"
+
 msgid "Enter the target size."
 msgstr "आकार दर्ज करें।"
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "छवि: स्वचालित क्रॉप"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "छवि: स्वचालित क्रॉप (15 प्रतिशत)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "छवि: बैकग्राउंड को अल्फ़ा बनाएँ"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "छवि: बैकग्राउंड को अल्फ़ा बनाएँ (15 प्रतिशत)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "छवि: रंग काला को अल्फ़ा बनाएँ"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "छवि: रंग काला को अल्फ़ा बनाएँ (15 प्रतिशत)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "छवि: रंग मैजेंटा को अल्फ़ा बनाएँ"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "छवि: रंग मैजेंटा को अल्फ़ा बनाएँ (15 प्रतिशत)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "छवि: कलरस्पेस को ग्रे बनाएँ"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "छवि: रंग सफेद को अल्फ़ा बनाएँ"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "छवि: रंग सफेद को अल्फ़ा बनाएँ (15 प्रतिशत)"
 
 #: Menu
 msgid "Image: Combine into GIF"

@@ -247,6 +247,9 @@ msgstr "Şəkil faylları"
 msgid "Select an image to use as the watermark"
 msgstr "Su nişanı kimi istifadə ediləcək şəkli seçin"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Tolerantlığı daxil edin (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Hədəf ölçünü daxil edin."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Şəkil: Avtomatik kəs"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Şəkil: Avtomatik kəs (15 faiz)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Şəkil: Fonu şəffaf et"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Şəkil: Fonu şəffaf et (15 faiz)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Şəkil: Qara rəngi şəffaf et"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Şəkil: Qara rəngi şəffaf et (15 faiz)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Şəkil: Macenta rəngini şəffaf et"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Şəkil: Macenta rəngini şəffaf et (15 faiz)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Şəkil: Rəng fəzasını boz rəngə çevir"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Şəkil: Ağ rəngi şəffaf et"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Şəkil: Ağ rəngi şəffaf et (15 faiz)"
 
 #: Menu
 msgid "Image: Combine into GIF"

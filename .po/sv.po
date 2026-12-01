@@ -247,6 +247,9 @@ msgstr "Bildfiler"
 msgid "Select an image to use as the watermark"
 msgstr "Välj en bild att använda som vattenstämpel"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Ange toleransen (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Ange målstorleken."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Bild: automatisk beskärning"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Bild: automatisk beskärning (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Bild: bakgrund till alfa"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Bild: bakgrund till alfa (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Bild: svart till alfa"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Bild: svart till alfa (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Bild: magenta till alfa"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Bild: magenta till alfa (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Bild: färgrymd till grått"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Bild: vitt till alfa"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Bild: vitt till alfa (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

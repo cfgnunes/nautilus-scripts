@@ -247,6 +247,9 @@ msgstr "Ficheiros de imagem"
 msgid "Select an image to use as the watermark"
 msgstr "Selecione uma imagem para usar como marca de água"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Introduza a tolerância (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Introduza o tamanho."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Imagem: Corte automático"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Imagem: Corte automático (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Imagem: Fundo para alfa"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Imagem: Fundo para alfa (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Imagem: Cor preta para alfa"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Imagem: Cor preta para alfa (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Imagem: Cor magenta para alfa"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Imagem: Cor magenta para alfa (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Imagem: Espaço de cor para cinza"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Imagem: Cor branca para alfa"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Imagem: Cor branca para alfa (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

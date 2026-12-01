@@ -247,6 +247,9 @@ msgstr "Файлы изображений"
 msgid "Select an image to use as the watermark"
 msgstr "Выберите изображение для использования в качестве водяного знака"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Введите допуск (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Введите размер."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Изображение: автоматическая обрезка"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Изображение: автоматическая обрезка (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Изображение: фон в альфа-канал"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Изображение: фон в альфа-канал (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Изображение: черный цвет в альфа-канал"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Изображение: черный цвет в альфа-канал (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Изображение: пурпурный цвет в альфа-канал"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Изображение: пурпурный цвет в альфа-канал (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Изображение: цветовое пространство в с�
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Изображение: белый цвет в альфа-канал"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Изображение: белый цвет в альфа-канал (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

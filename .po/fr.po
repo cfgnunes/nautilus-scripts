@@ -247,6 +247,9 @@ msgstr "Fichiers image"
 msgid "Select an image to use as the watermark"
 msgstr "Sélectionnez une image à utiliser comme filigrane"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Entrez la tolérance (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Entrez la taille."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Image: Rogner automatiquement"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Image: Rogner automatiquement (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Image: Arrière-plan vers alpha"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Image: Arrière-plan vers alpha (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Image: Couleur noir vers alpha"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Image: Couleur noir vers alpha (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Image: Couleur magenta vers alpha"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Image: Couleur magenta vers alpha (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Image: Couleur vers niveaux de gris"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Image: Couleur blanc vers alpha"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Image: Couleur blanc vers alpha (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

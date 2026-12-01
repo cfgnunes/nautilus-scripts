@@ -247,6 +247,9 @@ msgstr "Tệp hình ảnh"
 msgid "Select an image to use as the watermark"
 msgstr "Chọn một ảnh để dùng làm watermark"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Nhập dung sai (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Nhập kích thước."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Hình ảnh: Cắt tự động"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Hình ảnh: Cắt tự động (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Hình ảnh: Nền thành alpha"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Hình ảnh: Nền thành alpha (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Hình ảnh: Chuyển màu đen thành alpha"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Hình ảnh: Chuyển màu đen thành alpha (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Hình ảnh: Chuyển magenta thành alpha"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Hình ảnh: Chuyển magenta thành alpha (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Hình ảnh: Đổi không gian màu sang xám"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Hình ảnh: Chuyển trắng thành alpha"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Hình ảnh: Chuyển trắng thành alpha (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"

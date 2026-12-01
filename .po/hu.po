@@ -247,6 +247,9 @@ msgstr "Képfájlok"
 msgid "Select an image to use as the watermark"
 msgstr "Válasszon egy képet vízjelnek"
 
+msgid "Enter the tolerance (0-100%)."
+msgstr "Adja meg a toleranciát (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Adja meg a célméretet."
 
@@ -1034,16 +1037,8 @@ msgid "Image: Automatic crop"
 msgstr "Kép: automatikus vágás"
 
 #: Menu
-msgid "Image: Automatic crop (15 pct)"
-msgstr "Kép: automatikus vágás (15 pct)"
-
-#: Menu
 msgid "Image: Background to alpha"
 msgstr "Kép: háttér alfává"
-
-#: Menu
-msgid "Image: Background to alpha (15 pct)"
-msgstr "Kép: háttér alfává (15 pct)"
 
 #: Menu
 msgid "Image: Color alpha to black"
@@ -1062,16 +1057,8 @@ msgid "Image: Color black to alpha"
 msgstr "Kép: fekete alfává"
 
 #: Menu
-msgid "Image: Color black to alpha (15 pct)"
-msgstr "Kép: fekete alfává (15 pct)"
-
-#: Menu
 msgid "Image: Color magenta to alpha"
 msgstr "Kép: magenta alfává"
-
-#: Menu
-msgid "Image: Color magenta to alpha (15 pct)"
-msgstr "Kép: magenta alfává (15 pct)"
 
 #: Menu
 msgid "Image: Colorspace to gray"
@@ -1080,10 +1067,6 @@ msgstr "Kép: színtér szürkére"
 #: Menu
 msgid "Image: Color white to alpha"
 msgstr "Kép: fehér alfává"
-
-#: Menu
-msgid "Image: Color white to alpha (15 pct)"
-msgstr "Kép: fehér alfává (15 pct)"
 
 #: Menu
 msgid "Image: Combine into GIF"
