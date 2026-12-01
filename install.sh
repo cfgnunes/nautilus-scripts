@@ -338,6 +338,7 @@ _main() {
     _echo_info "> $(_i18n 'User'): $INSTALL_OWNER"
     _echo_info "> $(_i18n 'Directory'): $INSTALL_DIR"
     _install_scripts "cat_checked_values" "cat_dirs"
+    _compat_older_systems
 
     # Step 3: Install file manager configurations.
     # Install the actions and the keyboard accelerators for
@@ -676,6 +677,19 @@ _close_file_manager() {
     "thunar") _close_file_manager_thunar ;;
     "pcmanfm" | "pcmanfm-qt") _close_file_manager_pcmanfm "$file_manager" ;;
     esac
+}
+
+# HACK: Ensure compatibility with older systems.
+_compat_older_systems() {
+    if _command_exists "bwrap"; then
+        # Check whether 'bwrap' supports '--clearenv'. If not, remove it from
+        # '.common-functions.sh' (for Ubuntu 20.04 and similar older systems).
+        if ! bwrap --help 2>/dev/null | grep -q -- "--clearenv"; then
+            sed -i '/^\s*--clearenv[ \\]*$/d' \
+                "$INSTALL_DIR/.common-functions.sh"
+            _log "[INF] '--clearenv' not supported by 'bwrap'."
+        fi
+    fi
 }
 
 _main "$@"
