@@ -1134,10 +1134,6 @@ msgid "Image: Export to PDF"
 msgstr "छवि: PDF में निर्यात करें"
 
 #: Menu
-msgid "Image: Export to PNG icon"
-msgstr "छवि: PNG आइकन में निर्यात करें"
-
-#: Menu
 msgid "Image: Find similar (65 pct)"
 msgstr "छवि: समान खोजें (65 प्रतिशत)"
 

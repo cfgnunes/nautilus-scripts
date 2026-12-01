@@ -1134,10 +1134,6 @@ msgid "Image: Export to PDF"
 msgstr "תמונה: ייצוא כקובץ PDF"
 
 #: Menu
-msgid "Image: Export to PNG icon"
-msgstr "תמונה: ייצוא כסמל בקובץ PNG"
-
-#: Menu
 msgid "Image: Find similar (65 pct)"
 msgstr "תמונה: איתור תמונות דומות (65 pct)"
 

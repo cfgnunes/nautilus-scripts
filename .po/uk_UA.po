@@ -1134,10 +1134,6 @@ msgid "Image: Export to PDF"
 msgstr "Зображення: експортувати в PDF"
 
 #: Menu
-msgid "Image: Export to PNG icon"
-msgstr "Зображення: експортувати в піктограму PNG"
-
-#: Menu
 msgid "Image: Find similar (65 pct)"
 msgstr "Зображення: знайти схожі (65 pct)"
 

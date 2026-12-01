@@ -1134,10 +1134,6 @@ msgid "Image: Export to PDF"
 msgstr "Beeld: Voer uit na PDF"
 
 #: Menu
-msgid "Image: Export to PNG icon"
-msgstr "Beeld: Voer uit na PNG-ikoon"
-
-#: Menu
 msgid "Image: Find similar (65 pct)"
 msgstr "Beeld: Vind soortgelyke (65 persent)"
 
