@@ -22,16 +22,16 @@ _main() {
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
     msg+="$(_i18n 'Example:') 256"
-    TASK_DIMENSION=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
 
     # Parse a single number (side length in pixels).
-    if [[ ! "$TASK_DIMENSION" =~ ^[[:space:]]*([0-9]+)[[:space:]]*$ ]]; then
+    if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*$ ]]; then
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"
         _exit_script
     fi
-    TASK_DIMENSION="${BASH_REMATCH[1]}"
-    export TASK_DIMENSION
+    TASK_USER_INPUT="${BASH_REMATCH[1]}"
+    export TASK_USER_INPUT
 
     # Check output directory only after displaying dialog boxes to the user.
     output_dir=$(_get_output_dir "par_use_same_dir=true")
@@ -54,7 +54,7 @@ _main_task() {
     output_file=$(_get_output_filename "$input_file" "$output_dir" "
         par_extension_opt=replace
         par_extension=png
-        par_suffix='(icon $TASK_DIMENSION px)'
+        par_suffix='(icon $TASK_USER_INPUT px)'
     ")
 
     # Work on a temporary file.
@@ -70,7 +70,7 @@ _main_task() {
     if [[ "${filename_extension,,}" == ".svg"* ]]; then
 
         std_output=$(inkscape \
-            --export-height=$((TASK_DIMENSION * 2)) \
+            --export-height=$((TASK_USER_INPUT * 2)) \
             --export-filename="$output_file" \
             -- "$input_file" 2>&1)
         _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
@@ -151,9 +151,9 @@ _main_task() {
     # Step 5: 'resize and crop the final image' to add a border.
     std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
         "$input_file_proc" \
-        -resize "${TASK_DIMENSION}x${TASK_DIMENSION}^" \
+        -resize "${TASK_USER_INPUT}x${TASK_USER_INPUT}^" \
         -gravity center \
-        -crop "${TASK_DIMENSION}x${TASK_DIMENSION}+0+0" \
+        -crop "${TASK_USER_INPUT}x${TASK_USER_INPUT}+0+0" \
         -strip \
         +repage \
         "$output_file" 2>&1)

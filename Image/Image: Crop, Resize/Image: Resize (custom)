@@ -20,16 +20,16 @@ _main() {
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
     msg+="$(_i18n 'Example:') 800x600"
-    TASK_DIMENSION=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
 
     # Parse two numbers with any separator and normalize to WxH.
-    if [[ ! "$TASK_DIMENSION" =~ ^[[:space:]]*([0-9]+)[^0-9]+([0-9]+)[[:space:]]*$ ]]; then
+    if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[^0-9]+([0-9]+)[[:space:]]*$ ]]; then
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"
         _exit_script
     fi
-    TASK_DIMENSION="${BASH_REMATCH[1]}x${BASH_REMATCH[2]}"
-    export TASK_DIMENSION
+    TASK_USER_INPUT="${BASH_REMATCH[1]}x${BASH_REMATCH[2]}"
+    export TASK_USER_INPUT
 
     # Check output directory only after displaying dialog boxes to the user.
     output_dir=$(_get_output_dir "par_use_same_dir=true")
@@ -46,14 +46,14 @@ _main_task() {
     local std_output=""
 
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
-        "par_extension_opt=preserve; par_suffix='($TASK_DIMENSION)'")
+        "par_extension_opt=preserve; par_suffix='($TASK_USER_INPUT)'")
 
     # Run the main process.
     std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
         "$input_file" \
-        -resize "${TASK_DIMENSION}^" \
+        -resize "${TASK_USER_INPUT}^" \
         -gravity center \
-        -crop "${TASK_DIMENSION}+0+0" \
+        -crop "${TASK_USER_INPUT}+0+0" \
         -strip \
         +repage \
         "$output_file" 2>&1)
