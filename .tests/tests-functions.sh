@@ -63,13 +63,14 @@ _main() {
     __run_command_exists
     __run_convert_delimited_string_to_text
     __run_convert_text_to_delimited_string
+    __run_delete_items
     __run_deps_get_dependency_value
+    __run_deps_is_package_installed
     __run_directory_push_pop
     __run_find_filtered_files
     __run_get_available_app
+    __run_get_available_file_manager
     __run_get_dirname
-    __run_get_file_encoding
-    __run_get_file_mime
     __run_get_filename_extension
     __run_get_filename_next_suffix
     __run_get_filenames_file_manager
@@ -91,8 +92,9 @@ _main() {
     __run_move_file
     __run_move_file_errors
     __run_parse_parameters
+    __run_precompiled_resolve_url
+    __run_recent_scripts_add
     __run_run_function_parallel
-    _command_exists "bwrap" && __run_run_in_sandbox
     __run_run_task_parallel
     __run_session_environment
     __run_storage_text
@@ -104,9 +106,17 @@ _main() {
     __run_text_remove_empty_lines
     __run_text_remove_pwd
     __run_text_uri_decode
-    __run_validate_file_mime
-    __run_validate_file_mime_parallel
+    __run_url_grep
     __run_validate_files_count
+    __run_xdg_get_default_app
+
+    _command_exists "file" && __run_get_file_encoding
+    _command_exists "file" && __run_get_file_mime
+    _command_exists "file" && __run_validate_file_mime
+    _command_exists "file" && __run_validate_file_mime_parallel
+    _command_exists "gio" && __run_gio_translate_path
+    _command_exists "tar" && _command_exists "gzip" && __run_tarball_extract
+    _command_exists "bwrap" && __run_run_in_sandbox
 
     rm -rf -- "$_TEMP_DIR"
 
@@ -1330,6 +1340,95 @@ __run_parse_parameters() {
     __test_equal "Name without 'par_' prefix is accepted." "1" "$other"
 }
 
+__run_recent_scripts_add() {
+    local fake_root="$_TEMP_DIR_TEST/root"
+    local recent_dir=""
+    local script_name=""
+    local running_script=""
+    local output=""
+    local i=0
+
+    # '_recent_scripts_add' links the running script ('$0'), so the tests
+    # expect a link to this file. 'ROOT_DIR' is changed only in subshells to
+    # keep the real "Accessed recently" directory untouched.
+    __recent_add() {
+        (
+            ROOT_DIR="$fake_root"
+            _recent_scripts_add
+        )
+    }
+    __recent_list() {
+        find "$recent_dir" -mindepth 1 -printf '%f\n' |
+            LC_ALL=C sort | tr '\n' '|'
+    }
+
+    script_name=$(_get_script_name)
+    running_script=$(readlink -f -- "$SCRIPT_DIR/$(basename -- "$0")")
+
+    __create_temp_files
+    mkdir -p "$fake_root"
+    recent_dir="$fake_root/$(_i18n 'Accessed recently')"
+
+    __recent_add
+    __test_equal "Creates the directory and one numbered link." \
+        "01 $script_name|" "$(__recent_list)"
+    __test_equal "The link points to the running script." \
+        "$running_script" "$(readlink -f -- "$recent_dir/01 $script_name")"
+
+    __recent_add
+    __test_equal "Running again does not duplicate the link." \
+        "01 $script_name|" "$(__recent_list)"
+
+    # The running script goes first and the older entries are renumbered.
+    ln -s -- "$_TEMP_FILE1" "$recent_dir/02 other1"
+    ln -s -- "$_TEMP_FILE2" "$recent_dir/03 other2"
+    __recent_add
+    __test_equal "Running script goes first, others are renumbered." \
+        "01 $script_name|02 other1|03 other2|" "$(__recent_list)"
+
+    # A script that is already in the list moves to the top.
+    rm -f -- "$recent_dir/01 $script_name"
+    ln -s -- "$running_script" "$recent_dir/03 $script_name"
+    __recent_add
+    __test_equal "Existing entry moves to the top." \
+        "01 $script_name|02 other1|03 other2|" "$(__recent_list)"
+
+    # Broken links are removed.
+    ln -s -- "$_TEMP_DIR_TEST/missing" "$recent_dir/09 broken"
+    __recent_add
+    __test_equal "Broken links are removed." \
+        "01 $script_name|02 other1|03 other2|" "$(__recent_list)"
+
+    # Only the most recent links are kept.
+    rm -rf -- "$recent_dir"
+    mkdir -p "$recent_dir"
+    for ((i = 1; i <= 20; i++)); do
+        ln -s -- "$_TEMP_FILE1" "$recent_dir/$(printf '%02d' "$i") old$i"
+    done
+    __recent_add
+    __test_equal "Keeps at most ACCESSED_RECENTLY_LINKS_TO_KEEP links." \
+        "$ACCESSED_RECENTLY_LINKS_TO_KEEP" \
+        "$(find "$recent_dir" -maxdepth 1 -type l | wc -l)"
+    __test_path_exists "Newest link is kept at the top." "true" \
+        "$recent_dir/01 $script_name"
+    __test_path_exists "Oldest links are removed." "false" "$recent_dir/20 old20"
+
+    # A read-only directory returns 1 (root ignores permissions).
+    if ((EUID != 0)); then
+        chmod a-w "$recent_dir"
+        output=$(
+            ROOT_DIR="$fake_root"
+            _recent_scripts_add
+            printf "%s" "$?"
+        )
+        chmod u+w "$recent_dir"
+        __test_equal "Read-only directory returns 1." "1" "$output"
+    fi
+
+    unset -f __recent_add __recent_list
+    __clean_temp_files
+}
+
 __run_run_function_parallel() {
     local output=""
 
@@ -1828,6 +1927,225 @@ __run_text_uri_decode() {
     expected_output=""
     output=$(_text_uri_decode "$input")
     __test_equal "file:// without a path." "$expected_output" "$output"
+}
+
+__run_gio_translate_path() {
+    local output=""
+    local exit_code=0
+
+    __create_temp_files
+
+    output=$(_gio_translate_path "$_TEMP_FILE1") || exit_code=$?
+    __test_equal "Local path is kept." "$_TEMP_FILE1" "$output"
+    __test_equal "Local path returns 0." "0" "$exit_code"
+
+    exit_code=0
+    output=$(_gio_translate_path "$_TEMP_DIR_TEST/missing") || exit_code=$?
+    __test_equal "Missing path is returned unchanged." \
+        "$_TEMP_DIR_TEST/missing" "$output"
+    __test_equal "Missing path returns 1." "1" "$exit_code"
+
+    __clean_temp_files
+}
+
+__run_precompiled_resolve_url() {
+    local output=""
+    local exit_code=0
+
+    # Stub the network call; the subshell keeps the real function intact.
+    __resolve_with_stub() {
+        # shellcheck disable=SC2317,SC2329
+        _url_grep() {
+            printf "%s|%s" "$1" "$2" >"$_TEMP_DIR/url_grep_args"
+            printf "%s" "$__STUB_RESULT"
+        }
+        _precompiled_resolve_url "$1"
+    }
+
+    output=$(_precompiled_resolve_url "https://example.com/app.tar.gz")
+    __test_equal "Plain URL is returned unchanged." \
+        "https://example.com/app.tar.gz" "$output"
+
+    __STUB_RESULT="https://github.com/o/r/releases/download/v1/app.tgz"
+    output=$(__resolve_with_stub "github|owner/repo|app.*tgz")
+    __test_equal "GitHub spec returns the resolved URL." \
+        "$__STUB_RESULT" "$output"
+    __test_equal "GitHub spec queries the latest release API." \
+        "https://api.github.com/repos/owner/repo/releases/latest|app.*tgz" \
+        "$(<"$_TEMP_DIR/url_grep_args")"
+
+    __STUB_RESULT="/files/app.tar.xz"
+    output=$(__resolve_with_stub "url_regex|https://example.com/dl/page|/files/.*xz")
+    __test_equal "Relative match gets scheme and host." \
+        "https://example.com/files/app.tar.xz" "$output"
+
+    __STUB_RESULT="https://cdn.example.com/app.tar.xz"
+    output=$(__resolve_with_stub "url_regex|https://example.com/dl|https.*xz")
+    __test_equal "Absolute match is kept." "$__STUB_RESULT" "$output"
+
+    __STUB_RESULT=""
+    exit_code=0
+    output=$(__resolve_with_stub "github|owner/repo|nomatch") || exit_code=$?
+    __test_equal "No match returns 1." "1" "$exit_code"
+    __test_equal "No match prints nothing." "" "$output"
+
+    unset -f __resolve_with_stub
+    unset __STUB_RESULT
+}
+
+__run_tarball_extract() {
+    local src="$_TEMP_DIR_TEST/src"
+    local out="$_TEMP_DIR_TEST/out"
+
+    __create_temp_files
+
+    __test_exit_code "Unsupported extension returns 1." 1 \
+        _tarball_extract "$_TEMP_FILE1" "$out"
+
+    # Archive with a top-level directory: the directory is stripped.
+    mkdir -p "$src/top"
+    printf "a" >"$src/top/a.txt"
+    tar --create --gzip --file="$_TEMP_DIR_TEST/top.tar.gz" \
+        --directory="$src" top
+    _tarball_extract "$_TEMP_DIR_TEST/top.tar.gz" "$out"
+    __test_path_exists "Top-level directory is stripped." "true" "$out/a.txt"
+    __test_path_exists "Top-level directory is not recreated." "false" "$out/top"
+    __test_path_exists "Source is kept by default." "true" \
+        "$_TEMP_DIR_TEST/top.tar.gz"
+
+    # Flat archive: nothing is stripped.
+    rm -rf "$out"
+    tar --create --gzip --file="$_TEMP_DIR_TEST/flat.tgz" \
+        --directory="$src/top" a.txt
+    _tarball_extract "$_TEMP_DIR_TEST/flat.tgz" "$out" "true"
+    __test_path_exists "Flat archive is extracted." "true" "$out/a.txt"
+    __test_path_exists "Source is removed with par_remove." "false" \
+        "$_TEMP_DIR_TEST/flat.tgz"
+
+    __clean_temp_files
+}
+
+__run_url_grep() {
+    __test_exit_code "Empty URL returns 1." 1 _url_grep "" "regex"
+    __test_exit_code "Empty regex returns 1." 1 _url_grep "https://example.com" ""
+}
+
+__run_deps_is_package_installed() {
+    __test_exit_code "Unknown package manager returns 1." 1 \
+        _deps_is_package_installed "unknown-manager" "pkg"
+    __test_exit_code "Missing precompiled package returns 1." 1 \
+        _deps_is_package_installed "precompiled" "no-such-package-xyz"
+    __test_exit_code "Missing precompiled package with '~' returns 1." 1 \
+        _deps_is_package_installed "precompiled" "install~no-such-package-xyz"
+}
+
+__run_delete_items() {
+    local -a items=()
+    local info_file="$_TEMP_DIR/delete_info"
+
+    # Always use 'rm' and never the real trash. Answer comes from the argument.
+    __delete_with() {
+        local answer=$1
+        shift
+        # shellcheck disable=SC2317,SC2329
+        _command_exists() { return 1; }
+        # shellcheck disable=SC2317,SC2329
+        _display_question_box() { [[ "$answer" == "yes" ]]; }
+        # shellcheck disable=SC2317,SC2329
+        _display_info_box() { printf "%s" "$1" >"$info_file"; }
+        # shellcheck disable=SC2317,SC2329
+        _get_working_directory() { printf "%s" "$_TEMP_DIR_TEST"; }
+        _delete_items "$@"
+    }
+
+    __create_temp_files
+    items=("$_TEMP_FILE1" "$_TEMP_FILE2")
+    (__delete_with "no" items)
+    __test_path_exists "Declining keeps the first file." "true" "$_TEMP_FILE1"
+    __test_path_exists "Declining keeps the second file." "true" "$_TEMP_FILE2"
+
+    rm -f "$info_file"
+    (__delete_with "yes" items)
+    __test_path_exists "Confirming deletes the first file." "false" "$_TEMP_FILE1"
+    __test_path_exists "Confirming deletes the second file." "false" "$_TEMP_FILE2"
+    __test_path_exists "Unselected file is kept." "true" "$_TEMP_FILE3"
+    __test_path_exists "Success message is shown." "true" "$info_file"
+    __test_equal "Caller's array is not changed." \
+        "$_TEMP_FILE1|$_TEMP_FILE2" "$(IFS="|" && printf "%s" "${items[*]}")"
+
+    # Relative names are resolved against the working directory.
+    __create_temp_files
+    items=("file1" "file2")
+    (__delete_with "yes" items)
+    __test_path_exists "Relative item is deleted (file1)." "false" "$_TEMP_FILE1"
+    __test_path_exists "Relative item is deleted (file2)." "false" "$_TEMP_FILE2"
+    __test_path_exists "Other file is kept with relative items." "true" \
+        "$_TEMP_FILE3"
+
+    unset -f __delete_with
+    __clean_temp_files
+}
+
+__run_get_available_file_manager() {
+    local output=""
+    local exit_code=0
+
+    __fm_with() {
+        # Names differ from the locals of the tested function (dynamic scope).
+        local stub_default=$1
+        local stub_available=$2
+        # shellcheck disable=SC2317,SC2329
+        _xdg_get_default_app() { printf "%s" "$stub_default"; }
+        # shellcheck disable=SC2317,SC2329
+        _get_available_app() { printf "%s" "$stub_available"; }
+        _get_available_file_manager
+    }
+
+    output=$(__fm_with "org.kde.dolphin" "thunar")
+    __test_equal "Known default wins over installed apps." "dolphin" "$output"
+
+    output=$(__fm_with "" "thunar")
+    __test_equal "Installed app is used without a default." "thunar" "$output"
+
+    output=$(__fm_with "custom-fm" "")
+    __test_equal "Unknown default is the last resort." "custom-fm" "$output"
+
+    output=$(__fm_with "custom-fm" "caja")
+    __test_equal "Installed app wins over an unknown default." "caja" "$output"
+
+    output=$(__fm_with "" "") || exit_code=$?
+    __test_equal "No file manager prints nothing." "" "$output"
+    __test_equal "No file manager returns 1." "1" "$exit_code"
+
+    unset -f __fm_with
+}
+
+__run_xdg_get_default_app() {
+    local message_file="$_TEMP_DIR/xdg_message"
+    local exit_code=0
+
+    # Hide the MIME tools so that no default application is found.
+    # shellcheck disable=SC2329
+    __xdg_without_tools() {
+        (
+            # shellcheck disable=SC2317,SC2329
+            _command_exists() { return 1; }
+            "$@"
+        )
+    }
+
+    __test_exit_code "Quiet mode returns 1 without a default." 1 \
+        __xdg_without_tools _xdg_get_default_app "x-test/none" "true"
+
+    rm -f "$message_file"
+    __invoke_guarded "$message_file" __xdg_without_tools \
+        _xdg_get_default_app "x-test/none" "false" || exit_code=$?
+    __test_equal "Non-quiet mode exits the script." "2" "$exit_code"
+    __test_equal "Non-quiet mode shows the MIME type in the error." \
+        "true" "$([[ "$(<"$message_file")" == *"'x-test/none'"* ]] &&
+            printf true || printf false)"
+
+    unset -f __xdg_without_tools
 }
 
 __run_validate_file_mime() {
