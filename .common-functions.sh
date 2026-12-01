@@ -2194,11 +2194,11 @@ _display_info_box() {
 #      list. If not provided, the default value is 'items'.
 #   - "par_action": The action to perform on the selected items.
 #      Supported values:
+#      - "delete_item": Deletes the selected items after user confirmation.
 #      - "open_file": Opens the selected files with the default application.
 #      - "open_location": Opens the file manager at the location of the
 #        selected items.
 #      - "open_url": Opens the selected URLs in the default web browser.
-#      - "delete_item": Deletes the selected items after user confirmation.
 #   - "par_resolve_links": A boolean-like string ('true' or 'false')
 #     indicating whether symbolic links in item paths should be resolved to
 #     their target locations when opening the item's location. Defaults to
@@ -2284,6 +2284,9 @@ _display_select_box() {
         local msg=""
         if ((items_count > 0)); then
             case "$par_action" in
+            "delete_item")
+                msg=" $(_i18n 'Select the ones to delete:')"
+                ;;
             "open_file")
                 msg=" $(_i18n 'Select the ones to open:')"
                 ;;
@@ -2292,9 +2295,6 @@ _display_select_box() {
                 ;;
             "open_url")
                 msg=" $(_i18n 'Select the ones to open in the web browser:')"
-                ;;
-            "delete_item")
-                msg=" $(_i18n 'Select the ones to delete:')"
                 ;;
             esac
         fi
@@ -2439,24 +2439,18 @@ _display_select_box() {
     # Run the action on the selected items, or print the selection.
     if ((items_count > 0)) && [[ -n "$selected_items" ]]; then
         local -a selected_array=()
-        case "$par_action" in
-        "open_file")
-            read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
-            _open_items "selected_array"
-            ;;
-        "open_location")
-            read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
-            _open_items_locations "selected_array" "$par_resolve_links"
-            ;;
-        "open_url")
-            local urls=$selected_items
-            urls=$(printf "%s" "$urls" |
+        if [[ "$par_action" == "open_url" ]]; then
+            selected_items=$(printf "%s" "$selected_items" |
                 sed -E "s_(^|$ITEM_SEP)([^$ITEM_SEP]+)_\1https://\2_g" |
                 sed -E "s_https://(https?://)_\1_g")
-            read -r -d "" -a selected_array < <(printf "%s" "$urls")
-            _open_items "selected_array"
-            ;;
+        fi
+        read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
+        case "$par_action" in
         "delete_item") _delete_items "selected_array" ;;
+        "open_file" | "open_url") _open_items "selected_array" ;;
+        "open_location")
+            _open_items_locations "selected_array" "$par_resolve_links"
+            ;;
         esac
     fi
 }
