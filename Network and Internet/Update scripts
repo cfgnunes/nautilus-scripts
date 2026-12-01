@@ -65,9 +65,7 @@ _main() {
     fi
     msg+="\n\n"
     msg+="$(_i18n 'Would you like to continue?')"
-    if ! _display_question_box "$msg"; then
-        _exit_script
-    fi
+    _display_question_box "$msg" || _exit_script
 
     # Display a wait box while updating the scripts.
     msg="$(_i18n 'Updating the scripts. Please wait...')"

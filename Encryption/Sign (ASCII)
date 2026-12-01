@@ -88,9 +88,7 @@ _get_id_sign() {
         msg+="$(_i18n 'No secret keys were found.')"
         msg+="\n\n"
         msg+="$(_i18n 'Would you like to import a key now?')"
-        if ! _display_question_box "$msg"; then
-            _exit_script
-        fi
+        _display_question_box "$msg" || _exit_script
         _import_key
         keys=$(_get_secret_keys)
         if [[ -z "$keys" ]]; then

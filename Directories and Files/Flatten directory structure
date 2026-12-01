@@ -18,9 +18,7 @@ _main() {
     msg+="$(_i18n 'This action will move all files from subdirectories to the root of the selected directory.')"
     msg+="\n\n"
     msg+="$(_i18n 'Would you like to continue?')"
-    if ! _display_question_box "$msg"; then
-        _exit_script
-    fi
+    _display_question_box "$msg" || _exit_script
 
     # Run the main process.
     _flatten_directory "${input_files[0]}"

@@ -944,9 +944,7 @@ _deps_install_missing_packages() {
     msg+="$pkg_names"
     msg+="\n\n"
     msg+="$(_i18n 'Would you like to install them?')"
-    if ! _display_question_box "$msg"; then
-        _exit_script
-    fi
+    _display_question_box "$msg" || _exit_script
     _deps_install_packages "$packages_install" "$post_install"
     _deps_installation_check "$packages_install"
 }
@@ -3465,9 +3463,7 @@ _get_files() {
         msg+="$(_i18n 'Each file inside this directory will be processed individually.')"
         msg+="\n\n"
         msg+="$(_i18n 'Would you like to continue?')"
-        if ! _display_question_box "$msg"; then
-            _exit_script
-        fi
+        _display_question_box "$msg" || _exit_script
         touch -- "$TEMP_CONTROL_BATCH_ENABLED"
         find_parameters="-mindepth 1 -maxdepth 1"
     elif [[ "$par_recursive" == "false" ]]; then
