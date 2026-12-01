@@ -23,13 +23,16 @@ _compat_older_systems() {
         fi
     fi
 
-    # Adjust package '7zip' for older Ubuntu LTS versions (16, 18, 20, 22).
+    # Adjust package '7zip' for older Debian/Ubuntu LTS versions.
     if [[ "$os_name" == *"buntu 16"* ||
         "$os_name" == *"buntu 18"* ||
         "$os_name" == *"buntu 20"* ||
-        "$os_name" == *"buntu 22"* ]]; then
-        # Use precompiled binaries for '7zip' on older Ubuntu LTS versions.
+        "$os_name" == *"buntu 22"* ||
+        "$os_name" == *"Debian GNU/Linux 9"* ||
+        "$os_name" == *"Debian GNU/Linux 10"* ||
+        "$os_name" == *"Debian GNU/Linux 11"* ||
+        "$os_name" == *"Debian GNU/Linux 12"* ]]; then
         sed -i 's/apt:\s*7zip/apt: p7zip-full/' "$INSTALL_DIR/.pkg-map.sh"
-        _log "[INF] Adjusted package '7zip' for older Ubuntu LTS versions."
+        _log "[INF] Adjusted package name '7zip' for older systems."
     fi
 }
