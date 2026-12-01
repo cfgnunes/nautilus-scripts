@@ -22,13 +22,12 @@ _main() {
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
     TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
     TASK_USER_INPUT=${TASK_USER_INPUT^^}
-
-    # Parse a size accepted by GNU split. Unitless values are megabytes.
     if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*(B|K|M|G|T|P|E|Z|Y|KB|MB|GB|TB|PB|EB|ZB|YB)?[[:space:]]*$ ]]; then
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"
         _exit_script
     fi
+    # Unitless values are considered megabytes.
     TASK_USER_INPUT="${BASH_REMATCH[1]}${BASH_REMATCH[2]:-M}"
     export TASK_USER_INPUT
 
