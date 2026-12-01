@@ -259,7 +259,6 @@ __invoke_guarded() {
 # -----------------------------------------------------------------------------
 # SECTION: Tests (same order as in _main)
 # -----------------------------------------------------------------------------
-
 __run_source_common_functions() {
     __test_equal "Check ITEM_SEP." "$ITEM_SEP" $'\r'
     __test_equal "Check PREFIX_OUTPUT_DIR." "Output" "$PREFIX_OUTPUT_DIR"
@@ -372,6 +371,53 @@ __run_convert_text_to_delimited_string() {
         "$expected_output" "$output"
 }
 
+__run_delete_items() {
+    local -a items=()
+    local info_file="$_TEMP_DIR/delete_info"
+
+    # Always use 'rm' and never the real trash. Answer comes from the argument.
+    __delete_with() {
+        local answer=$1
+        shift
+        # shellcheck disable=SC2317,SC2329
+        _command_exists() { return 1; }
+        # shellcheck disable=SC2317,SC2329
+        _display_question_box() { [[ "$answer" == "yes" ]]; }
+        # shellcheck disable=SC2317,SC2329
+        _display_info_box() { printf "%s" "$1" >"$info_file"; }
+        # shellcheck disable=SC2317,SC2329
+        _get_working_directory() { printf "%s" "$_TEMP_DIR_TEST"; }
+        _delete_items "$@"
+    }
+
+    __create_temp_files
+    items=("$_TEMP_FILE1" "$_TEMP_FILE2")
+    (__delete_with "no" items)
+    __test_path_exists "Declining keeps the first file." "true" "$_TEMP_FILE1"
+    __test_path_exists "Declining keeps the second file." "true" "$_TEMP_FILE2"
+
+    rm -f "$info_file"
+    (__delete_with "yes" items)
+    __test_path_exists "Confirming deletes the first file." "false" "$_TEMP_FILE1"
+    __test_path_exists "Confirming deletes the second file." "false" "$_TEMP_FILE2"
+    __test_path_exists "Unselected file is kept." "true" "$_TEMP_FILE3"
+    __test_path_exists "Success message is shown." "true" "$info_file"
+    __test_equal "Caller's array is not changed." \
+        "$_TEMP_FILE1|$_TEMP_FILE2" "$(IFS="|" && printf "%s" "${items[*]}")"
+
+    # Relative names are resolved against the working directory.
+    __create_temp_files
+    items=("file1" "file2")
+    (__delete_with "yes" items)
+    __test_path_exists "Relative item is deleted (file1)." "false" "$_TEMP_FILE1"
+    __test_path_exists "Relative item is deleted (file2)." "false" "$_TEMP_FILE2"
+    __test_path_exists "Other file is kept with relative items." "true" \
+        "$_TEMP_FILE3"
+
+    unset -f __delete_with
+    __clean_temp_files
+}
+
 __run_deps_get_dependency_value() {
     local expected_output=""
     local output=""
@@ -403,6 +449,15 @@ __run_deps_get_dependency_value() {
     expected_output='rm -f /var/log/clamav/freshclam.log; sed -i "/^NotifyClamd/d" /etc/clamav/freshclam.conf 2>/dev/null; freshclam --quiet'
     __test_equal "Wildcard package manager in POST_INSTALL." \
         "$expected_output" "$output"
+}
+
+__run_deps_is_package_installed() {
+    __test_exit_code "Unknown package manager returns 1." 1 \
+        _deps_is_package_installed "unknown-manager" "pkg"
+    __test_exit_code "Missing precompiled package returns 1." 1 \
+        _deps_is_package_installed "precompiled" "no-such-package-xyz"
+    __test_exit_code "Missing precompiled package with '~' returns 1." 1 \
+        _deps_is_package_installed "precompiled" "install~no-such-package-xyz"
 }
 
 __run_directory_push_pop() {
@@ -494,14 +549,6 @@ __run_find_filtered_files() {
     __clean_temp_files
 }
 
-__is_gui_session_with() {
-    DISPLAY=$1 WAYLAND_DISPLAY=$2 _is_gui_session
-}
-
-__is_qt_desktop_with() {
-    XDG_CURRENT_DESKTOP=$1 _is_qt_desktop
-}
-
 __run_get_available_app() {
     local output=""
     # Passed by name to '_get_available_app'.
@@ -512,6 +559,40 @@ __run_get_available_app() {
     __test_equal "Return the first available command." "bash" "$output"
     __test_exit_code "No command from the list exists." 1 \
         _get_available_app "missing"
+}
+
+__run_get_available_file_manager() {
+    local output=""
+    local exit_code=0
+
+    __fm_with() {
+        # Names differ from the locals of the tested function (dynamic scope).
+        local stub_default=$1
+        local stub_available=$2
+        # shellcheck disable=SC2317,SC2329
+        _xdg_get_default_app() { printf "%s" "$stub_default"; }
+        # shellcheck disable=SC2317,SC2329
+        _get_available_app() { printf "%s" "$stub_available"; }
+        _get_available_file_manager
+    }
+
+    output=$(__fm_with "org.kde.dolphin" "thunar")
+    __test_equal "Known default wins over installed apps." "dolphin" "$output"
+
+    output=$(__fm_with "" "thunar")
+    __test_equal "Installed app is used without a default." "thunar" "$output"
+
+    output=$(__fm_with "custom-fm" "")
+    __test_equal "Unknown default is the last resort." "custom-fm" "$output"
+
+    output=$(__fm_with "custom-fm" "caja")
+    __test_equal "Installed app wins over an unknown default." "caja" "$output"
+
+    output=$(__fm_with "" "") || exit_code=$?
+    __test_equal "No file manager prints nothing." "" "$output"
+    __test_equal "No file manager returns 1." "1" "$exit_code"
+
+    unset -f __fm_with
 }
 
 __run_get_dirname() {
@@ -534,43 +615,6 @@ __run_get_dirname() {
     expected_output="/"
     output=$(_get_dirname "$input")
     __test_equal "$input" "$expected_output" "$output"
-}
-
-__run_get_file_encoding() {
-    local expected_output=""
-    local output=""
-
-    __create_temp_files
-    output=$(_get_file_encoding "$_TEMP_FILE1")
-    __test_equal "Encoding is not empty." "false" \
-        "$([[ -z "$output" ]] && echo true || echo false)"
-
-    output=$(_get_file_encoding "$_TEMP_DIR/nonexistent_file")
-    expected_output=""
-    __test_equal "Non-existent file returns empty." "$expected_output" "$output"
-
-    __clean_temp_files
-}
-
-__run_get_file_mime() {
-    local expected_output=""
-    local output=""
-
-    __create_temp_files
-    output=$(_get_file_mime "$_TEMP_FILE1")
-    __test_equal "MIME type is not empty." "false" "$([[ -z "$output" ]] && echo true || echo false)"
-    __test_equal "MIME type contains text." "true" \
-        "$(grep --quiet "text" <<<"$output" && echo true || echo false)"
-
-    output=$(_get_file_mime "$_TEMP_DIR/nonexistent_file")
-    expected_output=""
-    __test_equal "Non-existent file returns empty." "$expected_output" "$output"
-
-    output=$(_get_file_mime "$_TEMP_DIR_TEST")
-    expected_output="inode/directory"
-    __test_equal "Directory MIME type." "$expected_output" "$output"
-
-    __clean_temp_files
 }
 
 __run_get_filename_extension() {
@@ -1340,6 +1384,51 @@ __run_parse_parameters() {
     __test_equal "Name without 'par_' prefix is accepted." "1" "$other"
 }
 
+__run_precompiled_resolve_url() {
+    local output=""
+    local exit_code=0
+
+    # Stub the network call; the subshell keeps the real function intact.
+    __resolve_with_stub() {
+        # shellcheck disable=SC2317,SC2329
+        _url_grep() {
+            printf "%s|%s" "$1" "$2" >"$_TEMP_DIR/url_grep_args"
+            printf "%s" "$__STUB_RESULT"
+        }
+        _precompiled_resolve_url "$1"
+    }
+
+    output=$(_precompiled_resolve_url "https://example.com/app.tar.gz")
+    __test_equal "Plain URL is returned unchanged." \
+        "https://example.com/app.tar.gz" "$output"
+
+    __STUB_RESULT="https://github.com/o/r/releases/download/v1/app.tgz"
+    output=$(__resolve_with_stub "github|owner/repo|app.*tgz")
+    __test_equal "GitHub spec returns the resolved URL." \
+        "$__STUB_RESULT" "$output"
+    __test_equal "GitHub spec queries the latest release API." \
+        "https://api.github.com/repos/owner/repo/releases/latest|app.*tgz" \
+        "$(<"$_TEMP_DIR/url_grep_args")"
+
+    __STUB_RESULT="/files/app.tar.xz"
+    output=$(__resolve_with_stub "url_regex|https://example.com/dl/page|/files/.*xz")
+    __test_equal "Relative match gets scheme and host." \
+        "https://example.com/files/app.tar.xz" "$output"
+
+    __STUB_RESULT="https://cdn.example.com/app.tar.xz"
+    output=$(__resolve_with_stub "url_regex|https://example.com/dl|https.*xz")
+    __test_equal "Absolute match is kept." "$__STUB_RESULT" "$output"
+
+    __STUB_RESULT=""
+    exit_code=0
+    output=$(__resolve_with_stub "github|owner/repo|nomatch") || exit_code=$?
+    __test_equal "No match returns 1." "1" "$exit_code"
+    __test_equal "No match prints nothing." "" "$output"
+
+    unset -f __resolve_with_stub
+    unset __STUB_RESULT
+}
+
 __run_recent_scripts_add() {
     local fake_root="$_TEMP_DIR_TEST/root"
     local recent_dir=""
@@ -1452,43 +1541,6 @@ __run_run_function_parallel() {
     __test_equal "Empty item list runs nothing." "" "$output"
 }
 
-__run_run_in_sandbox() {
-    local output=""
-    local out_dir="$_TEMP_DIR/sandbox_out"
-    mkdir --parents -- "$out_dir"
-    output=$(_run_in_sandbox "" "false" echo "ok")
-    __test_equal "Sandbox runs a simple command." "ok" "$output"
-    _run_in_sandbox "$out_dir" "false" touch "$out_dir/a" 2>/dev/null
-    __test_equal "Sandbox allows writing in the output directory." \
-        "true" "$([[ -e "$out_dir/a" ]] && echo true || echo false)"
-    _run_in_sandbox "" "false" touch "$HOME/sandbox_test" 2>/dev/null
-    __test_equal "Sandbox blocks writing in the home directory." \
-        "false" "$([[ -e "$HOME/sandbox_test" ]] && echo true || echo false)"
-    rm -f -- "$HOME/sandbox_test"
-
-    local home_dir=""
-    home_dir=$(mktemp --directory --tmpdir="$HOME" ".sandbox_test.XXXXXX")
-    touch -- "$home_dir/secret" "$home_dir/input"
-    _run_in_sandbox "" "false" touch "$home_dir/input_new" 2>/dev/null
-    __test_equal "Sandbox exposes the input directory as read-only." \
-        "false" "$([[ -e "$home_dir/input_new" ]] && echo true || echo false)"
-    _run_in_sandbox "$home_dir" "false" touch "$home_dir/output_new"
-    __test_equal "Sandbox allows writing in the output directory under home." \
-        "true" "$([[ -e "$home_dir/output_new" ]] && echo true || echo false)"
-    rm -rf -- "$home_dir"
-
-    # Without network, only the loopback interface exists (2 header lines).
-    output=$(_run_in_sandbox "" "false" bash -c "wc -l </proc/net/dev")
-    __test_equal "Sandbox blocks the network." "3" "$output"
-
-    # Fallback when the sandbox is not available.
-    SANDBOX_AVAILABLE="false" _run_in_sandbox "" "false" \
-        touch "$HOME/sandbox_test" 2>/dev/null
-    __test_equal "Command runs without sandbox when it is not available." \
-        "true" "$([[ -e "$HOME/sandbox_test" ]] && echo true || echo false)"
-    rm -f -- "$HOME/sandbox_test"
-}
-
 _main_task() {
     _storage_text_write "$1|$2"
 }
@@ -1514,6 +1566,14 @@ __run_run_task_parallel() {
     __test_equal "Parallel task receives the second item." "true" \
         "$(grep --quiet "beta|$_TEMP_DIR/o'ut" <<<"$output" &&
             echo true || echo false)"
+}
+
+__is_gui_session_with() {
+    DISPLAY=$1 WAYLAND_DISPLAY=$2 _is_gui_session
+}
+
+__is_qt_desktop_with() {
+    XDG_CURRENT_DESKTOP=$1 _is_qt_desktop
 }
 
 __run_session_environment() {
@@ -1929,296 +1989,9 @@ __run_text_uri_decode() {
     __test_equal "file:// without a path." "$expected_output" "$output"
 }
 
-__run_gio_translate_path() {
-    local output=""
-    local exit_code=0
-
-    __create_temp_files
-
-    output=$(_gio_translate_path "$_TEMP_FILE1") || exit_code=$?
-    __test_equal "Local path is kept." "$_TEMP_FILE1" "$output"
-    __test_equal "Local path returns 0." "0" "$exit_code"
-
-    exit_code=0
-    output=$(_gio_translate_path "$_TEMP_DIR_TEST/missing") || exit_code=$?
-    __test_equal "Missing path is returned unchanged." \
-        "$_TEMP_DIR_TEST/missing" "$output"
-    __test_equal "Missing path returns 1." "1" "$exit_code"
-
-    __clean_temp_files
-}
-
-__run_precompiled_resolve_url() {
-    local output=""
-    local exit_code=0
-
-    # Stub the network call; the subshell keeps the real function intact.
-    __resolve_with_stub() {
-        # shellcheck disable=SC2317,SC2329
-        _url_grep() {
-            printf "%s|%s" "$1" "$2" >"$_TEMP_DIR/url_grep_args"
-            printf "%s" "$__STUB_RESULT"
-        }
-        _precompiled_resolve_url "$1"
-    }
-
-    output=$(_precompiled_resolve_url "https://example.com/app.tar.gz")
-    __test_equal "Plain URL is returned unchanged." \
-        "https://example.com/app.tar.gz" "$output"
-
-    __STUB_RESULT="https://github.com/o/r/releases/download/v1/app.tgz"
-    output=$(__resolve_with_stub "github|owner/repo|app.*tgz")
-    __test_equal "GitHub spec returns the resolved URL." \
-        "$__STUB_RESULT" "$output"
-    __test_equal "GitHub spec queries the latest release API." \
-        "https://api.github.com/repos/owner/repo/releases/latest|app.*tgz" \
-        "$(<"$_TEMP_DIR/url_grep_args")"
-
-    __STUB_RESULT="/files/app.tar.xz"
-    output=$(__resolve_with_stub "url_regex|https://example.com/dl/page|/files/.*xz")
-    __test_equal "Relative match gets scheme and host." \
-        "https://example.com/files/app.tar.xz" "$output"
-
-    __STUB_RESULT="https://cdn.example.com/app.tar.xz"
-    output=$(__resolve_with_stub "url_regex|https://example.com/dl|https.*xz")
-    __test_equal "Absolute match is kept." "$__STUB_RESULT" "$output"
-
-    __STUB_RESULT=""
-    exit_code=0
-    output=$(__resolve_with_stub "github|owner/repo|nomatch") || exit_code=$?
-    __test_equal "No match returns 1." "1" "$exit_code"
-    __test_equal "No match prints nothing." "" "$output"
-
-    unset -f __resolve_with_stub
-    unset __STUB_RESULT
-}
-
-__run_tarball_extract() {
-    local src="$_TEMP_DIR_TEST/src"
-    local out="$_TEMP_DIR_TEST/out"
-
-    __create_temp_files
-
-    __test_exit_code "Unsupported extension returns 1." 1 \
-        _tarball_extract "$_TEMP_FILE1" "$out"
-
-    # Archive with a top-level directory: the directory is stripped.
-    mkdir -p "$src/top"
-    printf "a" >"$src/top/a.txt"
-    tar --create --gzip --file="$_TEMP_DIR_TEST/top.tar.gz" \
-        --directory="$src" top
-    _tarball_extract "$_TEMP_DIR_TEST/top.tar.gz" "$out"
-    __test_path_exists "Top-level directory is stripped." "true" "$out/a.txt"
-    __test_path_exists "Top-level directory is not recreated." "false" "$out/top"
-    __test_path_exists "Source is kept by default." "true" \
-        "$_TEMP_DIR_TEST/top.tar.gz"
-
-    # Flat archive: nothing is stripped.
-    rm -rf "$out"
-    tar --create --gzip --file="$_TEMP_DIR_TEST/flat.tgz" \
-        --directory="$src/top" a.txt
-    _tarball_extract "$_TEMP_DIR_TEST/flat.tgz" "$out" "true"
-    __test_path_exists "Flat archive is extracted." "true" "$out/a.txt"
-    __test_path_exists "Source is removed with par_remove." "false" \
-        "$_TEMP_DIR_TEST/flat.tgz"
-
-    __clean_temp_files
-}
-
 __run_url_grep() {
     __test_exit_code "Empty URL returns 1." 1 _url_grep "" "regex"
     __test_exit_code "Empty regex returns 1." 1 _url_grep "https://example.com" ""
-}
-
-__run_deps_is_package_installed() {
-    __test_exit_code "Unknown package manager returns 1." 1 \
-        _deps_is_package_installed "unknown-manager" "pkg"
-    __test_exit_code "Missing precompiled package returns 1." 1 \
-        _deps_is_package_installed "precompiled" "no-such-package-xyz"
-    __test_exit_code "Missing precompiled package with '~' returns 1." 1 \
-        _deps_is_package_installed "precompiled" "install~no-such-package-xyz"
-}
-
-__run_delete_items() {
-    local -a items=()
-    local info_file="$_TEMP_DIR/delete_info"
-
-    # Always use 'rm' and never the real trash. Answer comes from the argument.
-    __delete_with() {
-        local answer=$1
-        shift
-        # shellcheck disable=SC2317,SC2329
-        _command_exists() { return 1; }
-        # shellcheck disable=SC2317,SC2329
-        _display_question_box() { [[ "$answer" == "yes" ]]; }
-        # shellcheck disable=SC2317,SC2329
-        _display_info_box() { printf "%s" "$1" >"$info_file"; }
-        # shellcheck disable=SC2317,SC2329
-        _get_working_directory() { printf "%s" "$_TEMP_DIR_TEST"; }
-        _delete_items "$@"
-    }
-
-    __create_temp_files
-    items=("$_TEMP_FILE1" "$_TEMP_FILE2")
-    (__delete_with "no" items)
-    __test_path_exists "Declining keeps the first file." "true" "$_TEMP_FILE1"
-    __test_path_exists "Declining keeps the second file." "true" "$_TEMP_FILE2"
-
-    rm -f "$info_file"
-    (__delete_with "yes" items)
-    __test_path_exists "Confirming deletes the first file." "false" "$_TEMP_FILE1"
-    __test_path_exists "Confirming deletes the second file." "false" "$_TEMP_FILE2"
-    __test_path_exists "Unselected file is kept." "true" "$_TEMP_FILE3"
-    __test_path_exists "Success message is shown." "true" "$info_file"
-    __test_equal "Caller's array is not changed." \
-        "$_TEMP_FILE1|$_TEMP_FILE2" "$(IFS="|" && printf "%s" "${items[*]}")"
-
-    # Relative names are resolved against the working directory.
-    __create_temp_files
-    items=("file1" "file2")
-    (__delete_with "yes" items)
-    __test_path_exists "Relative item is deleted (file1)." "false" "$_TEMP_FILE1"
-    __test_path_exists "Relative item is deleted (file2)." "false" "$_TEMP_FILE2"
-    __test_path_exists "Other file is kept with relative items." "true" \
-        "$_TEMP_FILE3"
-
-    unset -f __delete_with
-    __clean_temp_files
-}
-
-__run_get_available_file_manager() {
-    local output=""
-    local exit_code=0
-
-    __fm_with() {
-        # Names differ from the locals of the tested function (dynamic scope).
-        local stub_default=$1
-        local stub_available=$2
-        # shellcheck disable=SC2317,SC2329
-        _xdg_get_default_app() { printf "%s" "$stub_default"; }
-        # shellcheck disable=SC2317,SC2329
-        _get_available_app() { printf "%s" "$stub_available"; }
-        _get_available_file_manager
-    }
-
-    output=$(__fm_with "org.kde.dolphin" "thunar")
-    __test_equal "Known default wins over installed apps." "dolphin" "$output"
-
-    output=$(__fm_with "" "thunar")
-    __test_equal "Installed app is used without a default." "thunar" "$output"
-
-    output=$(__fm_with "custom-fm" "")
-    __test_equal "Unknown default is the last resort." "custom-fm" "$output"
-
-    output=$(__fm_with "custom-fm" "caja")
-    __test_equal "Installed app wins over an unknown default." "caja" "$output"
-
-    output=$(__fm_with "" "") || exit_code=$?
-    __test_equal "No file manager prints nothing." "" "$output"
-    __test_equal "No file manager returns 1." "1" "$exit_code"
-
-    unset -f __fm_with
-}
-
-__run_xdg_get_default_app() {
-    local message_file="$_TEMP_DIR/xdg_message"
-    local exit_code=0
-
-    # Hide the MIME tools so that no default application is found.
-    # shellcheck disable=SC2329
-    __xdg_without_tools() {
-        (
-            # shellcheck disable=SC2317,SC2329
-            _command_exists() { return 1; }
-            "$@"
-        )
-    }
-
-    __test_exit_code "Quiet mode returns 1 without a default." 1 \
-        __xdg_without_tools _xdg_get_default_app "x-test/none" "true"
-
-    rm -f "$message_file"
-    __invoke_guarded "$message_file" __xdg_without_tools \
-        _xdg_get_default_app "x-test/none" "false" || exit_code=$?
-    __test_equal "Non-quiet mode exits the script." "2" "$exit_code"
-    __test_equal "Non-quiet mode shows the MIME type in the error." \
-        "true" "$([[ "$(<"$message_file")" == *"'x-test/none'"* ]] &&
-            printf true || printf false)"
-
-    unset -f __xdg_without_tools
-}
-
-__run_validate_file_mime() {
-    local output=""
-
-    _storage_text_clean
-    __create_temp_files
-
-    _validate_file_mime "$_TEMP_FILE1" "text/" ""
-    output=$(_storage_text_read_all)
-    _storage_text_clean
-    __test_equal "Valid text file passes MIME check." "true" \
-        "$(grep --quiet "$_TEMP_FILE1" <<<"$output" && echo true || echo false)"
-
-    _validate_file_mime "$_TEMP_FILE1" "image/" ""
-    output=$(_storage_text_read_all)
-    _storage_text_clean
-    __test_equal "Invalid MIME type is rejected." "" "$output"
-
-    _validate_file_mime "$_TEMP_FILE1" "text+plain" ""
-    output=$(_storage_text_read_all)
-    _storage_text_clean
-    __test_equal "Plus in a MIME pattern is literal." "" "$output"
-
-    _validate_file_mime "$_TEMP_FILE1" "" "us-ascii"
-    output=$(_storage_text_read_all)
-    _storage_text_clean
-    __test_equal "Matching skip encoding is rejected." "" "$output"
-
-    _validate_file_mime "$_TEMP_FILE1" "" "image/"
-    output=$(_storage_text_read_all)
-    _storage_text_clean
-    __test_equal "Unmatched skip encoding is accepted." "true" \
-        "$(grep --quiet "$_TEMP_FILE1" <<<"$output" && echo true || echo false)"
-
-    _validate_file_mime "$_TEMP_FILE1" "" ""
-    output=$(_storage_text_read_all)
-    _storage_text_clean
-    __test_equal "Empty patterns accept the file." "true" \
-        "$(grep --quiet "$_TEMP_FILE1" <<<"$output" && echo true || echo false)"
-
-    __clean_temp_files
-}
-
-__parallel_test_task() {
-    _storage_text_write "$1"
-}
-
-__run_validate_file_mime_parallel() {
-    local -a files=()
-    local file=""
-    local found_1="false"
-    local found_2="false"
-    _storage_text_clean
-    __create_temp_files
-    files=("$_TEMP_FILE1" "$_TEMP_FILE2")
-    _validate_file_mime_parallel "files" "text/" ""
-    _storage_text_clean
-    __test_equal "Parallel MIME validation keeps text files." "2" \
-        "${#files[@]}"
-    for file in "${files[@]}"; do
-        [[ "$file" == "$_TEMP_FILE1" ]] && found_1="true"
-        [[ "$file" == "$_TEMP_FILE2" ]] && found_2="true"
-    done
-    __test_equal "First file is valid." "true" "$found_1"
-    __test_equal "Second file is valid." "true" "$found_2"
-    _storage_text_clean
-    files=("$_TEMP_FILE1" "$_TEMP_FILE2")
-    _validate_file_mime_parallel "files" "image/" ""
-    _storage_text_clean
-    __test_equal "Parallel MIME validation rejects non-images." "0" \
-        "${#files[@]}"
-    __clean_temp_files
 }
 
 __run_validate_files_count() {
@@ -2295,4 +2068,229 @@ __run_validate_files_count() {
         "$(_i18n "You must select up to") 1 $(_i18n "files")!" "$output"
 }
 
+__run_xdg_get_default_app() {
+    local message_file="$_TEMP_DIR/xdg_message"
+    local exit_code=0
+
+    # Hide the MIME tools so that no default application is found.
+    # shellcheck disable=SC2329
+    __xdg_without_tools() {
+        (
+            # shellcheck disable=SC2317,SC2329
+            _command_exists() { return 1; }
+            "$@"
+        )
+    }
+
+    __test_exit_code "Quiet mode returns 1 without a default." 1 \
+        __xdg_without_tools _xdg_get_default_app "x-test/none" "true"
+
+    rm -f "$message_file"
+    __invoke_guarded "$message_file" __xdg_without_tools \
+        _xdg_get_default_app "x-test/none" "false" || exit_code=$?
+    __test_equal "Non-quiet mode exits the script." "2" "$exit_code"
+    __test_equal "Non-quiet mode shows the MIME type in the error." \
+        "true" "$([[ "$(<"$message_file")" == *"'x-test/none'"* ]] &&
+            printf true || printf false)"
+
+    unset -f __xdg_without_tools
+}
+
+__run_get_file_encoding() {
+    local expected_output=""
+    local output=""
+
+    __create_temp_files
+    output=$(_get_file_encoding "$_TEMP_FILE1")
+    __test_equal "Encoding is not empty." "false" \
+        "$([[ -z "$output" ]] && echo true || echo false)"
+
+    output=$(_get_file_encoding "$_TEMP_DIR/nonexistent_file")
+    expected_output=""
+    __test_equal "Non-existent file returns empty." "$expected_output" "$output"
+
+    __clean_temp_files
+}
+
+__run_get_file_mime() {
+    local expected_output=""
+    local output=""
+
+    __create_temp_files
+    output=$(_get_file_mime "$_TEMP_FILE1")
+    __test_equal "MIME type is not empty." "false" "$([[ -z "$output" ]] && echo true || echo false)"
+    __test_equal "MIME type contains text." "true" \
+        "$(grep --quiet "text" <<<"$output" && echo true || echo false)"
+
+    output=$(_get_file_mime "$_TEMP_DIR/nonexistent_file")
+    expected_output=""
+    __test_equal "Non-existent file returns empty." "$expected_output" "$output"
+
+    output=$(_get_file_mime "$_TEMP_DIR_TEST")
+    expected_output="inode/directory"
+    __test_equal "Directory MIME type." "$expected_output" "$output"
+
+    __clean_temp_files
+}
+
+__run_validate_file_mime() {
+    local output=""
+
+    _storage_text_clean
+    __create_temp_files
+
+    _validate_file_mime "$_TEMP_FILE1" "text/" ""
+    output=$(_storage_text_read_all)
+    _storage_text_clean
+    __test_equal "Valid text file passes MIME check." "true" \
+        "$(grep --quiet "$_TEMP_FILE1" <<<"$output" && echo true || echo false)"
+
+    _validate_file_mime "$_TEMP_FILE1" "image/" ""
+    output=$(_storage_text_read_all)
+    _storage_text_clean
+    __test_equal "Invalid MIME type is rejected." "" "$output"
+
+    _validate_file_mime "$_TEMP_FILE1" "text+plain" ""
+    output=$(_storage_text_read_all)
+    _storage_text_clean
+    __test_equal "Plus in a MIME pattern is literal." "" "$output"
+
+    _validate_file_mime "$_TEMP_FILE1" "" "us-ascii"
+    output=$(_storage_text_read_all)
+    _storage_text_clean
+    __test_equal "Matching skip encoding is rejected." "" "$output"
+
+    _validate_file_mime "$_TEMP_FILE1" "" "image/"
+    output=$(_storage_text_read_all)
+    _storage_text_clean
+    __test_equal "Unmatched skip encoding is accepted." "true" \
+        "$(grep --quiet "$_TEMP_FILE1" <<<"$output" && echo true || echo false)"
+
+    _validate_file_mime "$_TEMP_FILE1" "" ""
+    output=$(_storage_text_read_all)
+    _storage_text_clean
+    __test_equal "Empty patterns accept the file." "true" \
+        "$(grep --quiet "$_TEMP_FILE1" <<<"$output" && echo true || echo false)"
+
+    __clean_temp_files
+}
+
+__parallel_test_task() {
+    _storage_text_write "$1"
+}
+
+__run_validate_file_mime_parallel() {
+    local -a files=()
+    local file=""
+    local found_1="false"
+    local found_2="false"
+    _storage_text_clean
+    __create_temp_files
+    files=("$_TEMP_FILE1" "$_TEMP_FILE2")
+    _validate_file_mime_parallel "files" "text/" ""
+    _storage_text_clean
+    __test_equal "Parallel MIME validation keeps text files." "2" \
+        "${#files[@]}"
+    for file in "${files[@]}"; do
+        [[ "$file" == "$_TEMP_FILE1" ]] && found_1="true"
+        [[ "$file" == "$_TEMP_FILE2" ]] && found_2="true"
+    done
+    __test_equal "First file is valid." "true" "$found_1"
+    __test_equal "Second file is valid." "true" "$found_2"
+    _storage_text_clean
+    files=("$_TEMP_FILE1" "$_TEMP_FILE2")
+    _validate_file_mime_parallel "files" "image/" ""
+    _storage_text_clean
+    __test_equal "Parallel MIME validation rejects non-images." "0" \
+        "${#files[@]}"
+    __clean_temp_files
+}
+
+__run_gio_translate_path() {
+    local output=""
+    local exit_code=0
+
+    __create_temp_files
+
+    output=$(_gio_translate_path "$_TEMP_FILE1") || exit_code=$?
+    __test_equal "Local path is kept." "$_TEMP_FILE1" "$output"
+    __test_equal "Local path returns 0." "0" "$exit_code"
+
+    exit_code=0
+    output=$(_gio_translate_path "$_TEMP_DIR_TEST/missing") || exit_code=$?
+    __test_equal "Missing path is returned unchanged." \
+        "$_TEMP_DIR_TEST/missing" "$output"
+    __test_equal "Missing path returns 1." "1" "$exit_code"
+
+    __clean_temp_files
+}
+
+__run_tarball_extract() {
+    local src="$_TEMP_DIR_TEST/src"
+    local out="$_TEMP_DIR_TEST/out"
+
+    __create_temp_files
+
+    __test_exit_code "Unsupported extension returns 1." 1 \
+        _tarball_extract "$_TEMP_FILE1" "$out"
+
+    # Archive with a top-level directory: the directory is stripped.
+    mkdir -p "$src/top"
+    printf "a" >"$src/top/a.txt"
+    tar --create --gzip --file="$_TEMP_DIR_TEST/top.tar.gz" \
+        --directory="$src" top
+    _tarball_extract "$_TEMP_DIR_TEST/top.tar.gz" "$out"
+    __test_path_exists "Top-level directory is stripped." "true" "$out/a.txt"
+    __test_path_exists "Top-level directory is not recreated." "false" "$out/top"
+    __test_path_exists "Source is kept by default." "true" \
+        "$_TEMP_DIR_TEST/top.tar.gz"
+
+    # Flat archive: nothing is stripped.
+    rm -rf "$out"
+    tar --create --gzip --file="$_TEMP_DIR_TEST/flat.tgz" \
+        --directory="$src/top" a.txt
+    _tarball_extract "$_TEMP_DIR_TEST/flat.tgz" "$out" "true"
+    __test_path_exists "Flat archive is extracted." "true" "$out/a.txt"
+    __test_path_exists "Source is removed with par_remove." "false" \
+        "$_TEMP_DIR_TEST/flat.tgz"
+
+    __clean_temp_files
+}
+
+__run_run_in_sandbox() {
+    local output=""
+    local out_dir="$_TEMP_DIR/sandbox_out"
+    mkdir --parents -- "$out_dir"
+    output=$(_run_in_sandbox "" "false" echo "ok")
+    __test_equal "Sandbox runs a simple command." "ok" "$output"
+    _run_in_sandbox "$out_dir" "false" touch "$out_dir/a" 2>/dev/null
+    __test_equal "Sandbox allows writing in the output directory." \
+        "true" "$([[ -e "$out_dir/a" ]] && echo true || echo false)"
+    _run_in_sandbox "" "false" touch "$HOME/sandbox_test" 2>/dev/null
+    __test_equal "Sandbox blocks writing in the home directory." \
+        "false" "$([[ -e "$HOME/sandbox_test" ]] && echo true || echo false)"
+    rm -f -- "$HOME/sandbox_test"
+
+    local home_dir=""
+    home_dir=$(mktemp --directory --tmpdir="$HOME" ".sandbox_test.XXXXXX")
+    touch -- "$home_dir/secret" "$home_dir/input"
+    _run_in_sandbox "" "false" touch "$home_dir/input_new" 2>/dev/null
+    __test_equal "Sandbox exposes the input directory as read-only." \
+        "false" "$([[ -e "$home_dir/input_new" ]] && echo true || echo false)"
+    _run_in_sandbox "$home_dir" "false" touch "$home_dir/output_new"
+    __test_equal "Sandbox allows writing in the output directory under home." \
+        "true" "$([[ -e "$home_dir/output_new" ]] && echo true || echo false)"
+    rm -rf -- "$home_dir"
+
+    # Without network, only the loopback interface exists (2 header lines).
+    output=$(_run_in_sandbox "" "false" bash -c "wc -l </proc/net/dev")
+    __test_equal "Sandbox blocks the network." "3" "$output"
+
+    # Fallback when the sandbox is not available.
+    SANDBOX_AVAILABLE="false" _run_in_sandbox "" "false" \
+        touch "$HOME/sandbox_test" 2>/dev/null
+    __test_equal "Command runs without sandbox when it is not available." \
+        "true" "$([[ -e "$HOME/sandbox_test" ]] && echo true || echo false)"
+    rm -f -- "$HOME/sandbox_test"
+}
 _main "$@"
