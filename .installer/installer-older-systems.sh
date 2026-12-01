@@ -1,38 +1,45 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Description: Provide compatibility adjustments for older systems.
+# Description: Provide compatibility adjustments for older distros.
 # Sourced by 'install.sh'. Do not run directly.
 # =============================================================================
 
 _compat_older_systems() {
-    local os_name=""
+    local os_id=""
+    local os_version=""
 
-    # Get the OS name from '/etc/os-release'.
+    # Get the OS ID and version from '/etc/os-release'.
     if [[ -f "/etc/os-release" ]]; then
-        os_name=$(grep -o -P -m1 "^PRETTY_NAME=[\"']?\K[^\"']*" \
+        os_id=$(grep -o -P -m1 "^ID=[\"']?\K[^\"']*" \
+            "/etc/os-release" 2>/dev/null)
+        os_version=$(grep -o -P -m1 "^VERSION_ID=[\"']?\K[^\"']*" \
             "/etc/os-release" 2>/dev/null)
     fi
 
+    # Use 'p7zip-full' instead of '7zip' on older Debian/Ubuntu versions.
+    # Ubuntu <= 22, Debian <= 12.
+    local change_7za="false"
+    if [[ "$os_id" == *"buntu" ]] && [[ -n "$os_version" ]]; then
+        if ((${os_version%%.*} <= 22)); then
+            change_7za="true"
+        fi
+    elif [[ "$os_id" == "debian" ]] && [[ -n "$os_version" ]]; then
+        if ((${os_version%%.*} <= 12)); then
+            change_7za="true"
+        fi
+    fi
+    if [[ "$change_7za" == "true" ]]; then
+        sed -i 's/apt:\s*7zip/apt: p7zip-full/' "$INSTALL_DIR/.pkg-map.sh"
+        _log "[INF] Adjusted package name '7zip' for older distro."
+    fi
+
     # Check whether 'bwrap' supports '--clearenv'. If not, remove it from
-    # '.common-functions.sh' (for Ubuntu 20.04 and similar older systems).
+    # '.common-functions.sh' (for Ubuntu 20.04 and similar older distro).
     if _command_exists "bwrap"; then
         if ! bwrap --help 2>/dev/null | grep -q -- "--clearenv"; then
             sed -i '/^\s*--clearenv[ \\]*$/d' \
                 "$INSTALL_DIR/.common-functions.sh"
             _log "[INF] '--clearenv' not supported by 'bwrap'."
         fi
-    fi
-
-    # Adjust package '7zip' for older Debian/Ubuntu LTS versions.
-    if [[ "$os_name" == *"buntu 16"* ||
-        "$os_name" == *"buntu 18"* ||
-        "$os_name" == *"buntu 20"* ||
-        "$os_name" == *"buntu 22"* ||
-        "$os_name" == *"Debian GNU/Linux 9"* ||
-        "$os_name" == *"Debian GNU/Linux 10"* ||
-        "$os_name" == *"Debian GNU/Linux 11"* ||
-        "$os_name" == *"Debian GNU/Linux 12"* ]]; then
-        sed -i 's/apt:\s*7zip/apt: p7zip-full/' "$INSTALL_DIR/.pkg-map.sh"
-        _log "[INF] Adjusted package name '7zip' for older systems."
     fi
 }
