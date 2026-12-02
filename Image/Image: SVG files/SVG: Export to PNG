@@ -32,7 +32,7 @@ _main() {
         _display_error_box "$msg"
         _exit_script
     fi
-    # Parse a single number (height in pixels).
+    # Parse a single number.
     TASK_USER_INPUT="${BASH_REMATCH[1]}"
     export TASK_USER_INPUT
 
