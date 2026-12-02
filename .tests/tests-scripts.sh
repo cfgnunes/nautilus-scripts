@@ -8,8 +8,8 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 ROOT_DIR=$(grep --only-matching "^.*scripts[^/]*" <<<"$SCRIPT_DIR")
 source "$ROOT_DIR/.common-functions.sh"
 
-# FAIL: (2021) Debian 11    - [SCRIPT] Image/Image: Convert/Image: Convert to JXL
-# FAIL: (2022) Ubuntu 22.04 - [SCRIPT] Image/Image: Convert/Image: Convert to JXL
+# FAIL: (2021) Debian 11    - [SCRIPT] Image/Image: Convert, Export/Image: Convert to JXL
+# FAIL: (2022) Ubuntu 22.04 - [SCRIPT] Image/Image: Convert, Export/Image: Convert to JXL
 # PASS: (2023) Debian 12    - All tests passed.
 # PASS: (2024) Ubuntu 24.04 - All tests passed.
 # PASS: (2025) Debian 13    - All tests passed.
@@ -407,17 +407,17 @@ _main() {
     # SECTION: Video
     # -------------------------------------------------------------------------
 
-    # IGNORED: Audio and Video/Video: Convert/Video: Convert to WebM (copy)
+    # IGNORED: Audio and Video/Video: Convert, Export/Video: Convert to WebM (copy)
 
     __test_scripts_file "$fixture_mp4" "Test video.mp4" "empty" \
         "Audio and Video/Video: Tools/Video: Change aspect ratio|Test video (aspect 16:9).mp4" \
         "Audio and Video/Video: Audio track/Video: Extract audio|Test video.m4a" \
         "Audio and Video/Video: Audio track/Video: Remove audio|Test video (no audio).mp4" \
-        "Audio and Video/Video: Convert/Video: Convert to MKV|Test video.mkv" \
-        "Audio and Video/Video: Convert/Video: Convert to MP4|Test video (2).mp4" \
-        "Audio and Video/Video: Convert/Video: Convert to WebM|Test video.webm" \
-        "Audio and Video/Video: Convert/Video: Convert to MKV (copy)|Test video.mkv" \
-        "Audio and Video/Video: Convert/Video: Convert to MP4 (copy)|Test video (2).mp4" \
+        "Audio and Video/Video: Convert, Export/Video: Convert to MKV|Test video.mkv" \
+        "Audio and Video/Video: Convert, Export/Video: Convert to MP4|Test video (2).mp4" \
+        "Audio and Video/Video: Convert, Export/Video: Convert to WebM|Test video.webm" \
+        "Audio and Video/Video: Convert, Export/Video: Convert to MKV (copy)|Test video.mkv" \
+        "Audio and Video/Video: Convert, Export/Video: Convert to MP4 (copy)|Test video (2).mp4" \
         "Audio and Video/Video: Tools/Video: Export to GIF|Test video (5 FPS).gif" \
         "Audio and Video/Video: Tools/Video: Export frames|Output/Test video.mp4_frame_00001.png" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (horizontal)|Test video (flipped-h).mp4" \
@@ -608,19 +608,19 @@ _main() {
         "$temp_dir/Test image.png" "$temp_dir/Test image 2.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Convert/Image: Convert to AVIF|Test image.avif" \
-        "Image/Image: Convert/Image: Convert to GIF|Test image.gif" \
-        "Image/Image: Convert/Image: Convert to JPG|Test image.jpg"
+        "Image/Image: Convert, Export/Image: Convert to AVIF|Test image.avif" \
+        "Image/Image: Convert, Export/Image: Convert to GIF|Test image.gif" \
+        "Image/Image: Convert, Export/Image: Convert to JPG|Test image.jpg"
 
     __test_scripts_file "$fixture_jpg" "Test image.jpg" "empty" \
-        "Image/Image: Convert/Image: Convert to PNG|Test image.png"
+        "Image/Image: Convert, Export/Image: Convert to PNG|Test image.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Convert/Image: Convert to TIFF|Test image.tif" \
-        "Image/Image: Convert/Image: Convert to HEIC|Test image.heic" \
-        "Image/Image: Convert/Image: Convert to JXL|Test image.jxl" \
-        "Image/Image: Convert/Image: Convert to WebP|Test image.webp" \
-        "Image/Image: Convert/Image: Export to PDF|Test image.pdf" \
+        "Image/Image: Convert, Export/Image: Convert to TIFF|Test image.tif" \
+        "Image/Image: Convert, Export/Image: Convert to HEIC|Test image.heic" \
+        "Image/Image: Convert, Export/Image: Convert to JXL|Test image.jxl" \
+        "Image/Image: Convert, Export/Image: Convert to WebP|Test image.webp" \
+        "Image/Image: Convert, Export/Image: Export to PDF|Test image.pdf" \
         "Image/Image: Crop, Resize/Image: Resize (25 pct)|Test image (25 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (50 pct)|Test image (50 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (75 pct)|Test image (75 pct).png" \
@@ -698,13 +698,13 @@ _main() {
     # SECTION: Document
     # -------------------------------------------------------------------------
 
-    # IGNORED: Document/Document: Convert/Document: Convert to DOCX
-    # IGNORED: Document/Document: Convert/Document: Convert to EPUB
-    # IGNORED: Document/Document: Convert/Document: Convert to Markdown
-    # IGNORED: Document/Document: Convert/Document: Convert to ODT
-    # IGNORED: Document/Document: Convert/Document: Convert to PDF
-    # IGNORED: Document/Document: Convert/Document: Convert to PDF (landscape)
-    # IGNORED: Document/Document: Convert/Document: Convert to TXT
+    # IGNORED: Document/Document: Convert, Export/Document: Convert to DOCX
+    # IGNORED: Document/Document: Convert, Export/Document: Convert to EPUB
+    # IGNORED: Document/Document: Convert, Export/Document: Convert to Markdown
+    # IGNORED: Document/Document: Convert, Export/Document: Convert to ODT
+    # IGNORED: Document/Document: Convert, Export/Document: Export to PDF
+    # IGNORED: Document/Document: Convert, Export/Document: Export to PDF (landscape)
+    # IGNORED: Document/Document: Convert, Export/Document: Convert to TXT
 
     # -------------------------------------------------------------------------
     # SECTION: Document: PDF
@@ -787,9 +787,9 @@ _main() {
         "empty" "" "$temp_dir"
 
     __test_scripts_file "$fixture_pdf" "Test document PDF.pdf" "empty" \
-        "Document/PDF: Convert/PDF: Convert to grayscale|Test document PDF (grayscale).pdf" \
-        "Document/PDF: Convert/PDF: Convert to PDFA-2b|Test document PDF (PDFA-2b).pdf" \
-        "Document/PDF: Convert/PDF: Export to PNG|Output/Test document PDF-1.png" \
+        "Document/PDF: Convert, Export/PDF: Convert to grayscale|Test document PDF (grayscale).pdf" \
+        "Document/PDF: Convert, Export/PDF: Convert to PDFA-2b|Test document PDF (PDFA-2b).pdf" \
+        "Document/PDF: Convert, Export/PDF: Export to PNG|Output/Test document PDF-1.png" \
         "Document/PDF: Tools/PDF: Extract images|Output/Test document PDF-000.jpg" \
         "Document/PDF: Tools/PDF: Remove metadata|Test document PDF (no metadata).pdf"
 
