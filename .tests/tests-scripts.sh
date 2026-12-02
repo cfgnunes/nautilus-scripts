@@ -610,7 +610,7 @@ _main() {
 
     for dir_script in \
         "Image/Image: Metadata/Image: Show metadata" \
-        "Directories and Files/Show type information"; do
+        "Directories and Files/Show file types"; do
         __test_begin
         __generate_fixture_text "$temp_dir/Test file.txt"
         __test_script "$dir_script" "text" "" "$temp_dir"
