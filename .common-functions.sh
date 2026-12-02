@@ -3692,7 +3692,6 @@ _validate_files_count() {
     *) valid_file_label="$(_i18n 'files')" ;;
     esac
 
-
     # Define a label for the extension.
     local extension_label=""
     if [[ -n "$par_select_extension" ]]; then
