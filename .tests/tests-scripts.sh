@@ -554,6 +554,7 @@ _main() {
     # SECTION: Image
     # -------------------------------------------------------------------------
 
+    # IGNORED: Image/Image: Similarity/Image: Show similar
     # IGNORED: Image/Image: Similarity/Image: Find similar
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Afrikaans)
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (French)

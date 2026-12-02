@@ -11,6 +11,7 @@ _main() {
     local -a input_files=()
     local msg=""
     local default_input=85
+    local std_output=""
 
     # Execute initial checks.
     _check_dependencies "magick"
@@ -37,8 +38,16 @@ _main() {
     TASK_USER_INPUT="${BASH_REMATCH[1]}"
     export TASK_USER_INPUT
 
-    _main_task "${input_files[@]}"
-    _display_result_box ""
+    std_output=$(
+        _main_task "input_files"
+    )
+    std_output=$(_text_remove_pwd "$std_output")
+    _display_list_box "$std_output" "
+        par_item_name=$(_i18n 'files')
+        par_columns='--column:$(_i18n 'Group'),--column:$(_i18n 'File')'
+        par_action=open_location
+        par_check_type=checkbox
+    "
 }
 
 # Function: _main_task
@@ -48,16 +57,18 @@ _main() {
 #   removes duplicates, and displays the matching images.
 #
 # Parameters:
-#   $@ (input_files): The image files to process, one per argument.
+#   $1 (array_name): The name of an array variable containing the image files
+#      to process, one per element.
 #
 # Steps:
 #   1. Generate fingerprints for all input images in parallel.
 #   2. Compare each pair of fingerprints using RMSE (converted to similarity).
 #   3. Group and remove duplicate images based on the similarity threshold.
-#   4. Display visually similar images using an available image viewer.
+#   4. Display each group of similar images using the function '_show_group'.
 _main_task() {
-    local -a input_files=("$@")
+    local array_name=$1
     local fp_file="fp.png"
+    local group_id=0
     local threshold=""
     threshold=$(
         LC_ALL=C.UTF-8 awk -v p="$TASK_USER_INPUT" 'BEGIN{print p / 100}'
@@ -72,7 +83,7 @@ _main_task() {
         _compare_fingerprints \
         _compare_images \
         _generate_fingerprint
-    _run_function_parallel "input_files" "" "_generate_fingerprint"
+    _run_function_parallel "$array_name" "" "_generate_fingerprint"
 
     # -------------------------------------------------------------------------
     # Step 2: Compare the fingerprints.
@@ -112,7 +123,7 @@ _main_task() {
         rm "$fp_reference"
 
         # ---------------------------------------------------------------------
-        # Step 3: Show the result.
+        # Step 3: Report the group.
         # ---------------------------------------------------------------------
 
         local std_output=""
@@ -126,28 +137,8 @@ _main_task() {
             continue
         fi
 
-        # Determine the image viewer.
-        local image_viewer=""
-        local -a apps=(
-            "loupe"     # GNOME default.
-            "eog"       # GNOME default (old).
-            "gwenview"  # KDE default.
-            "xviewer"   # Cinnamon/MATE default.
-            "ristretto" # XFCE default.
-        )
-        image_viewer=$(_get_available_app "apps")
-        if [[ -z "$image_viewer" ]]; then
-            image_viewer=$(_xdg_get_default_app "image/png")
-        fi
-
-        # Open the similar images in a viewer.
-        if [[ "$image_viewer" == *"eog" ]]; then
-            # If the viewer is Eye of GNOME (eog),
-            # ensure a new instance is opened.
-            "$image_viewer" --new-instance -- "${similar_files[@]}"
-        else
-            "$image_viewer" -- "${similar_files[@]}"
-        fi
+        group_id=$((group_id + 1))
+        _show_group "$group_id" "${similar_files[@]}"
     done
 }
 
@@ -271,6 +262,16 @@ _compare_images() {
         'BEGIN{sim=1-e; if(sim<0) sim=0; print sim}')
 
     printf "%s" "$similarity"
+}
+
+_show_group() {
+    local group_id=$1
+    shift
+
+    local file=""
+    for file in "$@"; do
+        printf "%s%s%s%s" "$group_id" "$COL_SEP" "$file" "$ITEM_SEP"
+    done
 }
 
 _main "$@"
