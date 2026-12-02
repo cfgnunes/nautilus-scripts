@@ -418,8 +418,8 @@ _main() {
         "Audio and Video/Video: Convert, Export/Video: Convert to WebM|Test video.webm" \
         "Audio and Video/Video: Convert, Export/Video: Convert to MKV (copy)|Test video.mkv" \
         "Audio and Video/Video: Convert, Export/Video: Convert to MP4 (copy)|Test video (2).mp4" \
-        "Audio and Video/Video: Tools/Video: Export to GIF|Test video (5 FPS).gif" \
-        "Audio and Video/Video: Tools/Video: Export frames|Output/Test video.mp4_frame_00001.png" \
+        "Audio and Video/Video: Convert, Export/Video: Export to GIF|Test video (5 FPS).gif" \
+        "Audio and Video/Video: Convert, Export/Video: Export frames|Output/Test video.mp4_frame_00001.png" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (horizontal)|Test video (flipped-h).mp4" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (vertical)|Test video (flipped-v).mp4" \
         "Audio and Video/Video: Flip, Rotate/Video: Rotate (180 deg)|Test video (180 deg).mp4" \
