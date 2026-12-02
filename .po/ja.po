@@ -248,6 +248,9 @@ msgstr "透かしとして使用する画像を選択"
 msgid "Enter the tolerance (0-100%)."
 msgstr "許容値を入力してください (0-100%)。"
 
+msgid "Enter the similarity (0-100%)."
+msgstr "類似度を入力してください (0-100%)。"
+
 msgid "Enter the target size."
 msgstr "サイズを入力してください。"
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "画像：PDFにエクスポート"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "画像：類似を検索 (65％)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "画像：類似を検索 (75％)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "画像：類似を検索 (85％)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "画像：類似を検索 (95％)"
+msgid "Image: Find similar"
+msgstr "画像：類似を検索"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

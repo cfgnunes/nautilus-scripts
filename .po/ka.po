@@ -248,6 +248,9 @@ msgstr "აირჩიეთ ჭვირნიშნად გამოსა�
 msgid "Enter the tolerance (0-100%)."
 msgstr "შეიყვანეთ ტოლერანტობა (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "შეიყვანეთ მსგავსება (0-100%)."
+
 msgid "Enter the target size."
 msgstr "შეიყვანეთ სამიზნე ზომა."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "გამოსახულება: PDF-ში გატანა"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "გამოსახულება: მსგავსების პოვნა (65 პროც)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "გამოსახულება: მსგავსების პოვნა (75 პროც)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "გამოსახულება: მსგავსების პოვნა (85 პროც)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "გამოსახულება: მსგავსების პოვნა (95 პროც)"
+msgid "Image: Find similar"
+msgstr "გამოსახულება: მსგავსების პოვნა"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

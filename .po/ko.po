@@ -248,6 +248,9 @@ msgstr "워터마크로 사용할 이미지를 선택하세요"
 msgid "Enter the tolerance (0-100%)."
 msgstr "허용 오차를 입력하세요 (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "유사도를 입력하세요 (0-100%)."
+
 msgid "Enter the target size."
 msgstr "크기를 입력하세요."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "이미지: PDF로 내보내기"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "이미지: 유사 항목 찾기 (65 pct)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "이미지: 유사 항목 찾기 (75 pct)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "이미지: 유사 항목 찾기 (85 pct)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "이미지: 유사 항목 찾기 (95 pct)"
+msgid "Image: Find similar"
+msgstr "이미지: 유사 항목 찾기"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

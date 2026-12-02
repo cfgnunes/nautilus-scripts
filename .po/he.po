@@ -248,6 +248,9 @@ msgstr "נא לבחור תמונה שתשמש כסימן המים"
 msgid "Enter the tolerance (0-100%)."
 msgstr "נא למלא את הסובלנות (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "נא למלא את הדמיון (0-100%)."
+
 msgid "Enter the target size."
 msgstr "נא למלא את הגודל."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "תמונה: ייצוא כקובץ PDF"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "תמונה: איתור תמונות דומות (65 pct)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "תמונה: איתור תמונות דומות (75 pct)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "תמונה: איתור תמונות דומות (85 pct)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "תמונה: איתור תמונות דומות (95 pct)"
+msgid "Image: Find similar"
+msgstr "תמונה: איתור תמונות דומות"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

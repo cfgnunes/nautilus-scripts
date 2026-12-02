@@ -248,6 +248,9 @@ msgstr "Selecione uma imagem para usar como marca d'água"
 msgid "Enter the tolerance (0-100%)."
 msgstr "Digite a tolerância (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "Digite a similaridade (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Digite o tamanho."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "Imagem: Exportar para PDF"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "Imagem: Procurar similares (65 pct)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "Imagem: Procurar similares (75 pct)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "Imagem: Procurar similares (85 pct)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "Imagem: Procurar similares (95 pct)"
+msgid "Image: Find similar"
+msgstr "Imagem: Procurar similares"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

@@ -248,6 +248,9 @@ msgstr "Su nişanı kimi istifadə ediləcək şəkli seçin"
 msgid "Enter the tolerance (0-100%)."
 msgstr "Tolerantlığı daxil edin (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "Oxşarlığı daxil edin (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Hədəf ölçünü daxil edin."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "Şəkil: PDF formatında çıxar"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "Şəkil: Oxşarlarını tap (65 faiz)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "Şəkil: Oxşarlarını tap (75 faiz)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "Şəkil: Oxşarlarını tap (85 faiz)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "Şəkil: Oxşarlarını tap (95 faiz)"
+msgid "Image: Find similar"
+msgstr "Şəkil: Oxşarlarını tap"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

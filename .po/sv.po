@@ -248,6 +248,9 @@ msgstr "Välj en bild att använda som vattenstämpel"
 msgid "Enter the tolerance (0-100%)."
 msgstr "Ange toleransen (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "Ange likheten (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Ange målstorleken."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "Bild: exportera till PDF"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "Bild: hitta liknande (65 pct)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "Bild: hitta liknande (75 pct)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "Bild: hitta liknande (85 pct)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "Bild: hitta liknande (95 pct)"
+msgid "Image: Find similar"
+msgstr "Bild: hitta liknande"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

@@ -248,6 +248,9 @@ msgstr "选择一张图像作为水印"
 msgid "Enter the tolerance (0-100%)."
 msgstr "请输入容差 (0-100%)。"
 
+msgid "Enter the similarity (0-100%)."
+msgstr "请输入相似度 (0-100%)。"
+
 msgid "Enter the target size."
 msgstr "请输入尺寸。"
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "图像：导出为PDF"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "图像：查找相似图片（65％）"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "图像：查找相似图片（75％）"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "图像：查找相似图片（85％）"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "图像：查找相似图片（95％）"
+msgid "Image: Find similar"
+msgstr "图像：查找相似图片"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

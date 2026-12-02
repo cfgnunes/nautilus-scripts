@@ -248,6 +248,9 @@ msgstr "वॉटरमार्क के रूप में उपयोग �
 msgid "Enter the tolerance (0-100%)."
 msgstr "सहनशीलता दर्ज करें (0-100%)।"
 
+msgid "Enter the similarity (0-100%)."
+msgstr "समानता दर्ज करें (0-100%)।"
+
 msgid "Enter the target size."
 msgstr "आकार दर्ज करें।"
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "छवि: PDF में निर्यात करें"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "छवि: समान खोजें (65 प्रतिशत)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "छवि: समान खोजें (75 प्रतिशत)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "छवि: समान खोजें (85 प्रतिशत)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "छवि: समान खोजें (95 प्रतिशत)"
+msgid "Image: Find similar"
+msgstr "छवि: समान खोजें"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

@@ -248,6 +248,9 @@ msgstr "Seleziona un'immagine da usare come filigrana"
 msgid "Enter the tolerance (0-100%)."
 msgstr "Inserisci la tolleranza (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "Inserisci la somiglianza (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Inserisci le dimensioni."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "Immagine: Esporta in PDF"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "Immagine: Trova simili (65 pct)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "Immagine: Trova simili (75 pct)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "Immagine: Trova simili (85 pct)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "Immagine: Trova simili (95 pct)"
+msgid "Image: Find similar"
+msgstr "Immagine: Trova simili"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

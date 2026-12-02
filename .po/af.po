@@ -248,6 +248,9 @@ msgstr "Kies 'n beeld om as watermerk te gebruik"
 msgid "Enter the tolerance (0-100%)."
 msgstr "Voer die toleransie in (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "Voer die ooreenkoms in (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Voer die teikengrootte in."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "Beeld: Voer uit na PDF"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "Beeld: Vind soortgelyke (65 persent)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "Beeld: Vind soortgelyke (75 persent)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "Beeld: Vind soortgelyke (85 persent)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "Beeld: Vind soortgelyke (95 persent)"
+msgid "Image: Find similar"
+msgstr "Beeld: Vind soortgelyke"
 
 #: Menu
 msgid "Image: Flip (horizontal)"

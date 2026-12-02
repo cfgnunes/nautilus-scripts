@@ -247,6 +247,9 @@ msgstr ""
 msgid "Enter the tolerance (0-100%)."
 msgstr ""
 
+msgid "Enter the similarity (0-100%)."
+msgstr ""
+
 msgid "Enter the target size."
 msgstr ""
 
@@ -1121,19 +1124,7 @@ msgid "Image: Export to PDF"
 msgstr ""
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr ""
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr ""
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr ""
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
+msgid "Image: Find similar"
 msgstr ""
 
 #: Menu

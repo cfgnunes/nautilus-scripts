@@ -248,6 +248,9 @@ msgstr "Filigran olarak kullanılacak bir görüntü seçin"
 msgid "Enter the tolerance (0-100%)."
 msgstr "Toleransı girin (0-100%)."
 
+msgid "Enter the similarity (0-100%)."
+msgstr "Benzerliği girin (0-100%)."
+
 msgid "Enter the target size."
 msgstr "Boyutu girin."
 
@@ -1122,20 +1125,8 @@ msgid "Image: Export to PDF"
 msgstr "Görüntü: PDF'e dışa aktar"
 
 #: Menu
-msgid "Image: Find similar (65 pct)"
-msgstr "Görüntü: Benzerlerini bul (65 pct)"
-
-#: Menu
-msgid "Image: Find similar (75 pct)"
-msgstr "Görüntü: Benzerlerini bul (75 pct)"
-
-#: Menu
-msgid "Image: Find similar (85 pct)"
-msgstr "Görüntü: Benzerlerini bul (85 pct)"
-
-#: Menu
-msgid "Image: Find similar (95 pct)"
-msgstr "Görüntü: Benzerlerini bul (95 pct)"
+msgid "Image: Find similar"
+msgstr "Görüntü: Benzerlerini bul"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
