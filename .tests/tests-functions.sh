@@ -510,7 +510,7 @@ __run_find_filtered_files() {
     mkdir -p "$_TEMP_DIR_TEST/subdir"
     printf "nested" >"$_TEMP_DIR_TEST/subdir/nested.txt"
 
-    input="$_TEMP_DIR_TEST"
+    input=$_TEMP_DIR_TEST
     output=$(__find_filtered_files_output "$input" "file" "txt" "" "")
     __test_equal "Filter by txt extension." "true" \
         "$(grep --quiet "$txt_file" <<<"$output" && echo true || echo false)"
@@ -826,7 +826,7 @@ __run_get_files() {
     output=$(__get_files_joined 'par_type="file"; par_select_extension="txt"')
     __test_equal "Keep only the selected extension." "$expected_output" "$output"
 
-    INPUT_FILES="$_TEMP_DIR_TEST"
+    INPUT_FILES=$_TEMP_DIR_TEST
     output=$(__get_files_joined \
         'par_type="file"; par_recursive="true"; par_select_extension="txt"')
     __test_equal "Recursive search includes nested files." "true" \
@@ -836,13 +836,13 @@ __run_get_files() {
         "$(grep --quiet "$_TEMP_DIR_TEST/file.pdf" <<<"$output" &&
             echo true || echo false)"
 
-    INPUT_FILES="$_TEMP_DIR_TEST"
-    expected_output="$_TEMP_DIR_TEST"
+    INPUT_FILES=$_TEMP_DIR_TEST
+    expected_output=$_TEMP_DIR_TEST
     output=$(__get_files_joined 'par_type="directory"')
     __test_equal "Non-recursive directory selection." "$expected_output" "$output"
 
     INPUT_FILES="$_TEMP_FILE1"
-    expected_output="$_TEMP_DIR_TEST"
+    expected_output=$_TEMP_DIR_TEST
     output=$(__get_files_joined 'par_type="directory"; par_max_items="1"')
     __test_equal "File selection falls back to the working directory." \
         "$expected_output" "$output"
@@ -886,7 +886,7 @@ __run_get_output_dir() {
     INPUT_FILES="$_TEMP_FILE1"
     rm -f -- "$TEMP_CONTROL_BATCH_ENABLED"
 
-    expected_output="$_TEMP_DIR_TEST"
+    expected_output=$_TEMP_DIR_TEST
     output=$(_get_output_dir 'par_use_same_dir="true"')
     __test_equal "Use the working directory." "$expected_output" "$output"
 
@@ -1442,7 +1442,7 @@ __run_recent_scripts_add() {
     # keep the real "Accessed recently" directory untouched.
     __recent_add() {
         (
-            ROOT_DIR="$fake_root"
+            ROOT_DIR=$fake_root
             _recent_scripts_add
         )
     }
@@ -1506,7 +1506,7 @@ __run_recent_scripts_add() {
     if ((EUID != 0)); then
         chmod a-w "$recent_dir"
         output=$(
-            ROOT_DIR="$fake_root"
+            ROOT_DIR=$fake_root
             _recent_scripts_add
             printf "%s" "$?"
         )
@@ -1712,8 +1712,8 @@ __run_str_human_readable_path() {
         output=$(_str_human_readable_path "$input")
         __test_equal "Home directory shortened." "$expected_output" "$output"
 
-        input="$HOME"
-        expected_output="$HOME"
+        input=$HOME
+        expected_output=$HOME
         output=$(_str_human_readable_path "$input")
         __test_equal "Bare home directory stays absolute." \
             "$expected_output" "$output"

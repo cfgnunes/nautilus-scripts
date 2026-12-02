@@ -102,13 +102,13 @@ _main_task() {
 
     branch=$(LC_ALL=C.UTF-8 git symbolic-ref --short HEAD 2>/dev/null || echo "")
     if [[ -z "$branch" ]]; then
-        branch="$default_branch"
+        branch=$default_branch
     fi
 
     # Remote branch is gone: move to the default branch first.
     if ! git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
-        orphan_branch="$branch"
-        branch="$default_branch"
+        orphan_branch=$branch
+        branch=$default_branch
     fi
 
     # Switch to the detected branch.

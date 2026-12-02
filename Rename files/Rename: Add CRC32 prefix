@@ -71,7 +71,7 @@ _main_task() {
         local old_crc="${BASH_REMATCH[1]}"
         local base_name="${BASH_REMATCH[2]}"
         [[ "${old_crc,,}" == "${std_output,,}" ]] && return 0
-        filename="$base_name"
+        filename=$base_name
     fi
     output_file="($std_output) $filename"
 

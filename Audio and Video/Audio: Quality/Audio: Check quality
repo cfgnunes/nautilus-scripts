@@ -69,9 +69,9 @@ _main_task() {
 
     status=$str_high
     if [[ -z "$std_output" ]]; then
-        status="$str_low"
+        status=$str_low
     elif [[ "$std_output" == "0.00000"* ]]; then
-        status="$str_medium"
+        status=$str_medium
     fi
 
     if [[ "$status" == "$str_medium" ]]; then
@@ -84,9 +84,9 @@ _main_task() {
         std_output=$(tr -d " " <<<"$std_output")
 
         if [[ -z "$std_output" ]]; then
-            status="$str_low"
+            status=$str_low
         elif [[ "$std_output" == "0.00000"* ]]; then
-            status="$str_low"
+            status=$str_low
         fi
     fi
 

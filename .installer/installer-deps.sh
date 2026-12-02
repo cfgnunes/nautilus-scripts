@@ -98,7 +98,7 @@ _install_packages() {
     _command_exists "sudo" && cmd_admin_available="sudo"
 
     cmd_inst=""
-    cmd_admin="$cmd_admin_available"
+    cmd_admin=$cmd_admin_available
 
     case "$pkg_manager" in
     "apt-get")

@@ -1000,7 +1000,7 @@ _deps_install_packages() {
         [[ -z "$packages" ]] && continue
 
         cmd_inst=""
-        cmd_admin="$cmd_admin_available"
+        cmd_admin=$cmd_admin_available
 
         # Define installation commands depending on the package manager.
         case "$pkg_manager" in
@@ -1339,7 +1339,7 @@ _precompiled_resolve_url() {
             resolved_url="$url_scheme://$url_host$resolved_url"
         fi
         ;;
-    *) resolved_url="$spec" ;;
+    *) resolved_url=$spec ;;
     esac
 
     [[ -z "$resolved_url" ]] && return 1

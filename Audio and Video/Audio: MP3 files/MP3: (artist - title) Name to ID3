@@ -50,7 +50,7 @@ _main_task() {
         audio_title=$(cut -d "$ITEM_SEP" -f 2- <<<"$basename")
     else
         audio_artist=""
-        audio_title="$basename"
+        audio_title=$basename
     fi
 
     # Run the main process.

@@ -26,7 +26,7 @@ _create_links() {
         translated_dir=$(_i18n_translate_path "$dir")
 
         # Create destination path.
-        local destination_path="$destination_dir"
+        local destination_path=$destination_dir
         if [[ -n "$translated_dir" ]]; then
             destination_path="$destination_dir/$translated_dir"
         fi

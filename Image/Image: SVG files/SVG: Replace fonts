@@ -38,7 +38,7 @@ _main_task() {
     local output_dir=$2
     local output_file=""
     local std_output=""
-    local new_font="$TASK_USER_INPUT"
+    local new_font=$TASK_USER_INPUT
 
     # Regex for one CSS list item: a quoted string (with ', " or &quot;) or
     # plain text without commas.

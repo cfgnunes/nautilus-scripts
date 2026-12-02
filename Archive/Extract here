@@ -527,7 +527,7 @@ _run_command() {
     fi
 
     basename=$(basename -- "$input_file")
-    filename="$basename"
+    filename=$basename
     filename=$(_strip_filename_multipart "$filename")
     filename=$(_strip_filename_extension "$filename")
 
