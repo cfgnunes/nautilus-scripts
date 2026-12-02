@@ -1,6 +1,4 @@
-# Dear translators:
-# - 'msgstr' must NOT contain the '%' character;
-# - 'msgstr' must be a single-line string.
+# Dear translators: 'msgstr' must be a single-line string.
 #
 msgid ""
 msgstr ""
