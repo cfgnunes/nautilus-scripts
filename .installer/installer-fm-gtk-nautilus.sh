@@ -23,6 +23,9 @@ _install_accels_nautilus() {
     local -a new_lines=()
     local filename=""
     while IFS= read -r -d '' filename; do
+        # Ignore symbolic links.
+        [[ -L "$filename" ]] && continue
+
         # Read the shortcut declared in the script header.
         local keyboard_shortcut=""
         keyboard_shortcut=$(_get_par_value \
