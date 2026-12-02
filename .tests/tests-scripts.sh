@@ -877,10 +877,8 @@ _main() {
         "$temp_dir/Test image.jpg"
     __check_path_missing "$temp_dir/Test image.jpg"
 
-    __test_begin
-    __generate_fixture_text "$temp_dir/Test file.txt"
-    __test_script "Image/Image: Metadata/Image: Show metadata" "text" "" \
-        "$temp_dir"
+    __test_scripts_stdout "$fixture_png" "Test image.png" \
+        "Image/Image: Metadata/Image: Show metadata"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
         "Image/Image: Optimize, Reduce/Image: Optimize PNG|Test image (optimized).png" \
