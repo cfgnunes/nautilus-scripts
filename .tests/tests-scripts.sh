@@ -609,7 +609,7 @@ _main() {
         "$temp_dir/Test permissions/Sub dir/.ssh/nested/Nested file.txt" "600"
 
     for dir_script in \
-        "Image/Image: Metadata/Image: Show EXIF metadata" \
+        "Image/Image: Metadata/Image: Show metadata" \
         "Directories and Files/Show type information"; do
         __test_begin
         __generate_fixture_text "$temp_dir/Test file.txt"
