@@ -2494,7 +2494,6 @@ _display_input_text_box() {
     btn_cancel="$(_i18n 'Cancel')"
 
     _wait_box_lock
-    # Ask the user for the input.
     if ! _is_gui_session; then
         if [[ "${DEBUG:-}" != "true" ]]; then
             echo -e -n "$MSG_INFO $message " >&2
