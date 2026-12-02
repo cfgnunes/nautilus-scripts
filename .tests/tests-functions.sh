@@ -392,12 +392,12 @@ __run_delete_items() {
 
     __create_temp_files
     items=("$_TEMP_FILE1" "$_TEMP_FILE2")
-    (__delete_with "no" items)
+    (__delete_with "no" "${items[@]}")
     __test_path_exists "Declining keeps the first file." "true" "$_TEMP_FILE1"
     __test_path_exists "Declining keeps the second file." "true" "$_TEMP_FILE2"
 
     rm -f "$info_file"
-    (__delete_with "yes" items)
+    (__delete_with "yes" "${items[@]}")
     __test_path_exists "Confirming deletes the first file." "false" "$_TEMP_FILE1"
     __test_path_exists "Confirming deletes the second file." "false" "$_TEMP_FILE2"
     __test_path_exists "Unselected file is kept." "true" "$_TEMP_FILE3"
@@ -408,7 +408,7 @@ __run_delete_items() {
     # Relative names are resolved against the working directory.
     __create_temp_files
     items=("file1" "file2")
-    (__delete_with "yes" items)
+    (__delete_with "yes" "${items[@]}")
     __test_path_exists "Relative item is deleted (file1)." "false" "$_TEMP_FILE1"
     __test_path_exists "Relative item is deleted (file2)." "false" "$_TEMP_FILE2"
     __test_path_exists "Other file is kept with relative items." "true" \
@@ -551,14 +551,13 @@ __run_find_filtered_files() {
 
 __run_get_available_app() {
     local output=""
-    # Passed by name to '_get_available_app'.
     local -a apps=("missing_cmd_xyz" "bash")
     local -a missing=("missing_cmd_a" "missing_cmd_b")
 
-    output=$(_get_available_app "apps")
+    output=$(_get_available_app "${apps[@]}")
     __test_equal "Return the first available command." "bash" "$output"
     __test_exit_code "No command from the list exists." 1 \
-        _get_available_app "missing"
+        _get_available_app "${missing[@]}"
 }
 
 __run_get_available_file_manager() {
@@ -1996,56 +1995,55 @@ __run_url_grep() {
 __run_validate_files_count() {
     local message_file="$_TEMP_DIR/validate_count_message"
     local -a items=("a" "b")
-    # Read indirectly by '_validate_files_count'.
     local -a empty_items=()
     local output=""
 
     __test_exit_code "Count within the default limits." 0 \
-        _validate_files_count "items" "file" "" "" "" "" ""
+        _validate_files_count "${#items[@]}" "file" "" "" "" "" ""
     __test_exit_code "Count equal to the minimum." 0 \
-        _validate_files_count "items" "file" "" "" "2" "" ""
+        _validate_files_count "${#items[@]}" "file" "" "" "2" "" ""
     __test_exit_code "Count equal to the maximum." 0 \
-        _validate_files_count "items" "file" "" "" "" "2" ""
+        _validate_files_count "${#items[@]}" "file" "" "" "" "2" ""
 
     printf "" >"$message_file"
     __test_exit_code "No files exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "empty_items" "file" "" "" "" "" ""
+        _validate_files_count "${#empty_items[@]}" "file" "" "" "" "" ""
     output=$(<"$message_file")
     __test_equal "No files message." \
         "$(_i18n "You must select") $(_i18n "files")!" "$output"
 
     __test_exit_code "No directories exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "empty_items" "directory" "" "" "" "" ""
+        _validate_files_count "${#empty_items[@]}" "directory" "" "" "" "" ""
     output=$(<"$message_file")
     __test_equal "No directories message." \
         "$(_i18n "You must select") $(_i18n "directories")!" "$output"
 
     __test_exit_code "No files or directories exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "empty_items" "all" "" "" "" "" ""
+        _validate_files_count "${#empty_items[@]}" "all" "" "" "" "" ""
     output=$(<"$message_file")
     __test_equal "No files or directories message." \
         "$(_i18n "You must select") $(_i18n "files or directories")!" "$output"
 
     __test_exit_code "Empty type exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "empty_items" "" "" "" "" "" ""
+        _validate_files_count "${#empty_items[@]}" "" "" "" "" "" ""
     output=$(<"$message_file")
     __test_equal "Empty type message." \
         "$(_i18n "Invalid input file!")" "$output"
 
     __test_exit_code "MIME filter with no matches exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "empty_items" "file" "" "text/" "" "" ""
+        _validate_files_count "${#empty_items[@]}" "file" "" "text/" "" "" ""
     output=$(<"$message_file")
     __test_equal "MIME filter message." \
         "$(_i18n "Invalid input file!")" "$output"
 
     __test_exit_code "Extension filter with no matches exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "empty_items" "file" "txt|pdf" "" "" "" ""
+        _validate_files_count "${#empty_items[@]}" "file" "txt|pdf" "" "" "" ""
     output=$(<"$message_file")
     __test_equal "Extension filter message." \
         "$(_i18n "You must select files with the extension:") txt, pdf!" \
@@ -2053,7 +2051,7 @@ __run_validate_files_count() {
 
     __test_exit_code "Below the minimum exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "items" "file" "" "" "3" "" ""
+        _validate_files_count "${#items[@]}" "file" "" "" "3" "" ""
     output=$(<"$message_file")
     __test_equal "Minimum message." \
         "$(_i18n "You must select at least") 3 $(_i18n "files")!" "$output"
@@ -2061,7 +2059,7 @@ __run_validate_files_count() {
     items=("a" "b" "c")
     __test_exit_code "Above the maximum exits." 2 \
         __invoke_guarded "$message_file" \
-        _validate_files_count "items" "file" "" "" "" "1" ""
+        _validate_files_count "${#items[@]}" "file" "" "" "" "1" ""
     output=$(<"$message_file")
     __test_equal "Maximum message." \
         "$(_i18n "You must select up to") 1 $(_i18n "files")!" "$output"

@@ -121,7 +121,7 @@ _open_repository_website() {
 
         # If a valid web URL was generated, open it in the default web browser.
         local -a web_urls=("$web_url")
-        _open_items "web_urls"
+        _open_items "${web_urls[@]}"
     done
 }
 

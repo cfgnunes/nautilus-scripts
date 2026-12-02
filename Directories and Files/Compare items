@@ -279,7 +279,7 @@ _compare_images() {
         "xviewer"   # Cinnamon/MATE default.
         "ristretto" # XFCE default.
     )
-    image_viewer=$(_get_available_app "apps")
+    image_viewer=$(_get_available_app "${apps[@]}")
     if [[ -z "$image_viewer" ]]; then
         image_viewer=$(_xdg_get_default_app "image/png")
     fi

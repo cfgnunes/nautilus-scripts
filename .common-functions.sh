@@ -1460,11 +1460,11 @@ _tarball_extract() {
 #   trash (if supported) or by permanently deleting them.
 #
 # Parameters:
-#   $1 (array_name): The name of an array variable containing the paths of the
-#      items to delete. Paths can be relative or absolute.
+#   $@ (items): The paths of the items to delete. Paths can be relative or
+#      absolute.
 _delete_items() {
-    local -n ref_delete_items=$1
-    local items_count=${#ref_delete_items[@]}
+    local -a items=("$@")
+    local items_count=${#items[@]}
 
     local msg=""
     msg+="$(_i18n 'This action will delete the selected items.')"
@@ -1478,35 +1478,33 @@ _delete_items() {
         return
     fi
 
-    # Work on a copy, so the caller's array is not changed.
-    local -a items_array=("${ref_delete_items[@]}")
     # The list shows paths relative to the working directory. Restore the
     # absolute paths so the action does not depend on the current directory.
     local working_dir=""
     working_dir=$(_get_working_directory)
     if [[ -n "$working_dir" && "$working_dir" != "/" ]]; then
         local i=0
-        for i in "${!items_array[@]}"; do
-            if [[ "${items_array[i]}" != /* ]]; then
-                items_array[i]="$working_dir/${items_array[i]}"
+        for i in "${!items[@]}"; do
+            if [[ "${items[i]}" != /* ]]; then
+                items[i]="$working_dir/${items[i]}"
             fi
         done
     fi
 
     if _command_exists "gio"; then
-        gio trash -- "${items_array[@]}" 2>/dev/null
+        gio trash -- "${items[@]}" 2>/dev/null
     elif _command_exists "kioclient"; then
-        kioclient move -- "${items_array[@]}" trash:/ 2>/dev/null
+        kioclient move -- "${items[@]}" trash:/ 2>/dev/null
     elif _command_exists "gvfs-trash"; then
-        gvfs-trash -- "${items_array[@]}" 2>/dev/null
+        gvfs-trash -- "${items[@]}" 2>/dev/null
     else
-        rm -rf -- "${items_array[@]}" 2>/dev/null
+        rm -rf -- "${items[@]}" 2>/dev/null
     fi
 
     # Verify if all items were deleted.
     local failed_items=""
     local item=""
-    for item in "${items_array[@]}"; do
+    for item in "${items[@]}"; do
         if [[ -e "$item" ]]; then
             failed_items+="$item"$'\n'
         fi
@@ -2444,8 +2442,8 @@ _display_select_box() {
         fi
         read -r -d "" -a selected_array < <(printf "%s" "$selected_items")
         case "$par_action" in
-        "delete_item") _delete_items "selected_array" ;;
-        "open_file" | "open_url") _open_items "selected_array" ;;
+        "delete_item") _delete_items "${selected_array[@]}" ;;
+        "open_file" | "open_url") _open_items "${selected_array[@]}" ;;
         "open_location")
             _open_items_locations "selected_array" "$par_resolve_links"
             ;;
@@ -2955,7 +2953,7 @@ _display_gdbus_notify() {
         while read -r line; do
             if [[ "$line" == *"$action_id"* ]]; then
                 local open_item_array=("$open_item")
-                _open_items "open_item_array"
+                _open_items "${open_item_array[@]}"
                 _exit_script
             fi
         done
@@ -2995,17 +2993,16 @@ _add_path_env() {
 #   to check for the existence of each command.
 #
 # Parameters:
-#   $1 (array_name): An array of application names to check, in order of
-#      preference.
+#   $@ (apps): Application names to check, in order of preference.
 #
 # Returns:
 #   0 (true): If an available application is found, prints its name.
 #   1 (false): If no applications from the list are found.
 _get_available_app() {
-    local -n ref_available_apps=$1
+    local -a apps=("$@")
 
     local app=""
-    for app in "${ref_available_apps[@]}"; do
+    for app in "${apps[@]}"; do
         if _command_exists "$app"; then
             printf "%s" "$app"
             return 0
@@ -3051,7 +3048,7 @@ _get_available_file_manager() {
 
     # Step 2: If no valid default found, check which file managers from the
     # list are installed on the system and return the first match.
-    available_app=$(_get_available_app "apps")
+    available_app=$(_get_available_app "${apps[@]}")
     if [[ -n "$available_app" ]]; then
         printf "%s" "$available_app"
         return 0
@@ -3501,7 +3498,7 @@ _get_files() {
 
     # Validate that the final file count meets requirements.
     _validate_files_count \
-        "ref_input_files" \
+        "${#ref_input_files[@]}" \
         "$par_type" \
         "$par_select_extension" \
         "$par_select_mime" \
@@ -3656,8 +3653,7 @@ _validate_file_mime_parallel() {
 #   This function validates the number of selected files or directories.
 #
 # Parameters:
-#   $1 (array_name): The name of an array variable containing the paths of
-#      files or directories to be validated.
+#   $1 (items_count): The number of files or directories to be validated.
 #   $2 (par_type): A string indicating the type of items to validate.
 #      Supported values:
 #      - "file": Validate files only.
@@ -3675,12 +3671,11 @@ _validate_file_mime_parallel() {
 #      recursive. If 'true', directories will be searched recursively.
 #
 # Example:
-#   - Input: "dir1 dir2", "file", "txt|pdf", "", 1, 5, "true"
-#   - Output: The function checks if the directories "dir1" and "dir2"
-#     contain at least 1 and no more than 5 ".txt" or ".pdf" files,
-#     recursively.
+#   - Input: 3, "file", "txt|pdf", "", 1, 5, "true"
+#   - Output: The function checks if 3 items are within the limit of at least
+#     1 and no more than 5 ".txt" or ".pdf" files.
 _validate_files_count() {
-    local -n ref_count_files=$1
+    local items_count=$1
     local par_type=$2
     local par_select_extension=$3
     local par_select_mime=$4
@@ -3697,9 +3692,6 @@ _validate_files_count() {
     *) valid_file_label="$(_i18n 'files')" ;;
     esac
 
-    # Count the number of valid files.
-    local valid_items_count=0
-    valid_items_count=${#ref_count_files[@]}
 
     # Define a label for the extension.
     local extension_label=""
@@ -3708,7 +3700,7 @@ _validate_files_count() {
     fi
 
     # Check if there is at least one valid file.
-    if ((valid_items_count == 0)); then
+    if ((items_count == 0)); then
         if [[ -n "$par_select_extension" ]]; then
             msg="$(_i18n 'You must select files with the extension:')"
             _display_error_box "$msg $extension_label!"
@@ -3724,13 +3716,13 @@ _validate_files_count() {
         _exit_script
     fi
 
-    if [[ -n "$par_min_items" ]] && ((valid_items_count < par_min_items)); then
+    if [[ -n "$par_min_items" ]] && ((items_count < par_min_items)); then
         msg="$(_i18n 'You must select at least')"
         _display_error_box "$msg $par_min_items $valid_file_label!"
         _exit_script
     fi
 
-    if [[ -n "$par_max_items" ]] && ((valid_items_count > par_max_items)); then
+    if [[ -n "$par_max_items" ]] && ((items_count > par_max_items)); then
         msg="$(_i18n 'You must select up to')"
         _display_error_box "$msg $par_max_items $valid_file_label!"
         _exit_script
@@ -3962,9 +3954,9 @@ _open_items_locations() {
 }
 
 _open_items() {
-    local -n ref_items_open=$1
+    local -a items=("$@")
     local item=""
-    for item in "${ref_items_open[@]}"; do
+    for item in "${items[@]}"; do
         {
             gio open -- "$item" || xdg-open "$item"
         } &>/dev/null &

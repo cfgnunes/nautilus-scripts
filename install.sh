@@ -566,8 +566,8 @@ _sanitize_string() {
 # -----------------------------------------------------------------------------
 
 _install_scripts() {
-    local -n _cat_checked_values=$1
-    local -n _cat_dirs=$2
+    local -n ref_cat_checked_values=$1
+    local -n ref_cat_dirs=$2
 
     rm -rf -- "$INSTALL_DIR" 2>/dev/null
 
@@ -576,11 +576,11 @@ _install_scripts() {
     cp -rf -- "$SCRIPT_DIR/." "$INSTALL_DIR"
 
     # Remove unselected categories from the install directory.
-    if [[ ${#_cat_checked_values[@]} -gt 0 ]]; then
+    if [[ ${#ref_cat_checked_values[@]} -gt 0 ]]; then
         local i=0
-        for i in "${!_cat_dirs[@]}"; do
-            if [[ ${_cat_checked_values[i]} == "false" ]]; then
-                rm -rf -- "$INSTALL_DIR/${_cat_dirs[i]:?}"
+        for i in "${!ref_cat_dirs[@]}"; do
+            if [[ ${ref_cat_checked_values[i]} == "false" ]]; then
+                rm -rf -- "$INSTALL_DIR/${ref_cat_dirs[i]:?}"
             fi
         done
     fi

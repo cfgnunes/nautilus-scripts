@@ -80,7 +80,7 @@ _open_terminal() {
         "termit"
         "foot"
     )
-    app=$(_get_available_app "apps") || _exit_script
+    app=$(_get_available_app "${apps[@]}") || _exit_script
 
     local -a cmd_run=(tmux attach-session -t "$session_name")
 

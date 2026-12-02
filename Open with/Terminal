@@ -41,7 +41,7 @@ _open_app() {
         "termit"
         "foot"
     )
-    app=$(_get_available_app "apps") || _exit_script
+    app=$(_get_available_app "${apps[@]}") || _exit_script
 
     # Iterate over each input file (directory).
     local input_file=""
@@ -119,35 +119,35 @@ _open_remote_directory() {
 # and remote path.
 _parse_sftp_path() {
     local input_file=$1
-    local -n _host=$2
-    local -n _port=$3
-    local -n _path=$4
+    local -n ref_host=$2
+    local -n ref_port=$3
+    local -n ref_path=$4
 
     if [[ "$input_file" =~ ^/run/user/[0-9]+/gvfs/sftp:host=([^/]+)(/.*)?$ ]]; then
         # Case 1: GVfs mount format,
         # such as: /run/user/.../gvfs/sftp:host=host,user=name,port=22/path.
-        _host="${BASH_REMATCH[1]}"
-        _path="${BASH_REMATCH[2]}"
-        if [[ "$_host" =~ ,port=([0-9]+) ]]; then
-            _port="${BASH_REMATCH[1]}"
+        ref_host="${BASH_REMATCH[1]}"
+        ref_path="${BASH_REMATCH[2]}"
+        if [[ "$ref_host" =~ ,port=([0-9]+) ]]; then
+            ref_port="${BASH_REMATCH[1]}"
         fi
-        if [[ "$_host" =~ ,user=([^,]+) ]]; then
-            _host="${BASH_REMATCH[1]}@${_host%%,*}"
+        if [[ "$ref_host" =~ ,user=([^,]+) ]]; then
+            ref_host="${BASH_REMATCH[1]}@${ref_host%%,*}"
         else
-            _host="${_host%%,*}"
+            ref_host="${ref_host%%,*}"
         fi
     elif [[ "$input_file" =~ ^/run/user/[0-9]+/kio-fuse-[^/]+/sftp/([^/]+)(/.*)?$ ]]; then
         # Case 2: KIO FUSE mount format,
         # such as: /run/user/.../kio-fuse-.../sftp/user@host:port/path.
-        _host="${BASH_REMATCH[1]}"
-        _path="${BASH_REMATCH[2]}"
-        _split_host_port "_host" "_port"
+        ref_host="${BASH_REMATCH[1]}"
+        ref_path="${BASH_REMATCH[2]}"
+        _split_host_port "ref_host" "ref_port"
     elif [[ "$input_file" =~ ^sftp://([^/]+)/?(.*)$ ]]; then
         # Case 3: URI format,
         # such as: sftp://user@host:port/path.
-        _host="${BASH_REMATCH[1]}"
-        _path="/${BASH_REMATCH[2]}"
-        _split_host_port "_host" "_port"
+        ref_host="${BASH_REMATCH[1]}"
+        ref_path="/${BASH_REMATCH[2]}"
+        _split_host_port "ref_host" "ref_port"
     else
         return 1
     fi
@@ -155,15 +155,15 @@ _parse_sftp_path() {
 
 # Split a trailing ":port" from the host variable (passed by name).
 _split_host_port() {
-    local -n _split_host=$1
-    local -n _split_port=$2
+    local -n ref_split_host=$1
+    local -n ref_split_port=$2
 
-    if [[ "$_split_host" =~ ^(.+):([0-9]+)$ ]]; then
-        _split_host="${BASH_REMATCH[1]}"
-        _split_port="${BASH_REMATCH[2]}"
+    if [[ "$ref_split_host" =~ ^(.+):([0-9]+)$ ]]; then
+        ref_split_host="${BASH_REMATCH[1]}"
+        ref_split_port="${BASH_REMATCH[2]}"
         # Remove the brackets of IPv6 literals, such as: [::1].
-        _split_host="${_split_host#\[}"
-        _split_host="${_split_host%\]}"
+        ref_split_host="${ref_split_host#\[}"
+        ref_split_host="${ref_split_host%\]}"
     fi
 }
 

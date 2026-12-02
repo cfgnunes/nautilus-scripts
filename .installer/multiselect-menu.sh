@@ -31,10 +31,10 @@
 # =============================================================================
 
 _multiselect_menu() {
-    local -n _labels=$1
-    local -n _initial_values=$2
-    local -n _checked_values=$3
-    local labels_count=${#_labels[@]}
+    local -n ref_labels=$1
+    local -n ref_initial_values=$2
+    local -n ref_checked_values=$3
+    local labels_count=${#ref_labels[@]}
 
     # Ensure that the terminal is interactive.
     [[ -t 0 ]] || return 2
@@ -91,15 +91,15 @@ _multiselect_menu() {
         local prefix=""
 
         local i
-        for i in "${!_labels[@]}"; do
+        for i in "${!ref_labels[@]}"; do
             prefix="[ ]"
             [[ ${values[i]} == "true" ]] && prefix=$'[\033[0;32m*\033[0m]'
 
             __cursor_to "$((start_row + i))"
             if ((i == i_cursor)); then
-                printf "%s \033[7m%s\033[27m" "$prefix" "${_labels[i]}"
+                printf "%s \033[7m%s\033[27m" "$prefix" "${ref_labels[i]}"
             else
-                printf "%s %s" "$prefix" "${_labels[i]}"
+                printf "%s %s" "$prefix" "${ref_labels[i]}"
             fi
         done
     }
@@ -125,8 +125,8 @@ _multiselect_menu() {
     # Process the 'initial_values' parameter.
     local -a values=()
     local i=""
-    for i in "${!_labels[@]}"; do
-        values+=("${_initial_values[i]:-false}")
+    for i in "${!ref_labels[@]}"; do
+        values+=("${ref_initial_values[i]:-false}")
         printf "\n"
     done
 
@@ -182,5 +182,5 @@ _multiselect_menu() {
     __cursor_to "$last_row"
     __finish
 
-    _checked_values=("${values[@]}")
+    ref_checked_values=("${values[@]}")
 }

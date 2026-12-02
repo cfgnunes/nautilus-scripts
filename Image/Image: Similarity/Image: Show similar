@@ -84,8 +84,8 @@ _main_task() {
     # order. Larger images tend to contain more visual details, making them
     # more reliable as reference images for comparison.
     __find_fps() {
-        local -n _fps_array=$1
-        read -r -d "" -a _fps_array < <(
+        local -n ref_fps_array=$1
+        read -r -d "" -a ref_fps_array < <(
             find "$TEMP_DIR_TASK" -type f -name "$fp_file" \
                 -printf "%s %p\0" 2>/dev/null |
                 sort --zero-terminated -r -n | sed -z "s|^[0-9]* ||g" |
@@ -268,7 +268,7 @@ _show_group() {
         "xviewer"   # Cinnamon/MATE default.
         "ristretto" # XFCE default.
     )
-    image_viewer=$(_get_available_app "apps")
+    image_viewer=$(_get_available_app "${apps[@]}")
     if [[ -z "$image_viewer" ]]; then
         image_viewer=$(_xdg_get_default_app "image/png")
     fi

@@ -57,7 +57,7 @@ _open_app() {
         "mousepad"          # XFCE default.
         "featherpad"        # LXQt default.
     )
-    available_app=$(_get_available_app "apps")
+    available_app=$(_get_available_app "${apps[@]}")
 
     if [[ -z "$available_app" ]]; then
         available_app=$(_xdg_get_default_app "text/plain")
