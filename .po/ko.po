@@ -253,6 +253,9 @@ msgstr "허용 오차를 입력하세요 (0-100%)."
 msgid "Enter the target size."
 msgstr "크기를 입력하세요."
 
+msgid "Enter the resolution in DPI."
+msgstr "해상도를 DPI 단위로 입력하세요."
+
 msgid "Enter the size of the output files."
 msgstr "출력 파일의 크기를 입력하세요."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: 여백 자르기"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: PNG로 내보내기 (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: PNG로 내보내기 (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: PNG로 내보내기 (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: PNG로 내보내기"
 
 #: Menu
 msgid "PDF: Remove password"

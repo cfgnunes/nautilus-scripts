@@ -253,6 +253,9 @@ msgstr "Inserisci la tolleranza (0-100%)."
 msgid "Enter the target size."
 msgstr "Inserisci le dimensioni."
 
+msgid "Enter the resolution in DPI."
+msgstr "Inserisci la risoluzione in DPI."
+
 msgid "Enter the size of the output files."
 msgstr "Inserisci la dimensione dei file di output."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Ritaglia margini"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: Esporta in PNG (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: Esporta in PNG (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: Esporta in PNG (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: Esporta in PNG"
 
 #: Menu
 msgid "PDF: Remove password"

@@ -253,6 +253,9 @@ msgstr "सहनशीलता दर्ज करें (0-100%)।"
 msgid "Enter the target size."
 msgstr "आकार दर्ज करें।"
 
+msgid "Enter the resolution in DPI."
+msgstr "DPI में रेज़ोल्यूशन दर्ज करें।"
+
 msgid "Enter the size of the output files."
 msgstr "आउटपुट फ़ाइलों का आकार दर्ज करें।"
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: मार्जिन काटें"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: PNG में निर्यात करें (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: PNG में निर्यात करें (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: PNG में निर्यात करें (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: PNG में निर्यात करें"
 
 #: Menu
 msgid "PDF: Remove password"

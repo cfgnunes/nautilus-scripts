@@ -253,6 +253,9 @@ msgstr "Adja meg a toleranciát (0-100%)."
 msgid "Enter the target size."
 msgstr "Adja meg a célméretet."
 
+msgid "Enter the resolution in DPI."
+msgstr "Adja meg a felbontást DPI-ben."
+
 msgid "Enter the size of the output files."
 msgstr "Adja meg a kimeneti fájlok méretét."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: margók levágása"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: exportálás PNG-be (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: exportálás PNG-be (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: exportálás PNG-be (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: exportálás PNG-be"
 
 #: Menu
 msgid "PDF: Remove password"

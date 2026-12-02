@@ -253,6 +253,9 @@ msgstr "נא למלא את הסובלנות (0-100%)."
 msgid "Enter the target size."
 msgstr "נא למלא את הגודל."
 
+msgid "Enter the resolution in DPI."
+msgstr "הזינו את הרזולוציה ב-DPI."
+
 msgid "Enter the size of the output files."
 msgstr "נא למלא את גודל קובצי הפלט."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "קובץ PDF: חיתוך שוליים"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "קובץ PDF: ייצוא כקובץ PNG ‏(150 DPI)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "קובץ PDF: ייצוא כקובץ PNG ‏(300 DPI)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "קובץ PDF: ייצוא כקובץ PNG ‏(600 DPI)"
+msgid "PDF: Export to PNG"
+msgstr "קובץ PDF: ייצוא כקובץ PNG"
 
 #: Menu
 msgid "PDF: Remove password"

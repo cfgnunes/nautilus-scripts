@@ -253,6 +253,9 @@ msgstr "Ange toleransen (0-100%)."
 msgid "Enter the target size."
 msgstr "Ange målstorleken."
 
+msgid "Enter the resolution in DPI."
+msgstr "Ange upplösningen i DPI."
+
 msgid "Enter the size of the output files."
 msgstr "Ange storleken på utdatafilerna."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: beskära marginaler"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: exportera till PNG (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: exportera till PNG (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: exportera till PNG (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: exportera till PNG"
 
 #: Menu
 msgid "PDF: Remove password"

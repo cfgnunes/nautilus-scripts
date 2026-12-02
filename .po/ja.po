@@ -253,6 +253,9 @@ msgstr "許容値を入力してください (0-100%)。"
 msgid "Enter the target size."
 msgstr "サイズを入力してください。"
 
+msgid "Enter the resolution in DPI."
+msgstr "解像度をDPIで入力してください。"
+
 msgid "Enter the size of the output files."
 msgstr "出力ファイルのサイズを入力してください。"
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF：余白を切り取り"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF：PNGにエクスポート (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF：PNGにエクスポート (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF：PNGにエクスポート (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF：PNGにエクスポート"
 
 #: Menu
 msgid "PDF: Remove password"

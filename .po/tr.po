@@ -253,6 +253,9 @@ msgstr "Toleransı girin (0-100%)."
 msgid "Enter the target size."
 msgstr "Boyutu girin."
 
+msgid "Enter the resolution in DPI."
+msgstr "Çözünürlüğü DPI cinsinden girin."
+
 msgid "Enter the size of the output files."
 msgstr "Çıktı dosyalarının boyutunu girin."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Kenar boşluklarını kırp"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: PNG'ye dışa aktar (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: PNG'ye dışa aktar (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: PNG'ye dışa aktar (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: PNG'ye dışa aktar"
 
 #: Menu
 msgid "PDF: Remove password"

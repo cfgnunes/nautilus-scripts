@@ -252,6 +252,9 @@ msgstr ""
 msgid "Enter the target size."
 msgstr ""
 
+msgid "Enter the resolution in DPI."
+msgstr ""
+
 msgid "Enter the size of the output files."
 msgstr ""
 
@@ -1352,15 +1355,7 @@ msgid "PDF: Crop margins"
 msgstr ""
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr ""
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr ""
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
+msgid "PDF: Export to PNG"
 msgstr ""
 
 #: Menu

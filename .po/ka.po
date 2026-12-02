@@ -253,6 +253,9 @@ msgstr "შეიყვანეთ ტოლერანტობა (0-100%)."
 msgid "Enter the target size."
 msgstr "შეიყვანეთ სამიზნე ზომა."
 
+msgid "Enter the resolution in DPI."
+msgstr "შეიყვანეთ გარჩევადობა DPI-ში."
+
 msgid "Enter the size of the output files."
 msgstr "შეიყვანეთ გამომავალი ფაილების ზომა."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: მინდვრების ამოჭრა"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: PNG-ში გატანა (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: PNG-ში გატანა (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: PNG-ში გატანა (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: PNG-ში გატანა"
 
 #: Menu
 msgid "PDF: Remove password"

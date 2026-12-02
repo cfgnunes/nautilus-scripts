@@ -253,6 +253,9 @@ msgstr "Voer die toleransie in (0-100%)."
 msgid "Enter the target size."
 msgstr "Voer die teikengrootte in."
 
+msgid "Enter the resolution in DPI."
+msgstr "Voer die resolusie in DPI in."
+
 msgid "Enter the size of the output files."
 msgstr "Voer die grootte van die uitvoerlêers in."
 
@@ -1353,16 +1356,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Knip kantlyne"
 
 #: Menu
-msgid "PDF: Export to PNG (150 dpi)"
-msgstr "PDF: Voer uit na PNG (150 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (300 dpi)"
-msgstr "PDF: Voer uit na PNG (300 dpi)"
-
-#: Menu
-msgid "PDF: Export to PNG (600 dpi)"
-msgstr "PDF: Voer uit na PNG (600 dpi)"
+msgid "PDF: Export to PNG"
+msgstr "PDF: Voer uit na PNG"
 
 #: Menu
 msgid "PDF: Remove password"
