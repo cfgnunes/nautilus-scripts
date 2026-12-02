@@ -9,6 +9,8 @@ source "$ROOT_DIR/.common-functions.sh"
 
 _main() {
     local -a input_files=()
+    local msg=""
+    local default_input=85
 
     # Execute initial checks.
     _check_dependencies "magick"
@@ -18,6 +20,22 @@ _main() {
         par_recursive=true
         par_select_extension='jpg|jpeg|png|gif|bmp|tiff|tif|webp|avif|heic'
     " "input_files"
+
+    # Ask the user for input and validate it.
+    msg="$(_i18n 'Enter the similarity (0-100%).')"
+    msg+="\n\n"
+    msg+="$(_i18n 'Example:') $default_input"
+    TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
+    if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*%?[[:space:]]*$ ]] ||
+        ((BASH_REMATCH[1] > 100)); then
+        msg="$(_i18n 'Invalid input!')"
+        _display_error_box "$msg"
+        _exit_script
+    fi
+    # Parse a single number.
+    TASK_USER_INPUT="${BASH_REMATCH[1]}"
+    export TASK_USER_INPUT
 
     _main_task "${input_files[@]}"
     _display_result_box ""
@@ -39,8 +57,11 @@ _main() {
 #   4. Display visually similar images using an available image viewer.
 _main_task() {
     local -a input_files=("$@")
-    local threshold="0.95"
     local fp_file="fp.png"
+    local threshold=""
+    threshold=$(
+        LC_ALL=C.UTF-8 awk -v p="$TASK_USER_INPUT" 'BEGIN{print p / 100}'
+    )
 
     # -------------------------------------------------------------------------
     # Step 1: Compute the fingerprints.
@@ -51,8 +72,7 @@ _main_task() {
         _compare_fingerprints \
         _compare_images \
         _generate_fingerprint
-    _run_function_parallel "input_files" "" \
-        "_generate_fingerprint"
+    _run_function_parallel "input_files" "" "_generate_fingerprint"
 
     # -------------------------------------------------------------------------
     # Step 2: Compare the fingerprints.

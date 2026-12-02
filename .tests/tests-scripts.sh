@@ -553,10 +553,7 @@ _main() {
     # SECTION: Image
     # -------------------------------------------------------------------------
 
-    # IGNORED: Image/Image: Similarity/Image: Find similar (65 pct)
-    # IGNORED: Image/Image: Similarity/Image: Find similar (75 pct)
-    # IGNORED: Image/Image: Similarity/Image: Find similar (85 pct)
-    # IGNORED: Image/Image: Similarity/Image: Find similar (95 pct)
+    # IGNORED: Image/Image: Similarity/Image: Find similar
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Afrikaans)
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (French)
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (German)
