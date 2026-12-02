@@ -52,6 +52,7 @@ _main_task() {
     local first_pixel_color=""
     first_pixel_color=$(_cmd_magick_in_sandbox "$output_dir" convert \
         "$input_file""[0]" \
+        -alpha off \
         -format "%[pixel:p{0,0}]" \
         "info:" 2>&1)
     _check_output "$?" "$first_pixel_color" "$input_file" "" || return 1
@@ -59,23 +60,25 @@ _main_task() {
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
         "par_extension_opt=replace; par_extension=png; par_suffix='(alpha)'")
 
-    std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
-        "$input_file" \
-        -alpha off \
-        -bordercolor "$first_pixel_color" \
-        -border 1 \( +clone \
-        -fuzz "$TASK_USER_INPUT%" \
-        -fill none \
-        -floodfill +0+0 "$first_pixel_color" \
-        -alpha extract \
-        -geometry 200% \
-        -blur 0x0.5 \
-        -morphology erode square:1 \
-        -geometry 50% \) \
-        -compose CopyOpacity \
-        -composite \
-        -shave 1 \
-        "$output_file" 2>&1)
+    if [[ "$TASK_USER_INPUT" == "0" ]]; then
+        std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
+            "$input_file" \
+            -fuzz "$TASK_USER_INPUT%" \
+            -transparent "$first_pixel_color" \
+            "$output_file" 2>&1)
+    else
+        std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
+            \( "$input_file" -alpha off \) \
+            \( "$input_file" \
+            -fuzz "$TASK_USER_INPUT%" \
+            -transparent "$first_pixel_color" \
+            -alpha extract \
+            -blur 0x0.5 \
+            -level 50%,100% \) \
+            -compose CopyOpacity \
+            -composite \
+            "$output_file" 2>&1)
+    fi
     _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
 }
 
