@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "აუდიო: ხმის ნორმალიზაცია"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "აუდიო: სპექტროგრამის შექმნა"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "მედია: მეტამონაცემების წაშლა"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "მედია: საბაზისო მეტამონაცემების ჩვენება"
+msgid "Media: List basic metadata"
+msgstr "მედია: საბაზისო მეტამონაცემების სია"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: ხმის ნორმალიზაცია"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3: კოდირების დეტალების ჩვენება"
+msgid "MP3: List encoding details"
+msgstr "MP3: კოდირების დეტალების სია"
 
 #: Menu
 msgid "Open item location"

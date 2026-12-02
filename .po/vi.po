@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "Âm thanh: Chuẩn hóa âm lượng"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "Âm thanh: Tạo phổ tần (spectrogram)"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "Media: Xóa metadata"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "Media: Hiển thị metadata cơ bản"
+msgid "Media: List basic metadata"
+msgstr "Media: Liệt kê metadata cơ bản"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: Chuẩn hóa âm lượng"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3: Hiển thị chi tiết mã hóa"
+msgid "MP3: List encoding details"
+msgstr "MP3: Liệt kê chi tiết mã hóa"
 
 #: Menu
 msgid "Open item location"

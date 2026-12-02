@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "Audio: Səs səviyyəsini normallaşdır"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "Audio: Spektroqram yarat"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "Media: Metaməlumatı sil"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "Media: Əsas metaməlumatı göstər"
+msgid "Media: List basic metadata"
+msgstr "Media: Əsas metaməlumatı siyahıla"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: Səs səviyyəsini normallaşdır"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3: Kodlaşdırma təfərrüatlarını göstər"
+msgid "MP3: List encoding details"
+msgstr "MP3: Kodlaşdırma təfərrüatlarını siyahıla"
 
 #: Menu
 msgid "Open item location"

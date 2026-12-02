@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "音声：音量の正規化"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "音声：スペクトル画像を生成"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "メディア：メタデータを削除"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "メディア：基本のメタデータを表示"
+msgid "Media: List basic metadata"
+msgstr "メディア：基本のメタデータを一覧表示"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3：音量の正規化"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3：エンコードの詳細を表示"
+msgid "MP3: List encoding details"
+msgstr "MP3：エンコードの詳細を一覧表示"
 
 #: Menu
 msgid "Open item location"

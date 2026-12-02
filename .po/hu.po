@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "Hang: hangerő normalizálása"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "Hang: spektrogram készítése"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "Média: metaadatok eltávolítása"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "Média: alapvető metaadatok megjelenítése"
+msgid "Media: List basic metadata"
+msgstr "Média: alapvető metaadatok listázása"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: hangerő normalizálása"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3: kódolás részleteinek megjelenítése"
+msgid "MP3: List encoding details"
+msgstr "MP3: kódolás részleteinek listázása"
 
 #: Menu
 msgid "Open item location"

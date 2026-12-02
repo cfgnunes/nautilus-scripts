@@ -749,8 +749,8 @@ msgid "Audio: Normalize volume"
 msgstr "שמע: נרמול עוצמת השמע"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
-msgstr "שמע: הפקת ספקטרוגרמה"
+msgid "Audio: Generate spectrogram"
+msgstr "שמע: יצירת ספקטרוגרמה"
 
 #: Menu
 msgid "Audio: Remove silence (sections)"
@@ -1277,7 +1277,7 @@ msgid "Media: Remove metadata"
 msgstr "מדיה: הסרת נתוני על"
 
 #: Menu
-msgid "Media: Show basic metadata"
+msgid "Media: List basic metadata"
 msgstr "מדיה: הצגת נתוני על בסיסיים"
 
 #: Menu
@@ -1301,7 +1301,7 @@ msgid "MP3: Normalize volume"
 msgstr "שמע: נרמול עוצמת השמע"
 
 #: Menu
-msgid "MP3: Show encoding details"
+msgid "MP3: List encoding details"
 msgstr "קובצי MP3: הצגת פרטי קידוד"
 
 #: Menu

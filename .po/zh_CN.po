@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "音频：音量标准化"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "音频：生成频谱图"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "媒体：移除元数据"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "媒体：显示基本元数据"
+msgid "Media: List basic metadata"
+msgstr "媒体：列出基本元数据"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3：音量标准化"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3：显示编码详情"
+msgid "MP3: List encoding details"
+msgstr "MP3：列出编码详情"
 
 #: Menu
 msgid "Open item location"

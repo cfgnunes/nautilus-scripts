@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "ऑडियो: वॉल्यूम सामान्य करें"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "ऑडियो: स्पेक्ट्रोग्राम बनाएँ"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "मीडिया: मेटाडेटा हटाएँ"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "मीडिया: बेसिक मेटाडेटा दिखाएँ"
+msgid "Media: List basic metadata"
+msgstr "मीडिया: बेसिक मेटाडेटा सूचीबद्ध करें"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: वॉल्यूम सामान्य करें"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3: एन्कोडिंग विवरण दिखाएँ"
+msgid "MP3: List encoding details"
+msgstr "MP3: एन्कोडिंग विवरण सूचीबद्ध करें"
 
 #: Menu
 msgid "Open item location"

@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "Аудио: нормализовать громкость"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "Аудио: создать спектрограмму"
 
 #: Menu
@@ -1277,7 +1277,7 @@ msgid "Media: Remove metadata"
 msgstr "Медиа: удалить метаданные"
 
 #: Menu
-msgid "Media: Show basic metadata"
+msgid "Media: List basic metadata"
 msgstr "Медиа: показать основные метаданные"
 
 #: Menu
@@ -1301,7 +1301,7 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: нормализовать громкость"
 
 #: Menu
-msgid "MP3: Show encoding details"
+msgid "MP3: List encoding details"
 msgstr "MP3: показать детали кодирования"
 
 #: Menu

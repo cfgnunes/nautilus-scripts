@@ -749,7 +749,7 @@ msgid "Audio: Normalize volume"
 msgstr "오디오: 볼륨 정규화"
 
 #: Menu
-msgid "Audio: Produce spectrogram"
+msgid "Audio: Generate spectrogram"
 msgstr "오디오: 스펙트로그램 생성"
 
 #: Menu
@@ -1277,8 +1277,8 @@ msgid "Media: Remove metadata"
 msgstr "미디어: 메타데이터 제거"
 
 #: Menu
-msgid "Media: Show basic metadata"
-msgstr "미디어: 기본 메타데이터 표시"
+msgid "Media: List basic metadata"
+msgstr "미디어: 기본 메타데이터 나열"
 
 #: Menu
 msgid "Media: Show information"
@@ -1301,8 +1301,8 @@ msgid "MP3: Normalize volume"
 msgstr "MP3: 볼륨 정규화"
 
 #: Menu
-msgid "MP3: Show encoding details"
-msgstr "MP3: 인코딩 세부 정보 표시"
+msgid "MP3: List encoding details"
+msgstr "MP3: 인코딩 세부 정보 나열"
 
 #: Menu
 msgid "Open item location"
