@@ -21,16 +21,21 @@ _main() {
     # Ask the user for input and validate it.
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
-    msg+="$(_i18n 'Example:') $default_input"
+    msg+="$(_i18n 'Example:') $default_input, 50%"
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
     TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
-    if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[^0-9]+([0-9]+)[[:space:]]*$ ]]; then
+    if [[ "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*%[[:space:]]*$ ]] &&
+        ((10#${BASH_REMATCH[1]} > 0)); then
+        # Percentage (e.g., 50%): normalize to NUM%.
+        TASK_USER_INPUT="$((10#${BASH_REMATCH[1]}))%"
+    elif [[ "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[^0-9%]+([0-9]+)[[:space:]]*$ ]]; then
+        # Parse two numbers with any separator and normalize to NUMxNUM.
+        TASK_USER_INPUT="${BASH_REMATCH[1]}x${BASH_REMATCH[2]}"
+    else
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"
         _exit_script
     fi
-    # Parse two numbers with any separator and normalize to NUMxNUM.
-    TASK_USER_INPUT="${BASH_REMATCH[1]}x${BASH_REMATCH[2]}"
     export TASK_USER_INPUT
 
     # Check output directory only after displaying dialog boxes to the user.
@@ -49,17 +54,26 @@ _main_task() {
     local width=""
     local height=""
 
-    width="${TASK_USER_INPUT%x*}"
-    height="${TASK_USER_INPUT#*x}"
+    local suffix=$TASK_USER_INPUT
+    local video_filter=""
+    if [[ "$TASK_USER_INPUT" == *% ]]; then
+        local factor="${TASK_USER_INPUT%\%}"
+        suffix="$factor%"
+        video_filter="scale=trunc(iw*$factor/200)*2:trunc(ih*$factor/200)*2"
+    else
+        width="${TASK_USER_INPUT%x*}"
+        height="${TASK_USER_INPUT#*x}"
+        video_filter="scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height}"
+    fi
 
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
-        "par_extension_opt=preserve; par_suffix='($TASK_USER_INPUT)'")
+        "par_extension_opt=preserve; par_suffix='($suffix)'")
 
     # Run the main process.
     std_output=$(_run_in_sandbox "$output_dir" "false" \
         ffmpeg -hide_banner -y \
         -i "$input_file" \
-        -filter:v "scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height}" \
+        -filter:v "$video_filter" \
         -c:a copy \
         -- "$output_file" 2>&1)
     _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1

@@ -21,16 +21,21 @@ _main() {
     # Ask the user for input and validate it.
     msg="$(_i18n 'Enter the target size.')"
     msg+="\n\n"
-    msg+="$(_i18n 'Example:') $default_input"
+    msg+="$(_i18n 'Example:') $default_input, 50%"
     TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
     TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
-    if [[ ! "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[^0-9]+([0-9]+)[[:space:]]*$ ]]; then
+    if [[ "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[[:space:]]*%[[:space:]]*$ ]] &&
+        ((10#${BASH_REMATCH[1]} > 0)); then
+        # Percentage (e.g., 50%): normalize to NUM%.
+        TASK_USER_INPUT="$((10#${BASH_REMATCH[1]}))%"
+    elif [[ "$TASK_USER_INPUT" =~ ^[[:space:]]*([0-9]+)[^0-9%]+([0-9]+)[[:space:]]*$ ]]; then
+        # Parse two numbers with any separator and normalize to NUMxNUM.
+        TASK_USER_INPUT="${BASH_REMATCH[1]}x${BASH_REMATCH[2]}"
+    else
         msg="$(_i18n 'Invalid input!')"
         _display_error_box "$msg"
         _exit_script
     fi
-    # Parse two numbers with any separator and normalize to NUMxNUM.
-    TASK_USER_INPUT="${BASH_REMATCH[1]}x${BASH_REMATCH[2]}"
     export TASK_USER_INPUT
 
     # Check output directory only after displaying dialog boxes to the user.
@@ -47,17 +52,23 @@ _main_task() {
     local output_file=""
     local std_output=""
 
+    local suffix=$TASK_USER_INPUT
+    local -a resize_opts=()
+    if [[ "$TASK_USER_INPUT" == *% ]]; then
+        local factor="${TASK_USER_INPUT%\%}"
+        suffix="$factor%"
+        resize_opts=(-resize "${factor}%x${factor}%" +repage)
+    else
+        resize_opts=(-resize "${TASK_USER_INPUT}^" -gravity center
+            -crop "${TASK_USER_INPUT}+0+0" -strip +repage)
+    fi
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
-        "par_extension_opt=preserve; par_suffix='($TASK_USER_INPUT)'")
+        "par_extension_opt=preserve; par_suffix='($suffix)'")
 
     # Run the main process.
     std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
         "$input_file" \
-        -resize "${TASK_USER_INPUT}^" \
-        -gravity center \
-        -crop "${TASK_USER_INPUT}+0+0" \
-        -strip \
-        +repage \
+        "${resize_opts[@]}" \
         "$output_file" 2>&1)
     _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
 }
