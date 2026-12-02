@@ -1539,8 +1539,8 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Kártevőkeresés (Lenspect)"
 
 #: Menu
-msgid "Show type information"
-msgstr "Típusinformációk megjelenítése"
+msgid "Show file types"
+msgstr "Fájltípusok megjelenítése"
 
 #: Menu
 msgid "Image: Show metadata"

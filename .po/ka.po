@@ -1539,8 +1539,8 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "მავნე პროგრამების ძებნა (Lenspect-ით)"
 
 #: Menu
-msgid "Show type information"
-msgstr "ტიპის ინფორმაციის ჩვენება"
+msgid "Show file types"
+msgstr "ფაილის ტიპების ჩვენება"
 
 #: Menu
 msgid "Image: Show metadata"

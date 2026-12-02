@@ -1539,8 +1539,8 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Rechercher logiciels malveillants (via Lenspect)"
 
 #: Menu
-msgid "Show type information"
-msgstr "Afficher les informations de type"
+msgid "Show file types"
+msgstr "Afficher les types de fichier"
 
 #: Menu
 msgid "Image: Show metadata"
