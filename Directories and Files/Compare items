@@ -321,6 +321,7 @@ _get_command() {
     "application/pdf") command="diffpdf" ;;
     "inode/directory") command="meld" ;;
     "inode/x-empty") command="meld" ;;
+    "image/svg+xml") command="meld" ;;
     "image/"*) command="magick" ;;
     "text/"*) command="meld" ;;
     *)
