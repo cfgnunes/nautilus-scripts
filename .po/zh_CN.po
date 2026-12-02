@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "图像：颜色洋红转Alpha通道"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "图像：色彩空间转灰度"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "图像：颜色白色转Alpha通道"
 

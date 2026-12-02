@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "छवि: रंग मैजेंटा को अल्फ़ा बनाएँ"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "छवि: कलरस्पेस को ग्रे बनाएँ"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "छवि: रंग सफेद को अल्फ़ा बनाएँ"
 

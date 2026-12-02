@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "Şəkil: Macenta rəngini şəffaf et"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Şəkil: Rəng fəzasını boz rəngə çevir"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Şəkil: Ağ rəngi şəffaf et"
 

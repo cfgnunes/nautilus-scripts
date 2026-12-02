@@ -570,7 +570,6 @@ _main() {
     # IGNORED: Image/Image: Watermark/Image: Add watermark (southwest)
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Color/Image: Colorspace to gray|Test image (grayscale).png" \
         "Image/Image: Color/Image: Desaturate|Test image (desaturated).png" \
         "Image/Image: Color/Image: Generate multiple hues|Output/Test image (2).png"
 

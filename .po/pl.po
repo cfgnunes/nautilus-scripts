@@ -1073,10 +1073,6 @@ msgid "Image: Color white to alpha"
 msgstr "Obraz: Biały na przezroczysty"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Obraz: Przestrzeń kolorów na szarą"
-
-#: Menu
 msgid "Image: Desaturate"
 msgstr "Obraz: Desaturacja"
 

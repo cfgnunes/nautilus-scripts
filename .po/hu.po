@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "Kép: magenta alfává"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Kép: színtér szürkére"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Kép: fehér alfává"
 

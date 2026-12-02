@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "Afbeelding: magenta → doorzichtig"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Afbeelding: voorzien van grijswaarden"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Afbeelding: wit → doorzichtig"
 

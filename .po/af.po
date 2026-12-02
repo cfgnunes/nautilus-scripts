@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "Beeld: Kleur magenta na alfa"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Beeld: Kleurruimte na grys"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Beeld: Kleur wit na alfa"
 

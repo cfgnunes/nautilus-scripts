@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "이미지: 마젠타를 투명으로"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "이미지: 색 공간을 회색으로"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "이미지: 흰색을 투명으로"
 

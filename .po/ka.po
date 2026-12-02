@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "გამოსახულება: ფერის ფუქსინისფერი ალფაში"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "გამოსახულება: ფერთა სივრცე ნაცრისფერში"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "გამოსახულება: ფერის თეთრი ალფაში"
 

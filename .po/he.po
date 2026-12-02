@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "תמונה: מצבע סגלגל לצבע אלפא"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "תמונה: המרת תמונה צבעונית לצבעי אפור"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "תמונה: מצבע לבן לצבע אלפא"
 

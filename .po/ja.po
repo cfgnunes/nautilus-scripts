@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "画像：マゼンタをアルファに変換"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "画像：カラースペースをグレースケールに変換"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "画像：白をアルファに変換"
 

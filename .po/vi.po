@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "Hình ảnh: Chuyển magenta thành alpha"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Hình ảnh: Đổi không gian màu sang xám"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Hình ảnh: Chuyển trắng thành alpha"
 

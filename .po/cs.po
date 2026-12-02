@@ -1069,10 +1069,6 @@ msgid "Image: Color magenta to alpha"
 msgstr "Obrázek: purpurová na alfa"
 
 #: Menu
-msgid "Image: Colorspace to gray"
-msgstr "Obrázek: barevný prostor na šedou"
-
-#: Menu
 msgid "Image: Color white to alpha"
 msgstr "Obrázek: bílá na alfa"
 
