@@ -2496,9 +2496,11 @@ _display_input_text_box() {
     _wait_box_lock
     # Ask the user for the input.
     if ! _is_gui_session; then
-        echo -e -n "$MSG_INFO $message " >&2
-        read -r input </dev/tty
-        echo >&2
+        if [[ "${DEBUG:-}" != "true" ]]; then
+            echo -e -n "$MSG_INFO $message " >&2
+            read -r input </dev/tty
+            echo >&2
+        fi
     elif _command_exists "zenity"; then
         input=$(zenity --title="$(_get_script_name)" \
             --width="$GUI_INFO_WIDTH" --text="$message" \
