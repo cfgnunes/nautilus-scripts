@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "Hang: minőség"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "Dokumentum: konvertálás"
+msgid "Document: Convert, Export"
+msgstr "Dokumentum: konvertálás, exportálás"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "Kép: egyesítés, felosztás"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "Kép: konvertálás"
+msgid "Image: Convert, Export"
+msgstr "Kép: konvertálás, exportálás"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: egyesítés, felosztás"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: konvertálás"
+msgid "PDF: Convert, Export"
+msgstr "PDF: konvertálás, exportálás"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "Videó: hangsáv"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "Videó: konvertálás"
+msgid "Video: Convert, Export"
+msgstr "Videó: konvertálás, exportálás"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "Dokumentum: konvertálás ide ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "Dokumentum: konvertálás ide PDF"
+msgid "Document: Export to PDF"
+msgstr "Dokumentum: exportálás PDF-be"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "Dokumentum: konvertálás ide PDF (fekvő)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "Dokumentum: exportálás PDF-be (fekvő)"
 
 #: Menu
 msgid "Document: Convert to TXT"

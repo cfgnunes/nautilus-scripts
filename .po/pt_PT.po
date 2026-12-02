@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "Áudio: Qualidade"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "Documento: Converter"
+msgid "Document: Convert, Export"
+msgstr "Documento: Converter, Exportar"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "Imagem: Combinar, Dividir"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "Imagem: Converter"
+msgid "Image: Convert, Export"
+msgstr "Imagem: Converter, Exportar"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: Combinar, Dividir"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: Converter"
+msgid "PDF: Convert, Export"
+msgstr "PDF: Converter, Exportar"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "Vídeo: Faixa de áudio"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "Vídeo: Converter"
+msgid "Video: Convert, Export"
+msgstr "Vídeo: Converter, Exportar"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "Documento: Converter para ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "Documento: Converter para PDF"
+msgid "Document: Export to PDF"
+msgstr "Documento: Exportar para PDF"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "Documento: Converter para PDF (paisagem)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "Documento: Exportar para PDF (paisagem)"
 
 #: Menu
 msgid "Document: Convert to TXT"

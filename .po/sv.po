@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "Ljud: kvalitet"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "Dokument: konvertera"
+msgid "Document: Convert, Export"
+msgstr "Dokument: konvertera, exportera"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "Bild: kombinera, dela"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "Bild: konvertera"
+msgid "Image: Convert, Export"
+msgstr "Bild: konvertera, exportera"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: kombinera, dela"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: konvertera"
+msgid "PDF: Convert, Export"
+msgstr "PDF: konvertera, exportera"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "Video: ljudspår"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "Video: konvertera"
+msgid "Video: Convert, Export"
+msgstr "Video: konvertera, exportera"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "Dokument: konvertera till ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "Dokument: konvertera till PDF"
+msgid "Document: Export to PDF"
+msgstr "Dokument: exportera till PDF"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "Dokument: konvertera till PDF (liggande)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "Dokument: exportera till PDF (liggande)"
 
 #: Menu
 msgid "Document: Convert to TXT"

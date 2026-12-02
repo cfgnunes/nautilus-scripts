@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "აუდიო: ხარისხი"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "დოკუმენტი: გადაყვანა"
+msgid "Document: Convert, Export"
+msgstr "დოკუმენტი: გადაყვანა, გატანა"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "გამოსახულება: გაერთიანება, გაყოფა"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "გამოსახულება: გადაყვანა"
+msgid "Image: Convert, Export"
+msgstr "გამოსახულება: გადაყვანა, გატანა"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: გაერთიანება, გაყოფა"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: გადაყვანა"
+msgid "PDF: Convert, Export"
+msgstr "PDF: გადაყვანა, გატანა"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "ვიდეო: აუდიობილიკი"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "ვიდეო: გადაყვანა"
+msgid "Video: Convert, Export"
+msgstr "ვიდეო: გადაყვანა, გატანა"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "დოკუმენტი: გადაყვანა ფორმატში ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "დოკუმენტი: გადაყვანა ფორმატში PDF"
+msgid "Document: Export to PDF"
+msgstr "დოკუმენტი: PDF-ში გატანა"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "დოკუმენტი: გადაყვანა ფორმატში PDF (ალბომური)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "დოკუმენტი: PDF-ში გატანა (ალბომური)"
 
 #: Menu
 msgid "Document: Convert to TXT"

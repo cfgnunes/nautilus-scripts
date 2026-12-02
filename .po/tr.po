@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "Ses: Kalite"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "Belge: Dönüştür"
+msgid "Document: Convert, Export"
+msgstr "Belge: Dönüştür, Dışa aktar"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "Görüntü: Birleştir, Ayır"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "Görüntü: Dönüştür"
+msgid "Image: Convert, Export"
+msgstr "Görüntü: Dönüştür, Dışa aktar"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: Birleştir, Ayır"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: Dönüştür"
+msgid "PDF: Convert, Export"
+msgstr "PDF: Dönüştür, Dışa aktar"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "Video: Ses parçası"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "Video: Dönüştür"
+msgid "Video: Convert, Export"
+msgstr "Video: Dönüştür, Dışa aktar"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "Belge: ODT'ye dönüştür"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "Belge: PDF'e dönüştür"
+msgid "Document: Export to PDF"
+msgstr "Belge: PDF'e dışa aktar"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "Belge: PDF'e dönüştür (yatay)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "Belge: PDF'e dışa aktar (yatay)"
 
 #: Menu
 msgid "Document: Convert to TXT"

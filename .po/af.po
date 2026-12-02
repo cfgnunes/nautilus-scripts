@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "Oudio: Gehalte"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "Dokument: Omskep"
+msgid "Document: Convert, Export"
+msgstr "Dokument: Omskep, Voer uit"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "Beeld: Kombineer, verdeel"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "Beeld: Omskep"
+msgid "Image: Convert, Export"
+msgstr "Beeld: Omskep, Voer uit"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: Kombineer, verdeel"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: Omskep"
+msgid "PDF: Convert, Export"
+msgstr "PDF: Omskep, Voer uit"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "Video: Oudiobaan"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "Video: Omskep"
+msgid "Video: Convert, Export"
+msgstr "Video: Omskep, Voer uit"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "Dokument: Omskep na ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "Dokument: Omskep na PDF"
+msgid "Document: Export to PDF"
+msgstr "Dokument: Voer uit na PDF"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "Dokument: Omskep na PDF (landskap)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "Dokument: Voer uit na PDF (landskap)"
 
 #: Menu
 msgid "Document: Convert to TXT"

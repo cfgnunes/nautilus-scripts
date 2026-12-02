@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "שמע: איכות"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "מסמך: המרה"
+msgid "Document: Convert, Export"
+msgstr "מסמך: המרה, ייצוא"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "תמונה: שילוב, פיצול"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "תמונה: המרה"
+msgid "Image: Convert, Export"
+msgstr "תמונה: המרה, ייצוא"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "קובץ PDF: שילוב, פיצול"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "קובץ PDF: המרה"
+msgid "PDF: Convert, Export"
+msgstr "קובץ PDF: המרה, ייצוא"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "וידאו: רצועת שמע"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "וידאו: המרה"
+msgid "Video: Convert, Export"
+msgstr "וידאו: המרה, ייצוא"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "מסמך: המרה לקובץ ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "מסמך: המרה לקובץ PDF"
+msgid "Document: Export to PDF"
+msgstr "מסמך: ייצוא כקובץ PDF"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "מסמך: המרה לקובץ PDF (לרוחב)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "מסמך: ייצוא כקובץ PDF (לרוחב)"
 
 #: Menu
 msgid "Document: Convert to TXT"

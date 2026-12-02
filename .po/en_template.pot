@@ -564,7 +564,7 @@ msgid "Audio: Quality"
 msgstr ""
 
 #: Menu
-msgid "Document: Convert"
+msgid "Document: Convert, Export"
 msgstr ""
 
 #: Menu
@@ -580,7 +580,7 @@ msgid "Image: Combine, Split"
 msgstr ""
 
 #: Menu
-msgid "Image: Convert"
+msgid "Image: Convert, Export"
 msgstr ""
 
 #: Menu
@@ -628,7 +628,7 @@ msgid "PDF: Combine, Split"
 msgstr ""
 
 #: Menu
-msgid "PDF: Convert"
+msgid "PDF: Convert, Export"
 msgstr ""
 
 #: Menu
@@ -672,7 +672,7 @@ msgid "Video: Audio track"
 msgstr ""
 
 #: Menu
-msgid "Video: Convert"
+msgid "Video: Convert, Export"
 msgstr ""
 
 #: Menu
@@ -888,11 +888,11 @@ msgid "Document: Convert to ODT"
 msgstr ""
 
 #: Menu
-msgid "Document: Convert to PDF"
+msgid "Document: Export to PDF"
 msgstr ""
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
+msgid "Document: Export to PDF (landscape)"
 msgstr ""
 
 #: Menu

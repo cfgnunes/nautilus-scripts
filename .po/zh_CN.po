@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "音频：质量"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "文档：转换"
+msgid "Document: Convert, Export"
+msgstr "文档：转换、导出"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "图像：合并、分割"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "图像：转换"
+msgid "Image: Convert, Export"
+msgstr "图像：转换、导出"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF：合并、分割"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF：转换"
+msgid "PDF: Convert, Export"
+msgstr "PDF：转换、导出"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "视频：音轨"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "视频：转换"
+msgid "Video: Convert, Export"
+msgstr "视频：转换、导出"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "文档：转换为 ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "文档：转换为 PDF"
+msgid "Document: Export to PDF"
+msgstr "文档：导出为PDF"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "文档：转换为 PDF（横向）"
+msgid "Document: Export to PDF (landscape)"
+msgstr "文档：导出为PDF（横向）"
 
 #: Menu
 msgid "Document: Convert to TXT"

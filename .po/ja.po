@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "音声：品質"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "ドキュメント：変換"
+msgid "Document: Convert, Export"
+msgstr "ドキュメント：変換、エクスポート"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "画像：結合・分割"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "画像：変換"
+msgid "Image: Convert, Export"
+msgstr "画像：変換、エクスポート"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF：結合・分割"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF：変換"
+msgid "PDF: Convert, Export"
+msgstr "PDF：変換、エクスポート"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "動画：音声トラック"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "動画：変換"
+msgid "Video: Convert, Export"
+msgstr "動画：変換、エクスポート"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "ドキュメント：ODTに変換"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "ドキュメント：PDFに変換"
+msgid "Document: Export to PDF"
+msgstr "ドキュメント：PDFにエクスポート"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "ドキュメント：PDFに変換 (横向き)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "ドキュメント：PDFにエクスポート (横向き)"
 
 #: Menu
 msgid "Document: Convert to TXT"

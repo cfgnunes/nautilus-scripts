@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "Âm thanh: Chất lượng"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "Tài liệu: Chuyển đổi"
+msgid "Document: Convert, Export"
+msgstr "Tài liệu: Chuyển đổi, Xuất"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "Hình ảnh: Kết hợp, Tách"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "Hình ảnh: Chuyển đổi"
+msgid "Image: Convert, Export"
+msgstr "Hình ảnh: Chuyển đổi, Xuất"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: Kết hợp, Tách"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: Chuyển đổi"
+msgid "PDF: Convert, Export"
+msgstr "PDF: Chuyển đổi, Xuất"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "Video: Dòng âm thanh"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "Video: Chuyển đổi"
+msgid "Video: Convert, Export"
+msgstr "Video: Chuyển đổi, Xuất"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "Tài liệu: Chuyển sang ODT"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "Tài liệu: Chuyển sang PDF"
+msgid "Document: Export to PDF"
+msgstr "Tài liệu: Xuất sang PDF"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "Tài liệu: Chuyển sang PDF (ngang)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "Tài liệu: Xuất sang PDF (ngang)"
 
 #: Menu
 msgid "Document: Convert to TXT"

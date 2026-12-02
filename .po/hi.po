@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "ऑडियो: गुणवत्ता"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "दस्तावेज़: कन्वर्ट करें"
+msgid "Document: Convert, Export"
+msgstr "दस्तावेज़: कन्वर्ट करें, निर्यात करें"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "छवि: संयोजित करें, विभाजित करें"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "छवि: कन्वर्ट करें"
+msgid "Image: Convert, Export"
+msgstr "छवि: कन्वर्ट करें, निर्यात करें"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: संयोजित करें, विभाजित करें"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: कन्वर्ट करें"
+msgid "PDF: Convert, Export"
+msgstr "PDF: कन्वर्ट करें, निर्यात करें"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "वीडियो: ऑडियो ट्रैक"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "वीडियो: कन्वर्ट करें"
+msgid "Video: Convert, Export"
+msgstr "वीडियो: कन्वर्ट करें, निर्यात करें"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "दस्तावेज़: ODT में कन्वर्ट करें"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "दस्तावेज़: PDF में कन्वर्ट करें"
+msgid "Document: Export to PDF"
+msgstr "दस्तावेज़: PDF में निर्यात करें"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "दस्तावेज़: PDF में कन्वर्ट करें (लैंडस्केप)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "दस्तावेज़: PDF में निर्यात करें (लैंडस्केप)"
 
 #: Menu
 msgid "Document: Convert to TXT"

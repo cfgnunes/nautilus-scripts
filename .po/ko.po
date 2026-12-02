@@ -565,8 +565,8 @@ msgid "Audio: Quality"
 msgstr "오디오: 품질"
 
 #: Menu
-msgid "Document: Convert"
-msgstr "문서: 변환"
+msgid "Document: Convert, Export"
+msgstr "문서: 변환, 내보내기"
 
 #: Menu
 msgid "Document: Text files"
@@ -581,8 +581,8 @@ msgid "Image: Combine, Split"
 msgstr "이미지: 결합, 분할"
 
 #: Menu
-msgid "Image: Convert"
-msgstr "이미지: 변환"
+msgid "Image: Convert, Export"
+msgstr "이미지: 변환, 내보내기"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -629,8 +629,8 @@ msgid "PDF: Combine, Split"
 msgstr "PDF: 결합, 분할"
 
 #: Menu
-msgid "PDF: Convert"
-msgstr "PDF: 변환"
+msgid "PDF: Convert, Export"
+msgstr "PDF: 변환, 내보내기"
 
 #: Menu
 msgid "PDF: Crop"
@@ -673,8 +673,8 @@ msgid "Video: Audio track"
 msgstr "비디오: 오디오 트랙"
 
 #: Menu
-msgid "Video: Convert"
-msgstr "비디오: 변환"
+msgid "Video: Convert, Export"
+msgstr "비디오: 변환, 내보내기"
 
 #: Menu
 msgid "Video: Export frames"
@@ -889,12 +889,12 @@ msgid "Document: Convert to ODT"
 msgstr "문서: ODT로 변환"
 
 #: Menu
-msgid "Document: Convert to PDF"
-msgstr "문서: PDF로 변환"
+msgid "Document: Export to PDF"
+msgstr "문서: PDF로 내보내기"
 
 #: Menu
-msgid "Document: Convert to PDF (landscape)"
-msgstr "문서: PDF로 변환 (가로)"
+msgid "Document: Export to PDF (landscape)"
+msgstr "문서: PDF로 내보내기 (가로)"
 
 #: Menu
 msgid "Document: Convert to TXT"
