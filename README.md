@@ -58,8 +58,8 @@ bash install.sh
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd>   | Compress to 'tar.zst'        |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd>   | Compress to 'tar.xz'         |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Z</kbd>   | Compress to 'zip'            |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd>   | Show file information        |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>   | Show embedded metadata       |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd>   | Show type information        |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>   | Image: Show EXIF metadata    |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>0</kbd>   | Find empty files             |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd>   | Find empty directories       |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd>   | Find junk files              |
