@@ -2,7 +2,7 @@
 
 Extra options in the right-click menu of your file manager. Convert audio and video, handle documents and images, rename, compress, or encrypt files, and do other everyday tasks on GNOME, KDE, Xfce, and more.
 
-[![Supported](https://img.shields.io/badge/Supported-GNOME%20%7C%20KDE%20%7C%20MATE%20%7C%20Xfce%20%7C%20Cinnamon%20%7C%20LXQt-339933?labelColor=333333)](#compatibility)
+[![Supported](https://img.shields.io/badge/Supported-GNOME%20%7C%20KDE%20%7C%20Cinnamon%20%7C%20MATE%20%7C%20Xfce%20%7C%20LXQt-339933?labelColor=333333)](#compatibility)
 
 [![Screenshot](https://cfgnunes.github.io/nautilus-scripts/screenshot.svg)](#installation)
 
