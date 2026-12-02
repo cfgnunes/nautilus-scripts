@@ -10,10 +10,22 @@ source "$ROOT_DIR/.common-functions.sh"
 _main() {
     local -a input_files=()
     local output_dir=""
+    local msg=""
+    local default_input="Times"
 
     # Execute initial checks.
     _display_wait_box ""
     _get_files "par_type=file; par_select_mime='image/svg+xml'" "input_files"
+
+    # Ask the user for input and validate it.
+    msg="$(_i18n 'Enter the font name.')"
+    msg+="\n\n"
+    msg+="$(_i18n 'Example:') $default_input"
+    TASK_USER_INPUT=$(_display_input_text_box "$msg" "")
+    TASK_USER_INPUT=${TASK_USER_INPUT:-$default_input}
+    export TASK_USER_INPUT
+
+    # Check output directory only after displaying dialog boxes to the user.
     output_dir=$(_get_output_dir "par_use_same_dir=true")
 
     # Execute the function '_main_task' for each file in parallel.
@@ -26,7 +38,7 @@ _main_task() {
     local output_dir=$2
     local output_file=""
     local std_output=""
-    local new_font="Times"
+    local new_font="$TASK_USER_INPUT"
 
     # Regex for one CSS list item: a quoted string (with ', " or &quot;) or
     # plain text without commas.

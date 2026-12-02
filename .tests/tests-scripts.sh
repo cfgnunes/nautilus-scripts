@@ -685,9 +685,7 @@ _main() {
 
     __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
         "Image/Image: SVG files/SVG: Compress to SVGZ|Test image SVG.svgz" \
-        "Image/Image: SVG files/SVG: Replace fonts with Charter|Test image SVG (font Charter).svg" \
-        "Image/Image: SVG files/SVG: Replace fonts with Helvetica|Test image SVG (font Helvetica).svg" \
-        "Image/Image: SVG files/SVG: Replace fonts with Times|Test image SVG (font Times).svg"
+        "Image/Image: SVG files/SVG: Replace fonts|Test image SVG (font Times).svg"
 
     __test_scripts_file "$fixture_svgz" "Test image SVG.svgz" "empty" \
         "Image/Image: SVG files/SVG: Decompress SVGZ|Test image SVG.svg"
