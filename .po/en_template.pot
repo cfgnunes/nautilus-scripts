@@ -1542,7 +1542,7 @@ msgid "Show type information"
 msgstr ""
 
 #: Menu
-msgid "Image: Show EXIF metadata"
+msgid "Image: Show metadata"
 msgstr ""
 
 #: Menu

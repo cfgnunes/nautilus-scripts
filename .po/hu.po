@@ -1543,8 +1543,8 @@ msgid "Show type information"
 msgstr "Típusinformációk megjelenítése"
 
 #: Menu
-msgid "Image: Show EXIF metadata"
-msgstr "Kép: EXIF metaadatok megjelenítése"
+msgid "Image: Show metadata"
+msgstr "Kép: metaadatok megjelenítése"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

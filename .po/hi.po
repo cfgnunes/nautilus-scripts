@@ -1543,8 +1543,8 @@ msgid "Show type information"
 msgstr "प्रकार की जानकारी दिखाएँ"
 
 #: Menu
-msgid "Image: Show EXIF metadata"
-msgstr "छवि: EXIF मेटाडेटा दिखाएँ"
+msgid "Image: Show metadata"
+msgstr "छवि: मेटाडेटा दिखाएँ"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

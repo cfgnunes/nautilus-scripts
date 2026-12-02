@@ -1543,8 +1543,8 @@ msgid "Show type information"
 msgstr "Afișează informații despre tip"
 
 #: Menu
-msgid "Image: Show EXIF metadata"
-msgstr "Imagine: afișare metadate EXIF"
+msgid "Image: Show metadata"
+msgstr "Imagine: afișare metadate"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
