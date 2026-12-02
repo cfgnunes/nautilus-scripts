@@ -410,7 +410,7 @@ _main() {
     # IGNORED: Audio and Video/Video: Convert, Export/Video: Convert to WebM (copy)
 
     __test_scripts_file "$fixture_mp4" "Test video.mp4" "empty" \
-        "Audio and Video/Video: Tools/Video: Change aspect ratio|Test video (aspect 16:9).mp4" \
+        "Audio and Video/Video: Resize/Video: Change aspect ratio|Test video (aspect 16:9).mp4" \
         "Audio and Video/Video: Audio track/Video: Extract audio|Test video.m4a" \
         "Audio and Video/Video: Audio track/Video: Remove audio|Test video (no audio).mp4" \
         "Audio and Video/Video: Convert, Export/Video: Convert to MKV|Test video.mkv" \
@@ -425,12 +425,12 @@ _main() {
         "Audio and Video/Video: Flip, Rotate/Video: Rotate (180 deg)|Test video (180 deg).mp4" \
         "Audio and Video/Video: Flip, Rotate/Video: Rotate (270 deg)|Test video (270 deg).mp4" \
         "Audio and Video/Video: Flip, Rotate/Video: Rotate (90 deg)|Test video (90 deg).mp4" \
-        "Audio and Video/Video: Tools/Video: Change frame rate|Test video (30 FPS).mp4" \
+        "Audio and Video/Video: Speed, Frame rate/Video: Change frame rate|Test video (30 FPS).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (25 pct)|Test video (25 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (50 pct)|Test video (50 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (75 pct)|Test video (75 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (custom)|Test video (800x600).mp4" \
-        "Audio and Video/Video: Tools/Video: Change speed|Test video (speed 2.0).mp4"
+        "Audio and Video/Video: Speed, Frame rate/Video: Change speed|Test video (speed 2.0).mp4"
 
     # -------------------------------------------------------------------------
     # SECTION: Directories and Files
