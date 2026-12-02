@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# install_mime_type=image/*;
 # install_icon_kde=documentinfo
 
 # Source the file '.common-functions.sh'.
@@ -13,7 +14,11 @@ _main() {
     # Execute initial checks.
     _check_dependencies "exiftool"
     _display_wait_box ""
-    _get_files "par_type=file; par_recursive=true" "input_files"
+    _get_files "
+        par_type=file
+        par_recursive=true
+        par_select_mime=image/
+    " "input_files"
 
     # Execute the function '_main_task' for each file in parallel.
     _run_task_parallel "input_files" "$output_dir"
