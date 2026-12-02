@@ -351,7 +351,7 @@ _main() {
 
     __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
         "Audio and Video/Audio and Video: Tools/Media: Show information" \
-        "Audio and Video/Audio and Video: Tools/Media: Show basic metadata"
+        "Audio and Video/Audio and Video: Tools/Media: List basic metadata"
 
     __test_begin \
         "$fixture_mp3::Test audio.mp3" \
@@ -387,11 +387,11 @@ _main() {
         "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
 
     __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
-        "Audio and Video/Audio: MP3 files/MP3: Show encoding details" \
+        "Audio and Video/Audio: MP3 files/MP3: List encoding details" \
         "Audio and Video/Audio: Quality/Audio: Check quality"
 
     __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
-        "Audio and Video/Audio: Quality/Audio: Produce spectrogram|Test audio.png"
+        "Audio and Video/Audio: Quality/Audio: Generate spectrogram|Test audio.png"
 
     __test_begin "$fixture_mp3::Test audio.mp3"
     __test_script \
