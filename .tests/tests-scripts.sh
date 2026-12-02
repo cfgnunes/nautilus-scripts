@@ -8,8 +8,8 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 ROOT_DIR=$(grep --only-matching "^.*scripts[^/]*" <<<"$SCRIPT_DIR")
 source "$ROOT_DIR/.common-functions.sh"
 
-# FAIL: (2021) Debian 11    - [SCRIPT] Image/Image: Convert, Export/Image: Convert to JXL
-# FAIL: (2022) Ubuntu 22.04 - [SCRIPT] Image/Image: Convert, Export/Image: Convert to JXL
+# FAIL: (2021) Debian 11    - [SCRIPT] Image/Image: Convert/Image: Convert to JXL
+# FAIL: (2022) Ubuntu 22.04 - [SCRIPT] Image/Image: Convert/Image: Convert to JXL
 # PASS: (2023) Debian 12    - All tests passed.
 # PASS: (2024) Ubuntu 24.04 - All tests passed.
 # PASS: (2025) Debian 13    - All tests passed.
@@ -412,28 +412,28 @@ _main() {
         "Audio and Video/Video: Resize/Video: Change aspect ratio|Test video (aspect 16:9).mp4" \
         "Audio and Video/Video: Audio track/Video: Extract audio|Test video.m4a" \
         "Audio and Video/Video: Audio track/Video: Remove audio|Test video (no audio).mp4" \
-        "Audio and Video/Video: Convert, Export/Video: Convert to MKV|Test video.mkv" \
-        "Audio and Video/Video: Convert, Export/Video: Convert to MP4|Test video (2).mp4" \
-        "Audio and Video/Video: Convert, Export/Video: Convert to WebM|Test video.webm" \
-        "Audio and Video/Video: Convert, Export/Video: Export to GIF|Test video (5 FPS).gif" \
-        "Audio and Video/Video: Convert, Export/Video: Export frames|Output/Test video.mp4_frame_00001.png" \
+        "Audio and Video/Video: Convert/Video: Convert to MKV|Test video.mkv" \
+        "Audio and Video/Video: Convert/Video: Convert to MP4|Test video (2).mp4" \
+        "Audio and Video/Video: Convert/Video: Convert to WebM|Test video.webm" \
+        "Audio and Video/Video: Convert/Video: Convert to GIF|Test video (5 FPS).gif" \
+        "Audio and Video/Video: Speed, Frames/Video: Extract frames|Output/Test video.mp4_frame_00001.png" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (horizontal)|Test video (flipped-h).mp4" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (vertical)|Test video (flipped-v).mp4" \
-        "Audio and Video/Video: Flip, Rotate/Video: Rotate (180 deg)|Test video (180 deg).mp4" \
-        "Audio and Video/Video: Flip, Rotate/Video: Rotate (270 deg)|Test video (270 deg).mp4" \
-        "Audio and Video/Video: Flip, Rotate/Video: Rotate (90 deg)|Test video (90 deg).mp4" \
-        "Audio and Video/Video: Speed, Frame rate/Video: Change frame rate|Test video (30 FPS).mp4" \
+        "Audio and Video/Video: Flip, Rotate/Video: Rotate (180°)|Test video (180°).mp4" \
+        "Audio and Video/Video: Flip, Rotate/Video: Rotate (270°)|Test video (270°).mp4" \
+        "Audio and Video/Video: Flip, Rotate/Video: Rotate (90°)|Test video (90°).mp4" \
+        "Audio and Video/Video: Speed, Frames/Video: Change frame rate|Test video (30 FPS).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (25 pct)|Test video (25 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (50 pct)|Test video (50 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (75 pct)|Test video (75 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (custom)|Test video (800x600).mp4" \
-        "Audio and Video/Video: Speed, Frame rate/Video: Change speed|Test video (speed 2.0).mp4"
+        "Audio and Video/Video: Speed, Frames/Video: Change speed|Test video (speed 2.0).mp4"
 
     # -------------------------------------------------------------------------
     # SECTION: Directories and Files
     # -------------------------------------------------------------------------
 
-    # IGNORED: Directories and Files/Open item location
+    # IGNORED: Open with/Open item location
     # IGNORED: Clipboard/Copy file contents
     # IGNORED: Clipboard/Copy file names
     # IGNORED: Clipboard/Copy file names (recursive)
@@ -541,7 +541,7 @@ _main() {
         "Directories and Files/List largest files" \
         "Directories and Files/List permissions and owners" \
         "Directories and Files/Show file information" \
-        "Directories and Files/Show file metadata"; do
+        "Directories and Files/Show embedded metadata"; do
         __test_begin
         __generate_fixture_text "$temp_dir/Test file.txt"
         __test_script "$dir_script" "text" "" "$temp_dir"
@@ -575,50 +575,50 @@ _main() {
     __test_begin \
         "$fixture_png::Test image.png" \
         "$fixture_png::Test image 2.png"
-    __test_script "Image/Image: Combine, Split/Image: Combine into GIF" \
+    __test_script "Image/Image: Concatenate, Split/Image: Concatenate into GIF" \
         "empty" "Animated image.gif" \
         "$temp_dir/Test image.png" "$temp_dir/Test image 2.png"
 
     __test_begin \
         "$fixture_png::Test image.png" \
         "$fixture_png::Test image 2.png"
-    __test_script "Image/Image: Combine, Split/Image: Combine into PDF" \
-        "empty" "Combined images.pdf" \
+    __test_script "Image/Image: Concatenate, Split/Image: Concatenate into PDF" \
+        "empty" "Concatenated images.pdf" \
         "$temp_dir/Test image.png" "$temp_dir/Test image 2.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Combine, Split/Image: Split (2 lines)|Output/Test image-0.png" \
-        "Image/Image: Combine, Split/Image: Split (2 columns)|Output/Test image-0.png" \
-        "Image/Image: Combine, Split/Image: Split (4 parts)|Output/Test image-0.png"
+        "Image/Image: Concatenate, Split/Image: Split (2 rows)|Output/Test image-0.png" \
+        "Image/Image: Concatenate, Split/Image: Split (2 columns)|Output/Test image-0.png" \
+        "Image/Image: Concatenate, Split/Image: Split (4 parts)|Output/Test image-0.png"
 
     __test_begin \
         "$fixture_png::Test image.png" \
         "$fixture_png::Test image 2.png"
-    __test_script "Image/Image: Combine, Split/Image: Stack (horizontal)" \
+    __test_script "Image/Image: Concatenate, Split/Image: Stack (horizontal)" \
         "empty" "Stacked images (horizontal).png" \
         "$temp_dir/Test image.png" "$temp_dir/Test image 2.png"
 
     __test_begin \
         "$fixture_png::Test image.png" \
         "$fixture_png::Test image 2.png"
-    __test_script "Image/Image: Combine, Split/Image: Stack (vertical)" \
+    __test_script "Image/Image: Concatenate, Split/Image: Stack (vertical)" \
         "empty" "Stacked images (vertical).png" \
         "$temp_dir/Test image.png" "$temp_dir/Test image 2.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Convert, Export/Image: Convert to AVIF|Test image.avif" \
-        "Image/Image: Convert, Export/Image: Convert to GIF|Test image.gif" \
-        "Image/Image: Convert, Export/Image: Convert to JPG|Test image.jpg"
+        "Image/Image: Convert/Image: Convert to AVIF|Test image.avif" \
+        "Image/Image: Convert/Image: Convert to GIF|Test image.gif" \
+        "Image/Image: Convert/Image: Convert to JPG|Test image.jpg"
 
     __test_scripts_file "$fixture_jpg" "Test image.jpg" "empty" \
-        "Image/Image: Convert, Export/Image: Convert to PNG|Test image.png"
+        "Image/Image: Convert/Image: Convert to PNG|Test image.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Convert, Export/Image: Convert to TIFF|Test image.tif" \
-        "Image/Image: Convert, Export/Image: Convert to HEIC|Test image.heic" \
-        "Image/Image: Convert, Export/Image: Convert to JXL|Test image.jxl" \
-        "Image/Image: Convert, Export/Image: Convert to WebP|Test image.webp" \
-        "Image/Image: Convert, Export/Image: Export to PDF|Test image.pdf" \
+        "Image/Image: Convert/Image: Convert to TIFF|Test image.tif" \
+        "Image/Image: Convert/Image: Convert to HEIC|Test image.heic" \
+        "Image/Image: Convert/Image: Convert to JXL|Test image.jxl" \
+        "Image/Image: Convert/Image: Convert to WebP|Test image.webp" \
+        "Image/Image: Convert/Image: Convert to PDF|Test image.pdf" \
         "Image/Image: Crop, Resize/Image: Resize (25 pct)|Test image (25 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (50 pct)|Test image (50 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (75 pct)|Test image (75 pct).png" \
@@ -629,20 +629,20 @@ _main() {
         "Image/Image: Crop, Resize/Image: Resize (3840x2160)|Test image (3840x2160).png" \
         "Image/Image: Flip, Rotate/Image: Flip (horizontal)|Test image (flipped-h).png" \
         "Image/Image: Flip, Rotate/Image: Flip (vertical)|Test image (flipped-v).png" \
-        "Image/Image: Flip, Rotate/Image: Rotate (180 deg)|Test image (180 deg).png" \
-        "Image/Image: Flip, Rotate/Image: Rotate (270 deg)|Test image (270 deg).png" \
-        "Image/Image: Flip, Rotate/Image: Rotate (90 deg)|Test image (90 deg).png" \
+        "Image/Image: Flip, Rotate/Image: Rotate (180°)|Test image (180°).png" \
+        "Image/Image: Flip, Rotate/Image: Rotate (270°)|Test image (270°).png" \
+        "Image/Image: Flip, Rotate/Image: Rotate (90°)|Test image (90°).png" \
         "Image/Image: Optimize, Reduce/Image: Optimize PNG|Test image (optimized).png" \
         "Image/Image: Optimize, Reduce/Image: Reduce (JPG, 1000kB max)|Test image (reduced).jpg" \
         "Image/Image: Optimize, Reduce/Image: Reduce (JPG, 500kB max)|Test image (reduced).jpg" \
-        "Image/Image: Metadata, Exif/Image: Remove metadata|Test image (no metadata).png"
+        "Image/Image: Metadata/Image: Remove metadata|Test image (no metadata).png"
 
     __test_begin "$fixture_jpg::Test image.jpg"
     exiftool -overwrite_original \
         -CreateDate="2020:01:02 03:04:05" \
         -DateTimeOriginal="2020:01:02 03:04:05" \
         -- "$temp_dir/Test image.jpg" >/dev/null
-    __test_script "Image/Image: Metadata, Exif/Image: Rename from metadata" \
+    __test_script "Image/Image: Metadata/Image: Rename from metadata" \
         "empty" "2020-01-02_03-04-05_Test image.jpg" \
         "$temp_dir/Test image.jpg"
     __check_path_missing "$temp_dir/Test image.jpg"
@@ -682,11 +682,11 @@ _main() {
     cp -- "$ROOT_DIR/screenshot.svg" "$fixture_svg"
     gzip --no-name -c "$fixture_svg" >"$fixture_svgz"
 
-    # IGNORED: Image/Image: SVG files/SVG: Export to PDF
+    # IGNORED: Image/Image: SVG files/SVG: Convert to PDF
 
     __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
         "Image/Image: SVG files/SVG: Compress to SVGZ|Test image SVG.svgz" \
-        "Image/Image: SVG files/SVG: Export to PNG|Test image SVG (512 px).png" \
+        "Image/Image: SVG files/SVG: Convert to PNG|Test image SVG (512 px).png" \
         "Image/Image: SVG files/SVG: Replace fonts|Test image SVG (font Times).svg"
 
     __test_scripts_file "$fixture_svgz" "Test image SVG.svgz" "empty" \
@@ -696,13 +696,13 @@ _main() {
     # SECTION: Document
     # -------------------------------------------------------------------------
 
-    # IGNORED: Document/Document: Convert, Export/Document: Convert to DOCX
-    # IGNORED: Document/Document: Convert, Export/Document: Convert to EPUB
-    # IGNORED: Document/Document: Convert, Export/Document: Convert to Markdown
-    # IGNORED: Document/Document: Convert, Export/Document: Convert to ODT
-    # IGNORED: Document/Document: Convert, Export/Document: Export to PDF
-    # IGNORED: Document/Document: Convert, Export/Document: Export to PDF (landscape)
-    # IGNORED: Document/Document: Convert, Export/Document: Convert to TXT
+    # IGNORED: Document/Document: Convert/Document: Convert to DOCX
+    # IGNORED: Document/Document: Convert/Document: Convert to EPUB
+    # IGNORED: Document/Document: Convert/Document: Convert to Markdown
+    # IGNORED: Document/Document: Convert/Document: Convert to ODT
+    # IGNORED: Document/Document: Convert/Document: Convert to PDF
+    # IGNORED: Document/Document: Convert/Document: Convert to PDF (landscape)
+    # IGNORED: Document/Document: Convert/Document: Convert to TXT
 
     # -------------------------------------------------------------------------
     # SECTION: Document: PDF
@@ -710,7 +710,7 @@ _main() {
 
     # IGNORED: Document/PDF: Annotations/PDF: Extract annotations
     # IGNORED: Document/PDF: Annotations/PDF: List annotations
-    # IGNORED: Document/PDF: Combine, Split/PDF: Extract pages
+    # IGNORED: Document/PDF: Extract/PDF: Extract pages
     # IGNORED: Document/PDF: Security/PDF: Remove password
     # IGNORED: Document/PDF: Security/PDF: Set password
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Afrikaans)
@@ -721,7 +721,7 @@ _main() {
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Portuguese)
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Russian)
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Spanish)
-    # IGNORED: Document/PDF: Tools/PDF: Crop margins
+    # IGNORED: Document/PDF: Rotate, Crop/PDF: Crop margins
     # IGNORED: Document/PDF: Watermark/PDF: Add watermark (over)
     # IGNORED: Document/PDF: Watermark/PDF: Add watermark (under)
 
@@ -736,16 +736,16 @@ _main() {
     __test_begin \
         "$fixture_pdf::Test document PDF.pdf" \
         "$fixture_pdf::Test document PDF 2.pdf"
-    __test_script "Document/PDF: Combine, Split/PDF: Concatenate PDFs" \
-        "empty" "Combined documents.pdf" \
+    __test_script "Document/PDF: Concatenate, Split/PDF: Concatenate files" \
+        "empty" "Concatenated documents.pdf" \
         "$temp_dir/Test document PDF.pdf" \
         "$temp_dir/Test document PDF 2.pdf"
 
     __test_scripts_file "$fixture_pdf" "Test document PDF.pdf" "empty" \
-        "Document/PDF: Combine, Split/PDF: Split (2 columns)|Test document PDF (2 columns).pdf" \
-        "Document/PDF: Combine, Split/PDF: Split (2 lines)|Test document PDF (2 lines).pdf" \
-        "Document/PDF: Combine, Split/PDF: Split (4 parts)|Test document PDF (4 parts).pdf" \
-        "Document/PDF: Combine, Split/PDF: Split into single-page PDFs|Output/Test document PDF.0001.pdf"
+        "Document/PDF: Concatenate, Split/PDF: Split (2 columns)|Test document PDF (2 columns).pdf" \
+        "Document/PDF: Concatenate, Split/PDF: Split (2 rows)|Test document PDF (2 rows).pdf" \
+        "Document/PDF: Concatenate, Split/PDF: Split (4 parts)|Test document PDF (4 parts).pdf" \
+        "Document/PDF: Concatenate, Split/PDF: Split into single-page PDFs|Output/Test document PDF.0001.pdf"
 
     __test_begin "$fixture_pdf::Test document PDF.pdf"
     __test_script "Document/PDF: Security/PDF: Find password-protected PDFs" \
@@ -767,9 +767,9 @@ _main() {
         "Document/PDF: Optimize, Reduce/PDF: Optimize for web (linearize)|Test document PDF (linearized).pdf" \
         "Document/PDF: Optimize, Reduce/PDF: Reduce (150 dpi, e-book)|Test document PDF (150 dpi, e-book).pdf" \
         "Document/PDF: Optimize, Reduce/PDF: Reduce (300 dpi, printer)|Test document PDF (300 dpi, printer).pdf" \
-        "Document/PDF: Rotate/PDF: Rotate (180 deg)|Test document PDF (180 deg).pdf" \
-        "Document/PDF: Rotate/PDF: Rotate (270 deg)|Test document PDF (270 deg).pdf" \
-        "Document/PDF: Rotate/PDF: Rotate (90 deg)|Test document PDF (90 deg).pdf"
+        "Document/PDF: Rotate, Crop/PDF: Rotate (180°)|Test document PDF (180°).pdf" \
+        "Document/PDF: Rotate, Crop/PDF: Rotate (270°)|Test document PDF (270°).pdf" \
+        "Document/PDF: Rotate, Crop/PDF: Rotate (90°)|Test document PDF (90°).pdf"
 
     __test_begin "$fixture_pdf::Test document PDF.pdf"
     __test_script "Document/PDF: Signatures/PDF: Find signed PDFs" \
@@ -785,11 +785,11 @@ _main() {
         "empty" "" "$temp_dir"
 
     __test_scripts_file "$fixture_pdf" "Test document PDF.pdf" "empty" \
-        "Document/PDF: Convert, Export/PDF: Convert to grayscale|Test document PDF (grayscale).pdf" \
-        "Document/PDF: Convert, Export/PDF: Convert to PDFA-2b|Test document PDF (PDFA-2b).pdf" \
-        "Document/PDF: Convert, Export/PDF: Export to PNG|Output/Test document PDF-1.png" \
-        "Document/PDF: Tools/PDF: Extract images|Output/Test document PDF-000.jpg" \
-        "Document/PDF: Tools/PDF: Remove metadata|Test document PDF (no metadata).pdf"
+        "Document/PDF: Convert/PDF: Convert to grayscale|Test document PDF (grayscale).pdf" \
+        "Document/PDF: Convert/PDF: Convert to PDFA-2b|Test document PDF (PDFA-2b).pdf" \
+        "Document/PDF: Convert/PDF: Convert to PNG|Output/Test document PDF-1.png" \
+        "Document/PDF: Extract/PDF: Extract images|Output/Test document PDF-000.jpg" \
+        "Document/PDF: Security/PDF: Remove metadata|Test document PDF (no metadata).pdf"
 
     # -------------------------------------------------------------------------
     # SECTION: Document: Text files
@@ -814,12 +814,6 @@ _main() {
     __test_script "Document/Document: Text files/Text: Concatenate files" "empty" \
         "Concatenated files.txt" \
         "$temp_dir/Test text.txt" "$temp_dir/Test text 2.txt"
-
-    __test_begin
-    echo "Content of 'Test text'.(á)" |
-        piconv -f UTF-8 -t ISO-8859-1 >"$temp_dir/Test text.txt"
-    __test_script "Document/Document: Text files/Text: Normalize (UTF-8)" "empty" \
-        "Test text.txt.bak" "$temp_dir/Test text.txt"
 
     __test_begin "$fixture_txt::Test text.txt"
     __test_script "Document/Document: Text files/Text: List issues" "empty" "" \
@@ -1027,15 +1021,10 @@ _main() {
     # SECTION: Security and Backup
     # -------------------------------------------------------------------------
 
-    # IGNORED: Security and Backup/Binary: Concatenate files
     # IGNORED: Security and Backup/Create backup (via Rsync)
     # IGNORED: Security and Backup/Scan for malware (via ClamAV)
     # IGNORED: Security and Backup/Scan for malware (via Lenspect)
 
-    __test_begin
-    head -c 3000000 /dev/zero >"$temp_dir/Test binary"
-    __test_script "Security and Backup/Binary: Split files" \
-        "empty" "Output/Test binary.part.000" "$temp_dir/Test binary"
 
     # -------------------------------------------------------------------------
     # SECTION: Checksum

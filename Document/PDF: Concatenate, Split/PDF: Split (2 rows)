@@ -29,7 +29,7 @@ _main_task() {
     local std_output=""
 
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
-        "par_extension_opt=preserve; par_suffix='(2 lines)'")
+        "par_extension_opt=preserve; par_suffix='(2 rows)'")
 
     local temp_dir=""
     temp_dir="$(_make_temp_dir)"
