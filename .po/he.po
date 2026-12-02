@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "תמונה: מצבע הרקע לצבע אלפא"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "תמונה: מצבע אלפא לשחור"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "תמונה: מצבע אלפא לסגלגל"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "תמונה: מצבע אלפא ללבן"
 
 #: Menu

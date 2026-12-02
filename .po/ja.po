@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "画像：背景をアルファに変換"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "画像：アルファを黒に変換"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "画像：アルファをマゼンタに変換"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "画像：アルファを白に変換"
 
 #: Menu

@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "Obrázek: pozadí na alfa"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "Obrázek: alfa na černou"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "Obrázek: alfa na purpurovou"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "Obrázek: alfa na bílou"
 
 #: Menu

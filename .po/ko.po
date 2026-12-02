@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "이미지: 배경을 투명으로"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "이미지: 투명 영역을 검은색으로"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "이미지: 투명 영역을 마젠타로"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "이미지: 투명 영역을 흰색으로"
 
 #: Menu

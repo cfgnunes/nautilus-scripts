@@ -1041,16 +1041,16 @@ msgid "Image: Background to alpha"
 msgstr "Hình ảnh: Nền thành alpha"
 
 #: Menu
-msgid "Image: Color alpha to black"
-msgstr "Hình ảnh: Chuyển alpha màu sang đen"
+msgid "Image: Alpha to black"
+msgstr "Hình ảnh: Chuyển alpha sang đen"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
-msgstr "Hình ảnh: Chuyển alpha màu sang magenta"
+msgid "Image: Alpha to magenta"
+msgstr "Hình ảnh: Chuyển alpha sang magenta"
 
 #: Menu
-msgid "Image: Color alpha to white"
-msgstr "Hình ảnh: Chuyển alpha màu sang trắng"
+msgid "Image: Alpha to white"
+msgstr "Hình ảnh: Chuyển alpha sang trắng"
 
 #: Menu
 msgid "Image: Color black to alpha"

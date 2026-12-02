@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "Obraz: Tło na przezroczyste"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "Obraz: Kanał alfa na czarny"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "Obraz: Kanał alfa na magenta"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "Obraz: Kanał alfa na biały"
 
 #: Menu

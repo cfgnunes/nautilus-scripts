@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "छवि: बैकग्राउंड को अल्फ़ा बनाएँ"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "छवि: रंग अल्फ़ा को काला बनाएँ"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "छवि: रंग अल्फ़ा को मैजेंटा बनाएँ"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "छवि: रंग अल्फ़ा को सफेद बनाएँ"
 
 #: Menu

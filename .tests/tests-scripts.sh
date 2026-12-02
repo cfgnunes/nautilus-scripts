@@ -678,9 +678,9 @@ _main() {
         "$temp_dir/Test image OCR.png"
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Transparency/Image: Color alpha to black|Test image (bg black).png" \
-        "Image/Image: Transparency/Image: Color alpha to magenta|Test image (bg magenta).png" \
-        "Image/Image: Transparency/Image: Color alpha to white|Test image (bg white).png"
+        "Image/Image: Transparency/Image: Alpha to black|Test image (bg black).png" \
+        "Image/Image: Transparency/Image: Alpha to magenta|Test image (bg magenta).png" \
+        "Image/Image: Transparency/Image: Alpha to white|Test image (bg white).png"
 
     # -------------------------------------------------------------------------
     # SECTION: Image: SVG files

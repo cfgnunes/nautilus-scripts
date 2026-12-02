@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "Görüntü: Arka planı alfa yap"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "Görüntü: Alfa rengini siyah yap"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "Görüntü: Alfa rengini macenta yap"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "Görüntü: Alfa rengini beyaz yap"
 
 #: Menu

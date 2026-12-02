@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "Kép: háttér alfává"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "Kép: alfa feketévé"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "Kép: alfa magentává"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "Kép: alfa fehérré"
 
 #: Menu

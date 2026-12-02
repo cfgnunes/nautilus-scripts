@@ -1041,15 +1041,15 @@ msgid "Image: Background to alpha"
 msgstr "图像：背景转为透明"
 
 #: Menu
-msgid "Image: Color alpha to black"
+msgid "Image: Alpha to black"
 msgstr "图像：透明通道着色为黑色"
 
 #: Menu
-msgid "Image: Color alpha to magenta"
+msgid "Image: Alpha to magenta"
 msgstr "图像：透明通道着色为洋红色"
 
 #: Menu
-msgid "Image: Color alpha to white"
+msgid "Image: Alpha to white"
 msgstr "图像：颜色Alpha通道转白色"
 
 #: Menu
