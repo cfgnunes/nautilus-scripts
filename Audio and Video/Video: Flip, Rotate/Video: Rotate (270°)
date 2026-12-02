@@ -31,7 +31,7 @@ _main_task() {
     local transpose="transpose=1, transpose=1, transpose=1"
 
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
-        "par_extension_opt=preserve; par_suffix='(270 deg)'")
+        "par_extension_opt=preserve; par_suffix='(270°)'")
 
     # Run the main process.
     std_output=$(_run_in_sandbox "$output_dir" "false" \

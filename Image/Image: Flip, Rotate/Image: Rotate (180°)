@@ -30,7 +30,7 @@ _main_task() {
     local rotate=180
 
     output_file=$(_get_output_filename "$input_file" "$output_dir" \
-        "par_extension_opt=preserve; par_suffix='($rotate deg)'")
+        "par_extension_opt=preserve; par_suffix='(${rotate}°)'")
 
     # Run the main process.
     std_output=$(_cmd_magick_in_sandbox "$output_dir" convert \
