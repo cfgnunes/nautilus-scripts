@@ -429,6 +429,7 @@ _main() {
         "Audio and Video/Video: Resize/Video: Resize (25 pct)|Test video (25 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (50 pct)|Test video (50 pct).mp4" \
         "Audio and Video/Video: Resize/Video: Resize (75 pct)|Test video (75 pct).mp4" \
+        "Audio and Video/Video: Resize/Video: Resize (custom)|Test video (800x600).mp4" \
         "Audio and Video/Video: Tools/Video: Change speed|Test video (speed 2.0).mp4"
 
     # -------------------------------------------------------------------------
@@ -623,6 +624,8 @@ _main() {
         "Image/Image: Crop, Resize/Image: Resize (25 pct)|Test image (25 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (50 pct)|Test image (50 pct).png" \
         "Image/Image: Crop, Resize/Image: Resize (75 pct)|Test image (75 pct).png" \
+        "Image/Image: Crop, Resize/Image: Resize (custom)|Test image (800x600).png" \
+        "Image/Image: Crop, Resize/Image: Automatic crop|Test image (cropped).png" \
         "Image/Image: Crop, Resize/Image: Resize (1920x1080)|Test image (1920x1080).png" \
         "Image/Image: Crop, Resize/Image: Resize (2560x1440)|Test image (2560x1440).png" \
         "Image/Image: Crop, Resize/Image: Resize (3840x2160)|Test image (3840x2160).png" \
@@ -666,7 +669,11 @@ _main() {
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
         "Image/Image: Transparency/Image: Alpha to black|Test image (bg black).png" \
         "Image/Image: Transparency/Image: Alpha to magenta|Test image (bg magenta).png" \
-        "Image/Image: Transparency/Image: Alpha to white|Test image (bg white).png"
+        "Image/Image: Transparency/Image: Alpha to white|Test image (bg white).png" \
+        "Image/Image: Transparency/Image: Background to alpha|Test image (alpha).png" \
+        "Image/Image: Transparency/Image: Color black to alpha|Test image (alpha).png" \
+        "Image/Image: Transparency/Image: Color magenta to alpha|Test image (alpha).png" \
+        "Image/Image: Transparency/Image: Color white to alpha|Test image (alpha).png"
 
     # -------------------------------------------------------------------------
     # SECTION: Image: SVG files
@@ -681,6 +688,7 @@ _main() {
 
     __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
         "Image/Image: SVG files/SVG: Compress to SVGZ|Test image SVG.svgz" \
+        "Image/Image: SVG files/SVG: Export to PNG|Test image SVG (512 px).png" \
         "Image/Image: SVG files/SVG: Replace fonts|Test image SVG (font Times).svg"
 
     __test_scripts_file "$fixture_svgz" "Test image SVG.svgz" "empty" \
@@ -860,9 +868,10 @@ _main() {
     # SECTION: Network and Internet
     # -------------------------------------------------------------------------
 
-    # IGNORED: Git: Clone URLs
+    # IGNORED: Network and Internet/Git: Clone URLs
     # IGNORED: Network and Internet/Git: Open repository website
     # IGNORED: Network and Internet/URL: Download file
+    # IGNORED: Network and Internet/Update scripts
 
     __test_begin
     git clone --quiet "https://github.com/cfgnunes/nautilus-scripts.git" \
@@ -988,6 +997,46 @@ _main() {
     __test_script "Rename files/Rename: Add CRC32 prefix" "empty" \
         "($checksum) Test crc32 prefix.txt" \
         "$temp_dir/Test crc32 prefix.txt"
+
+    # -------------------------------------------------------------------------
+    # SECTION: Encryption
+    # -------------------------------------------------------------------------
+
+    # IGNORED: Encryption/Decrypt
+    # IGNORED: Encryption/Encrypt with keys
+    # IGNORED: Encryption/Encrypt with keys (ASCII)
+    # IGNORED: Encryption/Encrypt with password
+    # IGNORED: Encryption/Encrypt with password (ASCII)
+    # IGNORED: Encryption/Import keys
+    # IGNORED: Encryption/Sign
+    # IGNORED: Encryption/Sign (ASCII)
+    # IGNORED: Encryption/Sign (detached signature)
+    # IGNORED: Encryption/Sign and encrypt with keys
+    # IGNORED: Encryption/Sign and encrypt with keys (ASCII)
+    # IGNORED: Encryption/Verify signature
+
+    # -------------------------------------------------------------------------
+    # SECTION: Open with
+    # -------------------------------------------------------------------------
+
+    # IGNORED: Open with/Code editor
+    # IGNORED: Open with/Disk usage analyzer
+    # IGNORED: Open with/Terminal
+    # IGNORED: Open with/Terminal (synced panes)
+
+    # -------------------------------------------------------------------------
+    # SECTION: Security and Backup
+    # -------------------------------------------------------------------------
+
+    # IGNORED: Security and Backup/Binary: Concatenate files
+    # IGNORED: Security and Backup/Create backup (via Rsync)
+    # IGNORED: Security and Backup/Scan for malware (via ClamAV)
+    # IGNORED: Security and Backup/Scan for malware (via Lenspect)
+
+    __test_begin
+    head -c 3000000 /dev/zero >"$temp_dir/Test binary"
+    __test_script "Security and Backup/Binary: Split files" \
+        "empty" "Output/Test binary.part.000" "$temp_dir/Test binary"
 
     # -------------------------------------------------------------------------
     # SECTION: Checksum
