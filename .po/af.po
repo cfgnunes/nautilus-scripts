@@ -269,9 +269,6 @@ msgstr "Voer die raamtempo (FPS) in."
 msgid "Enter the speed factor."
 msgstr "Voer die spoedfaktor in."
 
-msgid "Enter the size of the output files."
-msgstr "Voer die grootte van die uitvoerlêers in."
-
 msgid "Enter the pages to extract."
 msgstr "Voer die bladsye in om te onttrek."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Oudio: Gehalte"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Dokument: Omskep, Voer uit"
+msgid "Document: Convert"
+msgstr "Dokument: Omskep"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Beeld: Kleur"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "Beeld: Kombineer, verdeel"
+msgid "Image: Concatenate, Split"
+msgstr "Beeld: Voeg saam, verdeel"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Beeld: Omskep, Voer uit"
+msgid "Image: Convert"
+msgstr "Beeld: Omskep"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Beeld: Keer om, roteer"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Beeld: Metagegewens, Exif"
+msgid "Image: Metadata"
+msgstr "Beeld: Metagegewens"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: Aantekeninge"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: Kombineer, verdeel"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: Voeg saam, verdeel"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: Omskep, Voer uit"
+msgid "PDF: Extract"
+msgstr "PDF: onttrek"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: Knip"
+msgid "PDF: Convert"
+msgstr "PDF: Omskep"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: Optimeer, verklein"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: Roteer"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: Roteer, knip"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: Teksherkenning (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: Gereedskap"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: Watermerk"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Video: Oudiobaan"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Video: Omskep, Voer uit"
+msgid "Video: Convert"
+msgstr "Video: Omskep"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Video: Voer rame uit"
+msgid "Video: Extract frames"
+msgstr "Video: Onttrek rame"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Video: Herskaal"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Video: Spoed, Raamtempo"
+msgid "Video: Speed, Frames"
+msgstr "Video: Spoed, Rame"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Oudio: Verwyder stilte (eindpunte)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Skep rugsteun (deur Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "Binêr: Voeg lêers saam"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Dokument: Omskep na ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Dokument: Voer uit na PDF"
+msgid "Document: Convert to PDF"
+msgstr "Dokument: Omskep na PDF"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Dokument: Voer uit na PDF (landskap)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Dokument: Omskep na PDF (landskap)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "Beeld: Kleur wit na alfa"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "Beeld: Kombineer in GIF"
+msgid "Image: Concatenate into GIF"
+msgstr "Beeld: Voeg saam in GIF"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "Beeld: Kombineer in PDF"
+msgid "Image: Concatenate into PDF"
+msgstr "Beeld: Voeg saam in PDF"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Beeld: Ontversadig"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Beeld: Voer uit na PDF"
+msgid "Image: Convert to PDF"
+msgstr "Beeld: Omskep na PDF"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Beeld: Hernoem vanuit metagegewens"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Beeld: Herskaal (25 persent)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Beeld: Herskaal (50 persent)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Beeld: Herskaal (75 persent)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Beeld: Herskaal (1920x1080)"
 
@@ -1217,24 +1194,28 @@ msgid "Image: Resize (custom)"
 msgstr "Beeld: Herskaal (pasgemaak)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "Beeld: Roteer (90 grade)"
+msgid "Image: Rotate (90°)"
+msgstr "Beeld: Roteer (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "Beeld: Roteer (180 grade)"
+msgid "Image: Rotate (180°)"
+msgstr "Beeld: Roteer (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "Beeld: Roteer (270 grade)"
+msgid "Image: Rotate (270°)"
+msgstr "Beeld: Roteer (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Beeld: Wys soortgelyke"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Beeld: Verdeel (2 kolomme)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
-msgstr "Beeld: Verdeel (2 lyne)"
+msgid "Image: Split (2 rows)"
+msgstr "Beeld: Verdeel (2 rye)"
 
 #: Menu
 msgid "Image: Split (4 parts)"
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: Voeg watermerk by (onder)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: Voeg PDF's saam"
+msgid "PDF: Concatenate files"
+msgstr "PDF: Voeg lêers saam"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Knip kantlyne"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: Voer uit na PNG"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: Omskep na PNG"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: Verwyder metagegewens"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: Roteer (90 grade)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: Roteer (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: Roteer (180 grade)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: Roteer (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: Roteer (270 grade)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: Roteer (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,8 +1470,8 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: Verdeel (2 kolomme)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
-msgstr "PDF: Verdeel (2 lyne)"
+msgid "PDF: Split (2 rows)"
+msgstr "PDF: Verdeel (2 rye)"
 
 #: Menu
 msgid "PDF: Split (4 parts)"
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "Stel toestemmings terug (rekursief)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "Binêr: Verdeel lêers"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Skandeer vir wanware (deur ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Wys lêerinligting"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Wys lêermetagegewens"
+msgid "Show embedded metadata"
+msgstr "Wys ingebedde metagegewens"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: Dekomprimeer SVGZ"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: Voer uit na PDF"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: Omskep na PDF"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: Voer uit na PNG"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: Omskep na PNG"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Teks: Omskep oortjies na 4 spasies"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Teks: Normaliseer (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Teks: Omskep reëlbreuke na LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "Video: Omskep na MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Video: Omskep na MKV (kopie)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Video: Omskep na MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Video: Omskep na MP4 (kopie)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Video: Omskep na WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Video: Omskep na WebM (kopie)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Video: Voer uit na GIF"
+msgid "Video: Convert to GIF"
+msgstr "Video: Omskep na GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "Video: Verwyder oudio"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Video: Herskaal (25 persent)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Video: Herskaal (50 persent)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Video: Herskaal (75 persent)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Video: Herskaal (pasgemaak)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "Video: Roteer (90 grade)"
+msgid "Video: Rotate (90°)"
+msgstr "Video: Roteer (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "Video: Roteer (180 grade)"
+msgid "Video: Rotate (180°)"
+msgstr "Video: Roteer (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "Video: Roteer (270 grade)"
+msgid "Video: Rotate (270°)"
+msgstr "Video: Roteer (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

@@ -269,9 +269,6 @@ msgstr "Zadejte snímkovou frekvenci (FPS)."
 msgid "Enter the speed factor."
 msgstr "Zadejte koeficient rychlosti."
 
-msgid "Enter the size of the output files."
-msgstr "Zadejte velikost výstupních souborů."
-
 msgid "Enter the pages to extract."
 msgstr "Zadejte stránky k extrahování."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Zvuk: kvalita"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Dokument: převod, export"
+msgid "Document: Convert"
+msgstr "Dokument: převod"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Obrázek: barva"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "Obrázek: sloučit, rozdělit"
+msgid "Image: Concatenate, Split"
+msgstr "Obrázek: spojit, rozdělit"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Obrázek: převod, export"
+msgid "Image: Convert"
+msgstr "Obrázek: převod"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Obrázek: převrátit, otočit"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Obrázek: metadata, Exif"
+msgid "Image: Metadata"
+msgstr "Obrázek: metadata"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: anotace"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: sloučit, rozdělit"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: spojit, rozdělit"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: převod, export"
+msgid "PDF: Extract"
+msgstr "PDF: extrahovat"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: oříznutí"
+msgid "PDF: Convert"
+msgstr "PDF: převod"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: optimalizovat, zmenšit"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: otočit"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: otočit, oříznout"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: rozpoznávání textu (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: nástroje"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: vodoznak"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Video: zvuková stopa"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Video: převod, export"
+msgid "Video: Convert"
+msgstr "Video: převod"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Video: export snímků"
+msgid "Video: Extract frames"
+msgstr "Video: extrahovat snímky"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Video: změnit velikost"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Video: rychlost, snímková frekvence"
+msgid "Video: Speed, Frames"
+msgstr "Video: rychlost, snímky"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Zvuk: odstranit ticho (okraje)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Vytvořit zálohu (přes Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "Binární: zřetězit soubory"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Dokument: převést na ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Dokument: exportovat do PDF"
+msgid "Document: Convert to PDF"
+msgstr "Dokument: převést na PDF"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Dokument: exportovat do PDF (na šířku)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Dokument: převést na PDF (na šířku)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "Obrázek: bílá na alfa"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "Obrázek: sloučit do GIF"
+msgid "Image: Concatenate into GIF"
+msgstr "Obrázek: spojit do GIF"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "Obrázek: sloučit do PDF"
+msgid "Image: Concatenate into PDF"
+msgstr "Obrázek: spojit do PDF"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Obrázek: odsaturovat"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Obrázek: exportovat do PDF"
+msgid "Image: Convert to PDF"
+msgstr "Obrázek: převést na PDF"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Obrázek: přejmenovat podle metadat"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Obrázek: změnit velikost (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Obrázek: změnit velikost (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Obrázek: změnit velikost (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Obrázek: změnit velikost (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "Obrázek: změnit velikost (vlastní)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
+msgid "Image: Rotate (90°)"
 msgstr "Obrázek: otočit (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
+msgid "Image: Rotate (180°)"
 msgstr "Obrázek: otočit (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
+msgid "Image: Rotate (270°)"
 msgstr "Obrázek: otočit (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Obrázek: zobrazit podobné"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Obrázek: rozdělit (2 sloupce)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "Obrázek: rozdělit (2 řádky)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: přidat vodoznak (pod)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: sloučit PDF"
+msgid "PDF: Concatenate files"
+msgstr "PDF: spojit soubory"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: oříznout okraje"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: exportovat do PNG"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: převést na PNG"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,15 +1450,15 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: odstranit metadata"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
+msgid "PDF: Rotate (90°)"
 msgstr "PDF: otočit (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
+msgid "PDF: Rotate (180°)"
 msgstr "PDF: otočit (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
+msgid "PDF: Rotate (270°)"
 msgstr "PDF: otočit (270°)"
 
 #: Menu
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: rozdělit (2 sloupce)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: rozdělit (2 řádky)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "Obnovit oprávnění (rekurzivně)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "Binární: rozdělit soubory"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Vyhledat malware (přes ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Zobrazit informace o souboru"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Zobrazit metadata souboru"
+msgid "Show embedded metadata"
+msgstr "Zobrazit vložená metadata"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: dekomprimovat SVGZ"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: exportovat do PDF"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: převést na PDF"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: exportovat do PNG"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: převést na PNG"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Text: převést tabulátory na 4 mezery"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Text: normalizovat (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Text: převést zalomení řádků na LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "Video: převést na MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Video: převést na MKV (kopie)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Video: převést na MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Video: převést na MP4 (kopie)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Video: převést na WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Video: převést na WebM (kopie)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Video: exportovat do GIF"
+msgid "Video: Convert to GIF"
+msgstr "Video: převést na GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,31 +1690,19 @@ msgid "Video: Remove audio"
 msgstr "Video: odebrat zvuk"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Video: změnit velikost (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Video: změnit velikost (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Video: změnit velikost (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Video: změnit velikost (vlastní)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
+msgid "Video: Rotate (90°)"
 msgstr "Video: otočit (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
+msgid "Video: Rotate (180°)"
 msgstr "Video: otočit (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
+msgid "Video: Rotate (270°)"
 msgstr "Video: otočit (270°)"
 
 #: install.sh

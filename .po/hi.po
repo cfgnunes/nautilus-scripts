@@ -269,9 +269,6 @@ msgstr "फ़्रेम दर (FPS) दर्ज करें।"
 msgid "Enter the speed factor."
 msgstr "गति का गुणक दर्ज करें।"
 
-msgid "Enter the size of the output files."
-msgstr "आउटपुट फ़ाइलों का आकार दर्ज करें।"
-
 msgid "Enter the pages to extract."
 msgstr "निकालने के लिए पृष्ठ दर्ज करें।"
 
@@ -534,7 +531,7 @@ msgstr "इसके साथ खोलें"
 
 #: Menu
 msgid "Rename files"
-msgstr "फ़ाइलों का नाम बदलें"
+msgstr "फ़ाइलों के नाम बदलें"
 
 #: Menu
 msgid "Security and Backup"
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "ऑडियो: गुणवत्ता"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "दस्तावेज़: कन्वर्ट करें, निर्यात करें"
+msgid "Document: Convert"
+msgstr "दस्तावेज़: कन्वर्ट करें"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "छवि: रंग"
 
 #: Menu
-msgid "Image: Combine, Split"
+msgid "Image: Concatenate, Split"
 msgstr "छवि: संयोजित करें, विभाजित करें"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "छवि: कन्वर्ट करें, निर्यात करें"
+msgid "Image: Convert"
+msgstr "छवि: कन्वर्ट करें"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "छवि: पलटें, घुमाएँ"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "छवि: मेटाडेटा, एक्सिफ़"
+msgid "Image: Metadata"
+msgstr "छवि: मेटाडेटा"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: एनोटेशन"
 
 #: Menu
-msgid "PDF: Combine, Split"
+msgid "PDF: Concatenate, Split"
 msgstr "PDF: संयोजित करें, विभाजित करें"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: कन्वर्ट करें, निर्यात करें"
+msgid "PDF: Extract"
+msgstr "PDF: निकालें"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: काटें"
+msgid "PDF: Convert"
+msgstr "PDF: कन्वर्ट करें"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: अनुकूलित करें, कम करें"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: घुमाएँ"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: घुमाएँ, काटें"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: पाठ पहचान (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: उपकरण"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: वॉटरमार्क"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "वीडियो: ऑडियो ट्रैक"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "वीडियो: कन्वर्ट करें, निर्यात करें"
+msgid "Video: Convert"
+msgstr "वीडियो: कन्वर्ट करें"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "वीडियो: फ़्रेम निर्यात करें"
+msgid "Video: Extract frames"
+msgstr "वीडियो: फ़्रेम निकालें"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "वीडियो: आकार बदलें"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "वीडियो: गति, फ़्रेम दर"
+msgid "Video: Speed, Frames"
+msgstr "वीडियो: गति, फ़्रेम"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "ऑडियो: मौन हटाएँ (सिरे)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "बैकअप बनाएँ (Rsync के माध्यम से)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "बाइनरी: फ़ाइलें संयोजित करें"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "दस्तावेज़: ODT में कन्वर्ट करें"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "दस्तावेज़: PDF में निर्यात करें"
+msgid "Document: Convert to PDF"
+msgstr "दस्तावेज़: PDF में कन्वर्ट करें"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "दस्तावेज़: PDF में निर्यात करें (लैंडस्केप)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "दस्तावेज़: PDF में कन्वर्ट करें (लैंडस्केप)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,11 +1062,11 @@ msgid "Image: Color white to alpha"
 msgstr "छवि: रंग सफेद को अल्फ़ा बनाएँ"
 
 #: Menu
-msgid "Image: Combine into GIF"
+msgid "Image: Concatenate into GIF"
 msgstr "छवि: GIF में संयोजित करें"
 
 #: Menu
-msgid "Image: Combine into PDF"
+msgid "Image: Concatenate into PDF"
 msgstr "छवि: PDF में संयोजित करें"
 
 #: Menu
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "छवि: डिसेचुरेट करें"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "छवि: PDF में निर्यात करें"
+msgid "Image: Convert to PDF"
+msgstr "छवि: PDF में कन्वर्ट करें"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "छवि: मेटाडेटा से नाम बदलें"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "छवि: आकार बदलें (25 प्रतिशत)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "छवि: आकार बदलें (50 प्रतिशत)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "छवि: आकार बदलें (75 प्रतिशत)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "छवि: आकार बदलें (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "छवि: आकार बदलें (अनुकूलित)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "छवि: घुमाएँ (90 डिग्री)"
+msgid "Image: Rotate (90°)"
+msgstr "छवि: घुमाएँ (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "छवि: घुमाएँ (180 डिग्री)"
+msgid "Image: Rotate (180°)"
+msgstr "छवि: घुमाएँ (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "छवि: घुमाएँ (270 डिग्री)"
+msgid "Image: Rotate (270°)"
+msgstr "छवि: घुमाएँ (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "छवि: समान दिखाएँ"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "छवि: विभाजित करें (2 कॉलम)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "छवि: विभाजित करें (2 पंक्तियाँ)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: वॉटरमार्क जोड़ें (नीचे)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: PDF संयोजित करें"
+msgid "PDF: Concatenate files"
+msgstr "PDF: फ़ाइलें संयोजित करें"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: मार्जिन काटें"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: PNG में निर्यात करें"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: PNG में कन्वर्ट करें"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: मेटाडेटा हटाएँ"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: घुमाएँ (90 डिग्री)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: घुमाएँ (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: घुमाएँ (180 डिग्री)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: घुमाएँ (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: घुमाएँ (270 डिग्री)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: घुमाएँ (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: विभाजित करें (2 कॉलम)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: विभाजित करें (2 पंक्तियाँ)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "अनुमतियाँ रीसेट करें (पुनरावर्ती)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "बाइनरी: फ़ाइलें विभाजित करें"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "मैलवेयर के लिए स्कैन करें (ClamAV के माध्यम से)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "फ़ाइल जानकारी दिखाएँ"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "फ़ाइल मेटाडेटा दिखाएँ"
+msgid "Show embedded metadata"
+msgstr "एम्बेडेड मेटाडेटा दिखाएँ"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: SVGZ डीकंप्रेस करें"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: PDF में निर्यात करें"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: PDF में कन्वर्ट करें"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: PNG में निर्यात करें"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: PNG में कन्वर्ट करें"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "पाठ: टैब को 4 रिक्त स्थान में बदलें"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "पाठ: सामान्यीकृत करें (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "पाठ: लाइन ब्रेक को LF में बदलें"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "वीडियो: MKV में कन्वर्ट करें"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "वीडियो: MKV में कन्वर्ट करें (कॉपी)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "वीडियो: MP4 में कन्वर्ट करें"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "वीडियो: MP4 में कन्वर्ट करें (कॉपी)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "वीडियो: WebM में कन्वर्ट करें"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "वीडियो: WebM में कन्वर्ट करें (कॉपी)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "वीडियो: GIF में निर्यात करें"
+msgid "Video: Convert to GIF"
+msgstr "वीडियो: GIF में कन्वर्ट करें"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "वीडियो: ऑडियो हटाएँ"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "वीडियो: आकार बदलें (25 प्रतिशत)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "वीडियो: आकार बदलें (50 प्रतिशत)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "वीडियो: आकार बदलें (75 प्रतिशत)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "वीडियो: आकार बदलें (अनुकूलित)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "वीडियो: घुमाएँ (90 डिग्री)"
+msgid "Video: Rotate (90°)"
+msgstr "वीडियो: घुमाएँ (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "वीडियो: घुमाएँ (180 डिग्री)"
+msgid "Video: Rotate (180°)"
+msgstr "वीडियो: घुमाएँ (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "वीडियो: घुमाएँ (270 डिग्री)"
+msgid "Video: Rotate (270°)"
+msgstr "वीडियो: घुमाएँ (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

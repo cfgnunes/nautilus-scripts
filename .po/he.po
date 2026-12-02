@@ -269,9 +269,6 @@ msgstr "הזינו את קצב התמוניות (FPS)."
 msgid "Enter the speed factor."
 msgstr "הזינו את מקדם המהירות."
 
-msgid "Enter the size of the output files."
-msgstr "נא למלא את גודל קובצי הפלט."
-
 msgid "Enter the pages to extract."
 msgstr "נא למלא את העמודים לחילוץ."
 
@@ -534,7 +531,7 @@ msgstr "פתיחה באמצעות"
 
 #: Menu
 msgid "Rename files"
-msgstr "שינוי שמות קבצים"
+msgstr "שינוי שם קבצים"
 
 #: Menu
 msgid "Security and Backup"
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "שמע: איכות"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "מסמך: המרה, ייצוא"
+msgid "Document: Convert"
+msgstr "מסמך: המרה"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "תמונה: צבע"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "תמונה: שילוב, פיצול"
+msgid "Image: Concatenate, Split"
+msgstr "תמונה: שרשור, פיצול"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "תמונה: המרה, ייצוא"
+msgid "Image: Convert"
+msgstr "תמונה: המרה"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "תמונה: היפוך, סיבוב"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "תמונה: נתוני על, Exif"
+msgid "Image: Metadata"
+msgstr "תמונה: נתוני על"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "קובץ PDF: הערות"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "קובץ PDF: שילוב, פיצול"
+msgid "PDF: Concatenate, Split"
+msgstr "קובץ PDF: שרשור, פיצול"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "קובץ PDF: המרה, ייצוא"
+msgid "PDF: Extract"
+msgstr "קובץ PDF: חילוץ"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "קובץ PDF: חיתוך"
+msgid "PDF: Convert"
+msgstr "קובץ PDF: המרה"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "קובץ PDF: מיטוב גודל, הקטנה"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "קובץ PDF: סיבוב"
+msgid "PDF: Rotate, Crop"
+msgstr "קובץ PDF: סיבוב, חיתוך"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "קובץ PDF: זיהוי טקסט (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "קובץ PDF: כלים"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "קובץ PDF: סימן מים"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "וידאו: רצועת שמע"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "וידאו: המרה, ייצוא"
+msgid "Video: Convert"
+msgstr "וידאו: המרה"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "וידאו: ייצוא תמוניות"
+msgid "Video: Extract frames"
+msgstr "וידאו: חילוץ תמוניות"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "וידאו: שינוי גודל"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "וידאו: מהירות, קצב תמוניות"
+msgid "Video: Speed, Frames"
+msgstr "וידאו: מהירות, תמוניות"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "שמע: הסרת חלקים שקטים (בקצוות)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "יצירת גיבוי (באמצעות Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "בינארי: שרשור קבצים"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "מסמך: המרה לקובץ ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "מסמך: ייצוא כקובץ PDF"
+msgid "Document: Convert to PDF"
+msgstr "מסמך: המרה לקובץ PDF"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "מסמך: ייצוא כקובץ PDF (לרוחב)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "מסמך: המרה לקובץ PDF (לרוחב)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "תמונה: מצבע לבן לצבע אלפא"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "תמונה: שילוב לתוך קובץ GIF"
+msgid "Image: Concatenate into GIF"
+msgstr "תמונה: שרשור לתוך קובץ GIF"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "תמונה: שילוב לתוך קובץ PDF"
+msgid "Image: Concatenate into PDF"
+msgstr "תמונה: שרשור לתוך קובץ PDF"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "תמונה: הפחתת רווייה"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "תמונה: ייצוא כקובץ PDF"
+msgid "Image: Convert to PDF"
+msgstr "תמונה: המרה לקובץ PDF"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "תמונה: שינוי שם מתוך נתוני העל"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "תמונה: שינוי גודל (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "תמונה: שינוי גודל (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "תמונה: שינוי גודל (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "תמונה: שינוי גודל (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "תמונה: שינוי גודל (מותאם אישית)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "תמונה: סיבוב (90 מעלות)"
+msgid "Image: Rotate (90°)"
+msgstr "תמונה: סיבוב (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "תמונה: סיבוב (180 מעלות)"
+msgid "Image: Rotate (180°)"
+msgstr "תמונה: סיבוב (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "תמונה: סיבוב (270 מעלות)"
+msgid "Image: Rotate (270°)"
+msgstr "תמונה: סיבוב (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "תמונה: הצגת תמונות דומות"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "תמונה: פיצול (2 עמודות)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "תמונה: פיצול (2 שורות)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "קובץ PDF: הוספת סימן מים (מתחת)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "קובץ PDF: שרשור קובצי PDF"
+msgid "PDF: Concatenate files"
+msgstr "PDF: שרשור קבצים"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "קובץ PDF: חיתוך שוליים"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "קובץ PDF: ייצוא כקובץ PNG"
+msgid "PDF: Convert to PNG"
+msgstr "קובץ PDF: המרה לקובץ PNG"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "קובץ PDF: הסרת נתוני על"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "קובץ PDF: סיבוב (90 מעלות)"
+msgid "PDF: Rotate (90°)"
+msgstr "קובץ PDF: סיבוב (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "קובץ PDF: סיבוב (180 מעלות)"
+msgid "PDF: Rotate (180°)"
+msgstr "קובץ PDF: סיבוב (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "קובץ PDF: סיבוב (270 מעלות)"
+msgid "PDF: Rotate (270°)"
+msgstr "קובץ PDF: סיבוב (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: פיצול (2 עמודות)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: פיצול (2 שורות)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "איפוס הרשאות (רקורסיבי)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "בינארי: פיצול קבצים"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "סריקה לאיתור נוזקות (באמצעות ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "הצגת מידע על הקבצים"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "הצגת נתוני העל של הקבצים"
+msgid "Show embedded metadata"
+msgstr "הצגת נתוני על מוטמעים"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "קובצי SVG: פרישׂת קובץ SVGZ דחוס"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "קובץ SVG: ייצוא כקובץ PDF"
+msgid "SVG: Convert to PDF"
+msgstr "קובץ SVG: המרה לקובץ PDF"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "קובץ SVG: ייצוא כקובץ PNG"
+msgid "SVG: Convert to PNG"
+msgstr "קובץ SVG: המרה לקובץ PNG"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "טקסט: המרת טאבים ל־4 רווחים"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "טקסט: נרמול (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "טקסט: המרת ירידות שורה ל־LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "וידאו: המרה לקובץ MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "וידאו: המרה לקובץ MKV (עותק)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "וידאו: המרה לקובץ MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "וידאו: המרה לקובץ MP4 (עותק)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "וידאו: המרה לקובץ WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "וידאו: המרה לקובץ WebM (עותק)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "וידאו: ייצוא כקובץ GIF"
+msgid "Video: Convert to GIF"
+msgstr "וידאו: המרה לקובץ GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "וידאו: הסרת שמע"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "וידאו: שינוי גודל (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "וידאו: שינוי גודל (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "וידאו: שינוי גודל (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "וידאו: שינוי גודל (מותאם אישית)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "וידאו: סיבוב (90 מעלות)"
+msgid "Video: Rotate (90°)"
+msgstr "וידאו: סיבוב (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "וידאו: סיבוב (180 מעלות)"
+msgid "Video: Rotate (180°)"
+msgstr "וידאו: סיבוב (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "וידאו: סיבוב (270 מעלות)"
+msgid "Video: Rotate (270°)"
+msgstr "וידאו: סיבוב (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

@@ -269,9 +269,6 @@ msgstr "Kare hızını (FPS) girin."
 msgid "Enter the speed factor."
 msgstr "Hız çarpanını girin."
 
-msgid "Enter the size of the output files."
-msgstr "Çıktı dosyalarının boyutunu girin."
-
 msgid "Enter the pages to extract."
 msgstr "Çıkarılacak sayfaları girin."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Ses: Kalite"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Belge: Dönüştür, Dışa aktar"
+msgid "Document: Convert"
+msgstr "Belge: Dönüştür"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Görüntü: Renk"
 
 #: Menu
-msgid "Image: Combine, Split"
+msgid "Image: Concatenate, Split"
 msgstr "Görüntü: Birleştir, Ayır"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Görüntü: Dönüştür, Dışa aktar"
+msgid "Image: Convert"
+msgstr "Görüntü: Dönüştür"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Görüntü: Çevir, Döndür"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Görüntü: Meta veri, Exif"
+msgid "Image: Metadata"
+msgstr "Görüntü: Meta veri"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: Açıklamalar"
 
 #: Menu
-msgid "PDF: Combine, Split"
+msgid "PDF: Concatenate, Split"
 msgstr "PDF: Birleştir, Ayır"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: Dönüştür, Dışa aktar"
+msgid "PDF: Extract"
+msgstr "PDF: Çıkar"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: Kırp"
+msgid "PDF: Convert"
+msgstr "PDF: Dönüştür"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: Optimize et, Küçült"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: Döndür"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: Döndür, kırp"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: Metin tanıma (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: Araçlar"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: Filigran"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Video: Ses parçası"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Video: Dönüştür, Dışa aktar"
+msgid "Video: Convert"
+msgstr "Video: Dönüştür"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Video: Kareleri dışa aktar"
+msgid "Video: Extract frames"
+msgstr "Video: Kareleri çıkar"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Video: Boyutlandır"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Video: Hız, Kare hızı"
+msgid "Video: Speed, Frames"
+msgstr "Video: Hız, Kareler"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Ses: Sessizliği kaldır (uçlar)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Yedek oluştur (Rsync ile)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "İkili: Dosyaları birleştir"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Belge: ODT'ye dönüştür"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Belge: PDF'e dışa aktar"
+msgid "Document: Convert to PDF"
+msgstr "Belge: PDF'e dönüştür"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Belge: PDF'e dışa aktar (yatay)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Belge: PDF'e dönüştür (yatay)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,11 +1062,11 @@ msgid "Image: Color white to alpha"
 msgstr "Görüntü: Beyaz rengini alfa yap"
 
 #: Menu
-msgid "Image: Combine into GIF"
+msgid "Image: Concatenate into GIF"
 msgstr "Görüntü: GIF olarak birleştir"
 
 #: Menu
-msgid "Image: Combine into PDF"
+msgid "Image: Concatenate into PDF"
 msgstr "Görüntü: PDF olarak birleştir"
 
 #: Menu
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Görüntü: Doygunluğu azalt"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Görüntü: PDF'e dışa aktar"
+msgid "Image: Convert to PDF"
+msgstr "Görüntü: PDF'e dönüştür"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Görüntü: Meta verilerden yeniden adlandır"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Görüntü: Boyutlandır (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Görüntü: Boyutlandır (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Görüntü: Boyutlandır (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Görüntü: Boyutlandır (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "Görüntü: Boyutlandır (özel)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "Görüntü: Döndür (90 derece)"
+msgid "Image: Rotate (90°)"
+msgstr "Görüntü: Döndür (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "Görüntü: Döndür (180 derece)"
+msgid "Image: Rotate (180°)"
+msgstr "Görüntü: Döndür (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "Görüntü: Döndür (270 derece)"
+msgid "Image: Rotate (270°)"
+msgstr "Görüntü: Döndür (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Görüntü: Benzerlerini göster"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Görüntü: Ayır (2 sütun)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "Görüntü: Ayır (2 satır)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: Filigran ekle (altına)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: PDF'leri birleştir"
+msgid "PDF: Concatenate files"
+msgstr "PDF: Dosyaları birleştir"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Kenar boşluklarını kırp"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: PNG'ye dışa aktar"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: PNG'ye çıkar"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: Meta verileri kaldır"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: Döndür (90 derece)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: Döndür (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: Döndür (180 derece)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: Döndür (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: Döndür (270 derece)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: Döndür (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: Ayır (2 sütun)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: Ayır (2 satır)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "İzinleri sıfırla (özyinelemeli)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "İkili: Dosyaları ayır"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Kötü amaçlı yazılım tara (ClamAV ile)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Dosya bilgilerini göster"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Dosya meta verilerini göster"
+msgid "Show embedded metadata"
+msgstr "Gömülü meta verileri göster"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: SVGZ'yi aç"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: PDF'e dışa aktar"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: PDF'e dönüştür"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: PNG'ye dışa aktar"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: PNG'ye çıkar"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Metin: Sekmeleri 4 boşluğa çevir"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Metin: Normalleştir (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Metin: Satır sonlarını LF'ye çevir"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "Video: MKV'ye dönüştür"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Video: MKV'ye dönüştür (kopyala)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Video: MP4'e dönüştür"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Video: MP4'e dönüştür (kopyala)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Video: WebM'e dönüştür"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Video: WebM'e dönüştür (kopyala)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Video: GIF'e dışa aktar"
+msgid "Video: Convert to GIF"
+msgstr "Video: GIF'e dönüştür"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "Video: Sesi kaldır"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Video: Boyutlandır (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Video: Boyutlandır (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Video: Boyutlandır (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Video: Boyutlandır (özel)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "Video: Döndür (90 derece)"
+msgid "Video: Rotate (90°)"
+msgstr "Video: Döndür (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "Video: Döndür (180 derece)"
+msgid "Video: Rotate (180°)"
+msgstr "Video: Döndür (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "Video: Döndür (270 derece)"
+msgid "Video: Rotate (270°)"
+msgstr "Video: Döndür (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

@@ -269,9 +269,6 @@ msgstr "フレームレート（FPS）を入力してください。"
 msgid "Enter the speed factor."
 msgstr "速度の倍率を入力してください。"
 
-msgid "Enter the size of the output files."
-msgstr "出力ファイルのサイズを入力してください。"
-
 msgid "Enter the pages to extract."
 msgstr "抽出するページを入力してください。"
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "音声：品質"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "ドキュメント：変換、エクスポート"
+msgid "Document: Convert"
+msgstr "ドキュメント：変換"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "画像：色"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "画像：結合・分割"
+msgid "Image: Concatenate, Split"
+msgstr "画像：連結・分割"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "画像：変換、エクスポート"
+msgid "Image: Convert"
+msgstr "画像：変換"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "画像：反転・回転"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "画像：メタデータ、Exif"
+msgid "Image: Metadata"
+msgstr "画像：メタデータ"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF：注釈"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF：結合・分割"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF：連結・分割"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF：変換、エクスポート"
+msgid "PDF: Extract"
+msgstr "PDF：抽出"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF：トリミング"
+msgid "PDF: Convert"
+msgstr "PDF：変換"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF：最適化・縮小"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF：回転"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF：回転、切り取り"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF：テキスト認識 (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF：ツール"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF：透かし"
 
@@ -673,11 +666,11 @@ msgid "Video: Audio track"
 msgstr "動画：音声トラック"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "動画：変換、エクスポート"
+msgid "Video: Convert"
+msgstr "動画：変換"
 
 #: Menu
-msgid "Video: Export frames"
+msgid "Video: Extract frames"
 msgstr "動画：フレーム抽出"
 
 #: Menu
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "動画：サイズ変更"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "動画：速度・フレームレート"
+msgid "Video: Speed, Frames"
+msgstr "動画：速度・フレーム"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "音声：無音部分を削除（両端）"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "バックアップを作成 (Rsyncを使用)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "バイナリ：ファイルを結合"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "ドキュメント：ODTに変換"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "ドキュメント：PDFにエクスポート"
+msgid "Document: Convert to PDF"
+msgstr "ドキュメント：PDFに変換"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "ドキュメント：PDFにエクスポート (横向き)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "ドキュメント：PDFに変換 (横向き)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "画像：白をアルファに変換"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "画像：GIFに結合"
+msgid "Image: Concatenate into GIF"
+msgstr "画像：GIFに連結"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "画像：PDFに結合"
+msgid "Image: Concatenate into PDF"
+msgstr "画像：PDFに連結"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "画像：彩度を下げる"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "画像：PDFにエクスポート"
+msgid "Image: Convert to PDF"
+msgstr "画像：PDFに変換"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "画像：メタデータから名前変更"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "画像：サイズ変更 (25％)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "画像：サイズ変更 (50％)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "画像：サイズ変更 (75％)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "画像：サイズ変更 (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "画像：サイズ変更 (カスタム)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "画像：回転 (90度)"
+msgid "Image: Rotate (90°)"
+msgstr "画像：回転 (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "画像：回転 (180度)"
+msgid "Image: Rotate (180°)"
+msgstr "画像：回転 (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "画像：回転 (270度)"
+msgid "Image: Rotate (270°)"
+msgstr "画像：回転 (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "画像：類似を表示"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "画像：分割 (2列)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "画像：分割 (2行)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF：透かしを追加（下）"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF：PDFを結合"
+msgid "PDF: Concatenate files"
+msgstr "PDF：ファイルを連結"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF：余白を切り取り"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF：PNGにエクスポート"
+msgid "PDF: Convert to PNG"
+msgstr "PDF：PNGに変換"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF：メタデータを削除"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF：回転 (90度)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF：回転 (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF：回転 (180度)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF：回転 (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF：回転 (270度)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF：回転 (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF：分割 (2列)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF：分割 (2行)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "権限をリセット（再帰的）"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "バイナリ：ファイルを分割"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "マルウェアをスキャン (ClamAVを使用)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "ファイル情報を表示"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "ファイルのメタデータを表示"
+msgid "Show embedded metadata"
+msgstr "埋め込まれたメタデータを表示"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG：SVGZを解凍"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG：PDFにエクスポート"
+msgid "SVG: Convert to PDF"
+msgstr "SVG：PDFに変換"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG：PNGにエクスポート"
+msgid "SVG: Convert to PNG"
+msgstr "SVG：PNGに変換"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "テキスト：タブを4つのスペースに変換"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "テキスト：正規化 (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "テキスト：改行をLFに変換"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "動画：MKVに変換"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "動画：MKVに変換 (コピー)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "動画：MP4に変換"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "動画：MP4に変換 (コピー)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "動画：WebMに変換"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "動画：WebMに変換 (コピー)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "動画：GIFにエクスポート"
+msgid "Video: Convert to GIF"
+msgstr "動画：GIFに変換"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "動画：音声を削除"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "動画：サイズ変更 (25％)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "動画：サイズ変更 (50％)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "動画：サイズ変更 (75％)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "動画：サイズ変更 (カスタム)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "動画：回転 (90度)"
+msgid "Video: Rotate (90°)"
+msgstr "動画：回転 (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "動画：回転 (180度)"
+msgid "Video: Rotate (180°)"
+msgstr "動画：回転 (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "動画：回転 (270度)"
+msgid "Video: Rotate (270°)"
+msgstr "動画：回転 (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

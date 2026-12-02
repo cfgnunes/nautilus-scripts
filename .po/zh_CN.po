@@ -269,9 +269,6 @@ msgstr "请输入帧率（FPS）。"
 msgid "Enter the speed factor."
 msgstr "请输入速度倍数。"
 
-msgid "Enter the size of the output files."
-msgstr "请输入输出文件的大小。"
-
 msgid "Enter the pages to extract."
 msgstr "请输入要提取的页面。"
 
@@ -534,7 +531,7 @@ msgstr "打开"
 
 #: Menu
 msgid "Rename files"
-msgstr "重命名"
+msgstr "重命名文件"
 
 #: Menu
 msgid "Security and Backup"
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "音频：质量"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "文档：转换、导出"
+msgid "Document: Convert"
+msgstr "文档：转换"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "图像：颜色"
 
 #: Menu
-msgid "Image: Combine, Split"
+msgid "Image: Concatenate, Split"
 msgstr "图像：合并、分割"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "图像：转换、导出"
+msgid "Image: Convert"
+msgstr "图像：转换"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "图像：翻转、旋转"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "图像：元数据、Exif"
+msgid "Image: Metadata"
+msgstr "图像：元数据"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF：注释"
 
 #: Menu
-msgid "PDF: Combine, Split"
+msgid "PDF: Concatenate, Split"
 msgstr "PDF：合并、分割"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF：转换、导出"
+msgid "PDF: Extract"
+msgstr "PDF：提取"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF：裁剪"
+msgid "PDF: Convert"
+msgstr "PDF：转换"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF：优化、压缩"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF：旋转"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF：旋转、裁剪"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF：文字识别（OCR）"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF：工具"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF：水印"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "视频：音轨"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "视频：转换、导出"
+msgid "Video: Convert"
+msgstr "视频：转换"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "视频：导出帧"
+msgid "Video: Extract frames"
+msgstr "视频：提取帧"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "视频：调整大小"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "视频：速度、帧率"
+msgid "Video: Speed, Frames"
+msgstr "视频：速度、帧"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "音频：移除静音（片段）"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "创建备份（通过 Rsync）"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "二进制：合并文件"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "文档：转换为 ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "文档：导出为PDF"
+msgid "Document: Convert to PDF"
+msgstr "文档：转换为PDF"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "文档：导出为PDF（横向）"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "文档：转换为PDF（横向）"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,11 +1062,11 @@ msgid "Image: Color white to alpha"
 msgstr "图像：颜色白色转Alpha通道"
 
 #: Menu
-msgid "Image: Combine into GIF"
+msgid "Image: Concatenate into GIF"
 msgstr "图像：合并为GIF"
 
 #: Menu
-msgid "Image: Combine into PDF"
+msgid "Image: Concatenate into PDF"
 msgstr "图像：合并为PDF"
 
 #: Menu
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "图像：去饱和度"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "图像：导出为PDF"
+msgid "Image: Convert to PDF"
+msgstr "图像：转换为PDF"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "图像：从元数据重命名"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "图像：调整尺寸（25％）"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "图像：调整尺寸（50％）"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "图像：调整尺寸（75％）"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "图像：调整尺寸（1920x1080）"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "图像：调整尺寸（自定义）"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "图像：旋转（90度）"
+msgid "Image: Rotate (90°)"
+msgstr "图像：旋转（90°）"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "图像：旋转（180度）"
+msgid "Image: Rotate (180°)"
+msgstr "图像：旋转（180°）"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "图像：旋转（270度）"
+msgid "Image: Rotate (270°)"
+msgstr "图像：旋转（270°）"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "图像：显示相似图片"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "图像：拆分（2列）"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "图像：拆分（2行）"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF：添加水印（底层）"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF：合并 PDF"
+msgid "PDF: Concatenate files"
+msgstr "PDF：合并文件"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF：裁剪边距"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF：导出为PNG"
+msgid "PDF: Convert to PNG"
+msgstr "PDF：转换为PNG"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF：移除元数据"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF：旋转（90度）"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF：旋转（90°）"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF：旋转（180度）"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF：旋转（180°）"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF：旋转（270度）"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF：旋转（270°）"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF：拆分（2列）"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF：拆分（2行）"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "重置权限（递归）"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "二进制：分割文件"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "扫描恶意软件（通过ClamAV）"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "显示文件信息"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "显示文件元数据"
+msgid "Show embedded metadata"
+msgstr "显示嵌入的元数据"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG：解压缩SVGZ"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG：导出为PDF"
+msgid "SVG: Convert to PDF"
+msgstr "SVG：转换为PDF"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG：导出为PNG"
+msgid "SVG: Convert to PNG"
+msgstr "SVG：转换为PNG"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "文本：将制表符转换成4个空格"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "文本：规范化（UTF-8）"
+msgid "Text: Convert line breaks to LF"
+msgstr "文本：将换行符转换成LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "视频：转换为MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "视频：转换为MKV（复制）"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "视频：转换为MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "视频：转换为MP4（复制）"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "视频：转换为WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "视频：转换为WebM（复制）"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "视频：导出为GIF"
+msgid "Video: Convert to GIF"
+msgstr "视频：转换为GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "视频：移除音频"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "视频：调整大小（25％）"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "视频：调整大小（50％）"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "视频：调整大小（75％）"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "视频：调整大小（自定义）"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "视频：旋转（90度）"
+msgid "Video: Rotate (90°)"
+msgstr "视频：旋转（90°）"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "视频：旋转（180度）"
+msgid "Video: Rotate (180°)"
+msgstr "视频：旋转（180°）"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "视频：旋转（270度）"
+msgid "Video: Rotate (270°)"
+msgstr "视频：旋转（270°）"
 
 #: install.sh
 msgid "Check for basic dependencies"

@@ -269,9 +269,6 @@ msgstr "Voer de framesnelheid (FPS) in."
 msgid "Enter the speed factor."
 msgstr "Voer de snelheidsfactor in."
 
-msgid "Enter the size of the output files."
-msgstr "Voer de grootte van de uitvoerbestanden in."
-
 msgid "Enter the pages to extract."
 msgstr "Voer de pagina's in."
 
@@ -534,7 +531,7 @@ msgstr "Openen met"
 
 #: Menu
 msgid "Rename files"
-msgstr "Bestandsnamen wĳzigen"
+msgstr "Bestanden hernoemen"
 
 #: Menu
 msgid "Security and Backup"
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Audio: kwaliteit"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Document: converteren, exporteren"
+msgid "Document: Convert"
+msgstr "Document: converteren"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Afbeelding: kleur"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "Afbeelding: combineren, splitsen"
+msgid "Image: Concatenate, Split"
+msgstr "Afbeelding: samenvoegen, splitsen"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Afbeelding: converteren, exporteren"
+msgid "Image: Convert"
+msgstr "Afbeelding: converteren"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Afbeelding: spiegelen, draaien"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Afbeelding: metagegevens, Exif"
+msgid "Image: Metadata"
+msgstr "Afbeelding: metagegevens"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: aantekeningen"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: combineren, splitsen"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: samenvoegen, splitsen"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: converteren, exporteren"
+msgid "PDF: Extract"
+msgstr "PDF: extraheren"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: bijsnijden"
+msgid "PDF: Convert"
+msgstr "PDF: converteren"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: optimaliseren, verkleinen"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: draaien"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: draaien, bijsnijden"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: tekstherkenning (ocr)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: hulpmiddelen"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: watermerk"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Video: audiospoor"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Video: converteren, exporteren"
+msgid "Video: Convert"
+msgstr "Video: converteren"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Video: frames exporteren"
+msgid "Video: Extract frames"
+msgstr "Video: frames extraheren"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Video: grootte aanpassen"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Video: snelheid, framesnelheid"
+msgid "Video: Speed, Frames"
+msgstr "Video: snelheid, frames"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Audio: stiltes verwijderen (extreem)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Back-up maken (via Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "Binair: bestanden samenvoegen"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Document: converteren naar odt"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Document: exporteren naar pdf"
+msgid "Document: Convert to PDF"
+msgstr "Document: converteren naar pdf"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Document: exporteren naar pdf (horizontaal)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Document: converteren naar pdf (horizontaal)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "Afbeelding: wit → doorzichtig"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "Afbeelding: combineren naar gif-bestand"
+msgid "Image: Concatenate into GIF"
+msgstr "Afbeelding: samenvoegen naar gif-bestand"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "Afbeelding: combineren naar pdf-bestand"
+msgid "Image: Concatenate into PDF"
+msgstr "Afbeelding: samenvoegen naar pdf-bestand"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Afbeelding: ontkleuren"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Afbeelding: exporteren naar pdf"
+msgid "Image: Convert to PDF"
+msgstr "Afbeelding: converteren naar pdf"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Afbeelding: naam wĳzigen a.d.h.v. metagegevens"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Afbeelding: grootte aanpassen (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Afbeelding: grootte aanpassen (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Afbeelding: grootte aanpassen (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Afbeelding: grootte aanpassen (1920x1080)"
 
@@ -1217,24 +1194,28 @@ msgid "Image: Resize (custom)"
 msgstr "Afbeelding: grootte aanpassen (aangepast)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "Afbeelding: draaien (90 grd.)"
+msgid "Image: Rotate (90°)"
+msgstr "Afbeelding: draaien (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "Afbeelding: draaien (180 grd.)"
+msgid "Image: Rotate (180°)"
+msgstr "Afbeelding: draaien (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "Afbeelding: draaien (270 grd.)"
+msgid "Image: Rotate (270°)"
+msgstr "Afbeelding: draaien (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Afbeelding: vergelijkbare tonen"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Afbeelding: splitsen (2 kolommen)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
-msgstr "Afbeelding: splitsen (2 regels)"
+msgid "Image: Split (2 rows)"
+msgstr "Afbeelding: splitsen (2 rijen)"
 
 #: Menu
 msgid "Image: Split (4 parts)"
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: watermerk toevoegen (onderop)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: pdf-bestanden samenvoegen"
+msgid "PDF: Concatenate files"
+msgstr "PDF: bestanden samenvoegen"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: marges bijsnijden"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: exporteren naar png"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: converteren naar png"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: metagegevens wissen"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: draaien (90 grd.)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: draaien (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: draaien (180 grd.)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: draaien (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: draaien (270 grd.)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: draaien (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,8 +1470,8 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: splitsen (2 kolommen)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
-msgstr "PDF: splitsen (2 regels)"
+msgid "PDF: Split (2 rows)"
+msgstr "PDF: splitsen (2 rijen)"
 
 #: Menu
 msgid "PDF: Split (4 parts)"
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "Rechten herstellen (recursief)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "Binair: bestanden splitsen"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Scannen op malware (met ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Bestandsinformatie tonen"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Metagegevens tonen"
+msgid "Show embedded metadata"
+msgstr "Ingesloten metagegevens tonen"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: svgz decomprimeren"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: exporteren naar pdf"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: converteren naar pdf"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: exporteren naar png"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: converteren naar png"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Tekst: tabs → 4 spaties"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Tekst: normaliseren (utf-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Tekst: regeleinden → LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "Video: converteren naar mkv"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Video: converteren naar mkv (kopiëren)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Video: converteren naar mp4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Video: converteren naar mp4 (kopiëren)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Video: converteren naar WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Video: converteren naar WebM (kopiëren)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Video: exporteren naar gif"
+msgid "Video: Convert to GIF"
+msgstr "Video: converteren naar gif"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "Video: audio wissen"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Video: grootte aanpassen (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Video: grootte aanpassen (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Video: grootte aanpassen (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Video: grootte aanpassen (aangepast)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "Video: draaien (90 grd.)"
+msgid "Video: Rotate (90°)"
+msgstr "Video: draaien (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "Video: draaien (180 grd.)"
+msgid "Video: Rotate (180°)"
+msgstr "Video: draaien (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "Video: draaien (270 grd.)"
+msgid "Video: Rotate (270°)"
+msgstr "Video: draaien (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

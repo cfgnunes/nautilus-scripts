@@ -269,9 +269,6 @@ msgstr "Adja meg a képkockasebességet (FPS)."
 msgid "Enter the speed factor."
 msgstr "Adja meg a sebességi tényezőt."
 
-msgid "Enter the size of the output files."
-msgstr "Adja meg a kimeneti fájlok méretét."
-
 msgid "Enter the pages to extract."
 msgstr "Adja meg a kibontandó oldalakat."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Hang: minőség"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Dokumentum: konvertálás, exportálás"
+msgid "Document: Convert"
+msgstr "Dokumentum: konvertálás"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Kép: szín"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "Kép: egyesítés, felosztás"
+msgid "Image: Concatenate, Split"
+msgstr "Kép: összefűzés, felosztás"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Kép: konvertálás, exportálás"
+msgid "Image: Convert"
+msgstr "Kép: konvertálás"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Kép: tükrözés, forgatás"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Kép: metaadatok, Exif"
+msgid "Image: Metadata"
+msgstr "Kép: metaadatok"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: jegyzetek"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: egyesítés, felosztás"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: összefűzés, felosztás"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: konvertálás, exportálás"
+msgid "PDF: Extract"
+msgstr "PDF: kinyerés"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: levágás"
+msgid "PDF: Convert"
+msgstr "PDF: konvertálás"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: optimalizálás, csökkentés"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: forgatás"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: forgatás, levágás"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: szövegfelismerés (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: eszközök"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: vízjel"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Videó: hangsáv"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Videó: konvertálás, exportálás"
+msgid "Video: Convert"
+msgstr "Videó: konvertálás"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Videó: képkockák exportálása"
+msgid "Video: Extract frames"
+msgstr "Videó: képkockák kinyerése"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Videó: átméretezés"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Videó: sebesség, képkockasebesség"
+msgid "Video: Speed, Frames"
+msgstr "Videó: sebesség, képkockák"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Hang: csend eltávolítása (végeken)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Biztonsági mentés (Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "Bináris: fájlok összefűzése"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Dokumentum: konvertálás ide ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Dokumentum: exportálás PDF-be"
+msgid "Document: Convert to PDF"
+msgstr "Dokumentum: konvertálás PDF-be"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Dokumentum: exportálás PDF-be (fekvő)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Dokumentum: konvertálás PDF-be (fekvő)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "Kép: fehér alfává"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "Kép: egyesítés GIF-be"
+msgid "Image: Concatenate into GIF"
+msgstr "Kép: összefűzés GIF-be"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "Kép: egyesítés PDF-be"
+msgid "Image: Concatenate into PDF"
+msgstr "Kép: összefűzés PDF-be"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Kép: telítettség csökkentése"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Kép: exportálás PDF-be"
+msgid "Image: Convert to PDF"
+msgstr "Kép: konvertálás PDF-be"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Kép: átnevezés metaadatok alapján"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Kép: átméretezés (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Kép: átméretezés (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Kép: átméretezés (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Kép: átméretezés (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "Kép: átméretezés (egyéni)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
+msgid "Image: Rotate (90°)"
 msgstr "Kép: forgatás (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
+msgid "Image: Rotate (180°)"
 msgstr "Kép: forgatás (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
+msgid "Image: Rotate (270°)"
 msgstr "Kép: forgatás (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Kép: hasonlók megjelenítése"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Kép: felosztás (2 oszlop)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "Kép: felosztás (2 sor)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: vízjel hozzáadása (alul)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: PDF-ek összefűzése"
+msgid "PDF: Concatenate files"
+msgstr "PDF: fájlok összefűzése"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: margók levágása"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: exportálás PNG-be"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: konvertálás PNG-be"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1358,15 +1339,15 @@ msgstr "PDF: jelszó beállítása"
 
 #: Menu
 msgid "PDF: Extract annotations"
-msgstr "PDF: jegyzetek kibontása"
+msgstr "PDF: jegyzetek kinyerése"
 
 #: Menu
 msgid "PDF: Extract images"
-msgstr "PDF: képek kibontása"
+msgstr "PDF: képek kinyerése"
 
 #: Menu
 msgid "PDF: Extract pages"
-msgstr "PDF: oldalak kibontása"
+msgstr "PDF: oldalak kinyerése"
 
 #: Menu
 msgid "PDF: Find annotated PDFs"
@@ -1469,15 +1450,15 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: metaadatok eltávolítása"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
+msgid "PDF: Rotate (90°)"
 msgstr "PDF: forgatás (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
+msgid "PDF: Rotate (180°)"
 msgstr "PDF: forgatás (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
+msgid "PDF: Rotate (270°)"
 msgstr "PDF: forgatás (270°)"
 
 #: Menu
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: felosztás (2 oszlop)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: felosztás (2 sor)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "Jogosultságok visszaállítása (rekurzív)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "Bináris: fájlok felosztása"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Kártevőkeresés (ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Fájlinformációk megjelenítése"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Fájl metaadatainak megjelenítése"
+msgid "Show embedded metadata"
+msgstr "Beágyazott metaadatok megjelenítése"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: SVGZ kibontása"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: exportálás PDF-be"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: konvertálás PDF-be"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: exportálás PNG-be"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: konvertálás PNG-be"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Szöveg: tabulátorok 4 szóközre"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Szöveg: normalizálás (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Szöveg: sortörések LF-re"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,32 +1662,20 @@ msgid "Video: Convert to MKV"
 msgstr "Videó: konvertálás ide MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Videó: konvertálás MKV formátumra (másolat)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Videó: konvertálás ide MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Videó: konvertálás MP4 formátumra (másolat)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Videó: konvertálás ide WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Videó: konvertálás WebM formátumra (másolat)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Videó: exportálás GIF-be"
+msgid "Video: Convert to GIF"
+msgstr "Videó: konvertálás GIF-be"
 
 #: Menu
 msgid "Video: Extract audio"
-msgstr "Videó: hang kibontása"
+msgstr "Videó: hang kinyerése"
 
 #: Menu
 msgid "Video: Flip (horizontal)"
@@ -1725,31 +1690,19 @@ msgid "Video: Remove audio"
 msgstr "Videó: hang eltávolítása"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Videó: átméretezés (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Videó: átméretezés (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Videó: átméretezés (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Videó: átméretezés (egyéni)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
+msgid "Video: Rotate (90°)"
 msgstr "Videó: forgatás (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
+msgid "Video: Rotate (180°)"
 msgstr "Videó: forgatás (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
+msgid "Video: Rotate (270°)"
 msgstr "Videó: forgatás (270°)"
 
 #: install.sh

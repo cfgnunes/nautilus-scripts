@@ -268,9 +268,6 @@ msgstr ""
 msgid "Enter the speed factor."
 msgstr ""
 
-msgid "Enter the size of the output files."
-msgstr ""
-
 msgid "Enter the pages to extract."
 msgstr ""
 
@@ -564,7 +561,7 @@ msgid "Audio: Quality"
 msgstr ""
 
 #: Menu
-msgid "Document: Convert, Export"
+msgid "Document: Convert"
 msgstr ""
 
 #: Menu
@@ -576,11 +573,11 @@ msgid "Image: Color"
 msgstr ""
 
 #: Menu
-msgid "Image: Combine, Split"
+msgid "Image: Concatenate, Split"
 msgstr ""
 
 #: Menu
-msgid "Image: Convert, Export"
+msgid "Image: Convert"
 msgstr ""
 
 #: Menu
@@ -592,7 +589,7 @@ msgid "Image: Flip, Rotate"
 msgstr ""
 
 #: Menu
-msgid "Image: Metadata, Exif"
+msgid "Image: Metadata"
 msgstr ""
 
 #: Menu
@@ -624,15 +621,15 @@ msgid "PDF: Annotations"
 msgstr ""
 
 #: Menu
-msgid "PDF: Combine, Split"
+msgid "PDF: Concatenate, Split"
 msgstr ""
 
 #: Menu
-msgid "PDF: Convert, Export"
+msgid "PDF: Extract"
 msgstr ""
 
 #: Menu
-msgid "PDF: Crop"
+msgid "PDF: Convert"
 msgstr ""
 
 #: Menu
@@ -648,7 +645,7 @@ msgid "PDF: Optimize, Reduce"
 msgstr ""
 
 #: Menu
-msgid "PDF: Rotate"
+msgid "PDF: Rotate, Crop"
 msgstr ""
 
 #: Menu
@@ -660,10 +657,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr ""
 
 #: Menu
-msgid "PDF: Tools"
-msgstr ""
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr ""
 
@@ -672,11 +665,11 @@ msgid "Video: Audio track"
 msgstr ""
 
 #: Menu
-msgid "Video: Convert, Export"
+msgid "Video: Convert"
 msgstr ""
 
 #: Menu
-msgid "Video: Export frames"
+msgid "Video: Extract frames"
 msgstr ""
 
 #: Menu
@@ -688,7 +681,7 @@ msgid "Video: Resize"
 msgstr ""
 
 #: Menu
-msgid "Video: Speed, Frame rate"
+msgid "Video: Speed, Frames"
 msgstr ""
 
 #: Menu
@@ -765,10 +758,6 @@ msgstr ""
 
 #: Menu
 msgid "Create backup (via Rsync)"
-msgstr ""
-
-#: Menu
-msgid "Binary: Concatenate files"
 msgstr ""
 
 #: Menu
@@ -888,11 +877,11 @@ msgid "Document: Convert to ODT"
 msgstr ""
 
 #: Menu
-msgid "Document: Export to PDF"
+msgid "Document: Convert to PDF"
 msgstr ""
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
+msgid "Document: Convert to PDF (landscape)"
 msgstr ""
 
 #: Menu
@@ -1072,11 +1061,11 @@ msgid "Image: Color white to alpha"
 msgstr ""
 
 #: Menu
-msgid "Image: Combine into GIF"
+msgid "Image: Concatenate into GIF"
 msgstr ""
 
 #: Menu
-msgid "Image: Combine into PDF"
+msgid "Image: Concatenate into PDF"
 msgstr ""
 
 #: Menu
@@ -1116,7 +1105,7 @@ msgid "Image: Desaturate"
 msgstr ""
 
 #: Menu
-msgid "Image: Export to PDF"
+msgid "Image: Convert to PDF"
 msgstr ""
 
 #: Menu
@@ -1188,18 +1177,6 @@ msgid "Image: Rename from metadata"
 msgstr ""
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr ""
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr ""
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr ""
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr ""
 
@@ -1216,15 +1193,19 @@ msgid "Image: Resize (custom)"
 msgstr ""
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
+msgid "Image: Rotate (90°)"
 msgstr ""
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
+msgid "Image: Rotate (180°)"
 msgstr ""
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
+msgid "Image: Rotate (270°)"
+msgstr ""
+
+#: Menu
+msgid "Image: Show similar"
 msgstr ""
 
 #: Menu
@@ -1232,7 +1213,7 @@ msgid "Image: Split (2 columns)"
 msgstr ""
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr ""
 
 #: Menu
@@ -1328,7 +1309,7 @@ msgid "PDF: Add watermark (under)"
 msgstr ""
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
+msgid "PDF: Concatenate files"
 msgstr ""
 
 #: Menu
@@ -1344,7 +1325,7 @@ msgid "PDF: Crop margins"
 msgstr ""
 
 #: Menu
-msgid "PDF: Export to PNG"
+msgid "PDF: Convert to PNG"
 msgstr ""
 
 #: Menu
@@ -1468,15 +1449,15 @@ msgid "PDF: Remove metadata"
 msgstr ""
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
+msgid "PDF: Rotate (90°)"
 msgstr ""
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
+msgid "PDF: Rotate (180°)"
 msgstr ""
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
+msgid "PDF: Rotate (270°)"
 msgstr ""
 
 #: Menu
@@ -1488,7 +1469,7 @@ msgid "PDF: Split (2 columns)"
 msgstr ""
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr ""
 
 #: Menu
@@ -1548,10 +1529,6 @@ msgid "Reset permissions (recursive)"
 msgstr ""
 
 #: Menu
-msgid "Binary: Split files"
-msgstr ""
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr ""
 
@@ -1564,7 +1541,7 @@ msgid "Show file information"
 msgstr ""
 
 #: Menu
-msgid "Show file metadata"
+msgid "Show embedded metadata"
 msgstr ""
 
 #: Menu
@@ -1576,11 +1553,11 @@ msgid "SVG: Decompress SVGZ"
 msgstr ""
 
 #: Menu
-msgid "SVG: Export to PDF"
+msgid "SVG: Convert to PDF"
 msgstr ""
 
 #: Menu
-msgid "SVG: Export to PNG"
+msgid "SVG: Convert to PNG"
 msgstr ""
 
 #: Menu
@@ -1604,7 +1581,7 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr ""
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
+msgid "Text: Convert line breaks to LF"
 msgstr ""
 
 #: Menu
@@ -1684,15 +1661,7 @@ msgid "Video: Convert to MKV"
 msgstr ""
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr ""
-
-#: Menu
 msgid "Video: Convert to MP4"
-msgstr ""
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
 msgstr ""
 
 #: Menu
@@ -1700,11 +1669,7 @@ msgid "Video: Convert to WebM"
 msgstr ""
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr ""
-
-#: Menu
-msgid "Video: Export to GIF"
+msgid "Video: Convert to GIF"
 msgstr ""
 
 #: Menu
@@ -1724,31 +1689,19 @@ msgid "Video: Remove audio"
 msgstr ""
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr ""
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr ""
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr ""
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr ""
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
+msgid "Video: Rotate (90°)"
 msgstr ""
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
+msgid "Video: Rotate (180°)"
 msgstr ""
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
+msgid "Video: Rotate (270°)"
 msgstr ""
 
 #: install.sh

@@ -269,9 +269,6 @@ msgstr "프레임률(FPS)을 입력하세요."
 msgid "Enter the speed factor."
 msgstr "속도 배율을 입력하세요."
 
-msgid "Enter the size of the output files."
-msgstr "출력 파일의 크기를 입력하세요."
-
 msgid "Enter the pages to extract."
 msgstr "추출할 페이지를 입력하세요."
 
@@ -534,7 +531,7 @@ msgstr "연결 프로그램"
 
 #: Menu
 msgid "Rename files"
-msgstr "파일 이름 바꾸기"
+msgstr "파일 이름 변경"
 
 #: Menu
 msgid "Security and Backup"
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "오디오: 품질"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "문서: 변환, 내보내기"
+msgid "Document: Convert"
+msgstr "문서: 변환"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "이미지: 색상"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "이미지: 결합, 분할"
+msgid "Image: Concatenate, Split"
+msgstr "이미지: 연결, 분할"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "이미지: 변환, 내보내기"
+msgid "Image: Convert"
+msgstr "이미지: 변환"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "이미지: 뒤집기, 회전"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "이미지: 메타데이터, Exif"
+msgid "Image: Metadata"
+msgstr "이미지: 메타데이터"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: 주석"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: 결합, 분할"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: 연결, 분할"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: 변환, 내보내기"
+msgid "PDF: Extract"
+msgstr "PDF: 추출"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: 자르기"
+msgid "PDF: Convert"
+msgstr "PDF: 변환"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: 최적화, 축소"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: 회전"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: 회전, 자르기"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: 텍스트 인식 (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: 도구"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: 워터마크"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "비디오: 오디오 트랙"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "비디오: 변환, 내보내기"
+msgid "Video: Convert"
+msgstr "비디오: 변환"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "비디오: 프레임 내보내기"
+msgid "Video: Extract frames"
+msgstr "비디오: 프레임 추출"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "비디오: 크기 조정"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "비디오: 속도, 프레임률"
+msgid "Video: Speed, Frames"
+msgstr "비디오: 속도, 프레임"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "오디오: 무음 제거 (앞뒤)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "백업 생성 (Rsync 사용)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "바이너리: 파일 결합"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "문서: ODT로 변환"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "문서: PDF로 내보내기"
+msgid "Document: Convert to PDF"
+msgstr "문서: PDF로 변환"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "문서: PDF로 내보내기 (가로)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "문서: PDF로 변환 (가로)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "이미지: 흰색을 투명으로"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "이미지: GIF로 결합"
+msgid "Image: Concatenate into GIF"
+msgstr "이미지: GIF로 연결"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "이미지: PDF로 결합"
+msgid "Image: Concatenate into PDF"
+msgstr "이미지: PDF로 연결"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "이미지: 채도 낮추기"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "이미지: PDF로 내보내기"
+msgid "Image: Convert to PDF"
+msgstr "이미지: PDF로 변환"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "이미지: 메타데이터로 이름 변경"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "이미지: 크기 조정 (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "이미지: 크기 조정 (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "이미지: 크기 조정 (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "이미지: 크기 조정 (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "이미지: 크기 조정 (사용자 지정)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "이미지: 회전 (90도)"
+msgid "Image: Rotate (90°)"
+msgstr "이미지: 회전 (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "이미지: 회전 (180도)"
+msgid "Image: Rotate (180°)"
+msgstr "이미지: 회전 (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "이미지: 회전 (270도)"
+msgid "Image: Rotate (270°)"
+msgstr "이미지: 회전 (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "이미지: 유사 항목 표시"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "이미지: 분할 (2열)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "이미지: 분할 (2행)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: 워터마크 추가 (아래에)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: PDF 결합"
+msgid "PDF: Concatenate files"
+msgstr "PDF: 파일 연결"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: 여백 자르기"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: PNG로 내보내기"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: PNG로 변환"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: 메타데이터 제거"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: 회전 (90도)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: 회전 (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: 회전 (180도)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: 회전 (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: 회전 (270도)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: 회전 (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: 분할 (2열)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: 분할 (2행)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "권한 재설정 (재귀적)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "바이너리: 파일 분할"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "악성코드 검사 (ClamAV 사용)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "파일 정보 표시"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "파일 메타데이터 표시"
+msgid "Show embedded metadata"
+msgstr "내장 메타데이터 표시"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: SVGZ 압축 해제"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: PDF로 내보내기"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: PDF로 변환"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: PNG로 내보내기"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: PNG로 변환"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "텍스트: 탭을 4개 공백으로 변환"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "텍스트: 정규화 (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "텍스트: 줄 바꿈을 LF로 변환"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "비디오: MKV로 변환"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "비디오: MKV로 변환 (복사)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "비디오: MP4로 변환"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "비디오: MP4로 변환 (복사)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "비디오: WebM로 변환"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "비디오: WebM로 변환 (복사)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "비디오: GIF로 내보내기"
+msgid "Video: Convert to GIF"
+msgstr "비디오: GIF로 변환"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "비디오: 오디오 제거"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "비디오: 크기 조정 (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "비디오: 크기 조정 (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "비디오: 크기 조정 (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "비디오: 크기 조정 (사용자 지정)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "비디오: 회전 (90도)"
+msgid "Video: Rotate (90°)"
+msgstr "비디오: 회전 (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "비디오: 회전 (180도)"
+msgid "Video: Rotate (180°)"
+msgstr "비디오: 회전 (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "비디오: 회전 (270도)"
+msgid "Video: Rotate (270°)"
+msgstr "비디오: 회전 (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

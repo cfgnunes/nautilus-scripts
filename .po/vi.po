@@ -269,9 +269,6 @@ msgstr "Nhập tốc độ khung hình (FPS)."
 msgid "Enter the speed factor."
 msgstr "Nhập hệ số tốc độ."
 
-msgid "Enter the size of the output files."
-msgstr "Nhập kích thước các tệp đầu ra."
-
 msgid "Enter the pages to extract."
 msgstr "Nhập các trang cần trích xuất."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Âm thanh: Chất lượng"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Tài liệu: Chuyển đổi, Xuất"
+msgid "Document: Convert"
+msgstr "Tài liệu: Chuyển đổi"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Hình ảnh: Màu sắc"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "Hình ảnh: Kết hợp, Tách"
+msgid "Image: Concatenate, Split"
+msgstr "Hình ảnh: Nối, Tách"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Hình ảnh: Chuyển đổi, Xuất"
+msgid "Image: Convert"
+msgstr "Hình ảnh: Chuyển đổi"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Hình ảnh: Lật, Xoay"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Hình ảnh: Metadata, Exif"
+msgid "Image: Metadata"
+msgstr "Hình ảnh: Metadata"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: Ghi chú"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: Kết hợp, Tách"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: Nối, Tách"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: Chuyển đổi, Xuất"
+msgid "PDF: Extract"
+msgstr "PDF: Trích xuất"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: Cắt"
+msgid "PDF: Convert"
+msgstr "PDF: Chuyển đổi"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: Tối ưu, Giảm kích thước"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: Xoay"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: Xoay, cắt"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: Nhận diện văn bản (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: Công cụ"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: Watermark"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Video: Dòng âm thanh"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Video: Chuyển đổi, Xuất"
+msgid "Video: Convert"
+msgstr "Video: Chuyển đổi"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Video: Xuất khung hình"
+msgid "Video: Extract frames"
+msgstr "Video: Trích xuất khung hình"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Video: Thay đổi kích thước"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Video: Tốc độ, Tốc độ khung hình"
+msgid "Video: Speed, Frames"
+msgstr "Video: Tốc độ, Khung hình"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Âm thanh: Loại bỏ im lặng (đầu/cuối)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Tạo bản sao lưu (qua Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "Nhị phân: Nối tệp"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Tài liệu: Chuyển sang ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Tài liệu: Xuất sang PDF"
+msgid "Document: Convert to PDF"
+msgstr "Tài liệu: Chuyển thành PDF"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Tài liệu: Xuất sang PDF (ngang)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Tài liệu: Chuyển thành PDF (ngang)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "Hình ảnh: Chuyển trắng thành alpha"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "Hình ảnh: Kết hợp thành GIF"
+msgid "Image: Concatenate into GIF"
+msgstr "Hình ảnh: Nối thành GIF"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "Hình ảnh: Kết hợp thành PDF"
+msgid "Image: Concatenate into PDF"
+msgstr "Hình ảnh: Nối thành PDF"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Hình ảnh: Khử bão hòa"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Hình ảnh: Xuất sang PDF"
+msgid "Image: Convert to PDF"
+msgstr "Hình ảnh: Chuyển thành PDF"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Hình ảnh: Đổi tên từ metadata"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Hình ảnh: Thay đổi kích thước (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Hình ảnh: Thay đổi kích thước (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Hình ảnh: Thay đổi kích thước (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Hình ảnh: Thay đổi kích thước (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "Hình ảnh: Thay đổi kích thước (tùy chỉnh)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "Hình ảnh: Xoay (90 độ)"
+msgid "Image: Rotate (90°)"
+msgstr "Hình ảnh: Xoay (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "Hình ảnh: Xoay (180 độ)"
+msgid "Image: Rotate (180°)"
+msgstr "Hình ảnh: Xoay (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "Hình ảnh: Xoay (270 độ)"
+msgid "Image: Rotate (270°)"
+msgstr "Hình ảnh: Xoay (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Hình ảnh: Hiển thị tương tự"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Hình ảnh: Tách (2 cột)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "Hình ảnh: Tách (2 dòng)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: Thêm watermark (phía dưới)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: Nối PDF"
+msgid "PDF: Concatenate files"
+msgstr "PDF: Nối tệp"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Cắt lề"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: Xuất sang PNG"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: Chuyển thành PNG"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: Xóa metadata"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: Xoay (90 độ)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: Xoay (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: Xoay (180 độ)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: Xoay (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: Xoay (270 độ)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: Xoay (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: Tách (2 cột)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: Tách (2 dòng)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "Đặt lại quyền (đệ quy)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "Nhị phân: Tách tệp"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Quét phần mềm độc hại (qua ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Hiển thị thông tin tệp"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Hiển thị metadata tệp"
+msgid "Show embedded metadata"
+msgstr "Hiển thị metadata nhúng"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: Giải nén SVGZ"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: Xuất sang PDF"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: Chuyển thành PDF"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: Xuất sang PNG"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: Chuyển thành PNG"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Văn bản: Chuyển tab thành 4 khoảng trắng"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Văn bản: Chuẩn hóa (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Văn bản: Chuyển xuống dòng thành LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "Video: Chuyển sang MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Video: Chuyển sang MKV (copy)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Video: Chuyển sang MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Video: Chuyển sang MP4 (copy)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Video: Chuyển sang WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Video: Chuyển sang WebM (copy)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Video: Xuất thành GIF"
+msgid "Video: Convert to GIF"
+msgstr "Video: Chuyển thành GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "Video: Loại bỏ âm thanh"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Video: Thay đổi kích thước (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Video: Thay đổi kích thước (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Video: Thay đổi kích thước (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Video: Thay đổi kích thước (tùy chỉnh)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "Video: Xoay (90 độ)"
+msgid "Video: Rotate (90°)"
+msgstr "Video: Xoay (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "Video: Xoay (180 độ)"
+msgid "Video: Rotate (180°)"
+msgstr "Video: Xoay (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "Video: Xoay (270 độ)"
+msgid "Video: Rotate (270°)"
+msgstr "Video: Xoay (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

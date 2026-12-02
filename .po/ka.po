@@ -269,9 +269,6 @@ msgstr "შეიყვანეთ კადრების სიხშირ�
 msgid "Enter the speed factor."
 msgstr "შეიყვანეთ სიჩქარის კოეფიციენტი."
 
-msgid "Enter the size of the output files."
-msgstr "შეიყვანეთ გამომავალი ფაილების ზომა."
-
 msgid "Enter the pages to extract."
 msgstr "შეიყვანეთ ამოსაღები გვერდები."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "აუდიო: ხარისხი"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "დოკუმენტი: გადაყვანა, გატანა"
+msgid "Document: Convert"
+msgstr "დოკუმენტი: გადაყვანა"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "გამოსახულება: ფერი"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "გამოსახულება: გაერთიანება, გაყოფა"
+msgid "Image: Concatenate, Split"
+msgstr "გამოსახულება: შეერთება, გაყოფა"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "გამოსახულება: გადაყვანა, გატანა"
+msgid "Image: Convert"
+msgstr "გამოსახულება: გადაყვანა"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "გამოსახულება: გადაბრუნება, მობრუნება"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "გამოსახულება: მეტამონაცემები, Exif"
+msgid "Image: Metadata"
+msgstr "გამოსახულება: მეტამონაცემები"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: ანოტაციები"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: გაერთიანება, გაყოფა"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: შეერთება, გაყოფა"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: გადაყვანა, გატანა"
+msgid "PDF: Extract"
+msgstr "PDF: ამოღება"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: ამოჭრა"
+msgid "PDF: Convert"
+msgstr "PDF: გადაყვანა"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: ოპტიმიზაცია, შემცირება"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: შებრუნება"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: შებრუნება, ამოჭრა"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: ტექსტის ამოცნობა (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: ხელსაწყოები"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: ჭვირნიშანი"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "ვიდეო: აუდიობილიკი"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "ვიდეო: გადაყვანა, გატანა"
+msgid "Video: Convert"
+msgstr "ვიდეო: გადაყვანა"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "ვიდეო: კადრების გატანა"
+msgid "Video: Extract frames"
+msgstr "ვიდეო: კადრების ამოღება"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "ვიდეო: ზომის შეცვლა"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "ვიდეო: სიჩქარე, კადრების სიხშირე"
+msgid "Video: Speed, Frames"
+msgstr "ვიდეო: სიჩქარე, კადრები"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "აუდიო: სიჩუმის წაშლა (კიდეე�
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "მარქაფის შექმნა (Rsync-ით)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "ბინარული: ფაილების გაერთიანება"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "დოკუმენტი: გადაყვანა ფორმატში ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "დოკუმენტი: PDF-ში გატანა"
+msgid "Document: Convert to PDF"
+msgstr "დოკუმენტი: PDF-ში გადაყვანა"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "დოკუმენტი: PDF-ში გატანა (ალბომური)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "დოკუმენტი: PDF-ში გადაყვანა (ალბომური)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "გამოსახულება: ფერის თეთრი ალფაში"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "გამოსახულება: GIF-ში გაერთიანება"
+msgid "Image: Concatenate into GIF"
+msgstr "გამოსახულება: GIF-ში შეერთება"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "გამოსახულება: PDF-ში გაერთიანება"
+msgid "Image: Concatenate into PDF"
+msgstr "გამოსახულება: PDF-ში შეერთება"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "გამოსახულება: დესატურაცია"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "გამოსახულება: PDF-ში გატანა"
+msgid "Image: Convert to PDF"
+msgstr "გამოსახულება: PDF-ში გადაყვანა"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "გამოსახულება: სახელის გადარქმევა მეტამონაცემებიდან"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "გამოსახულება: ზომის შეცვლა (25 პროც)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "გამოსახულება: ზომის შეცვლა (50 პროც)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "გამოსახულება: ზომის შეცვლა (75 პროც)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "გამოსახულება: ზომის შეცვლა (1920x1080)"
 
@@ -1217,24 +1194,28 @@ msgid "Image: Resize (custom)"
 msgstr "გამოსახულება: ზომის შეცვლა (მორგებული)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
-msgstr "გამოსახულება: მობრუნება (90 გრად)"
+msgid "Image: Rotate (90°)"
+msgstr "გამოსახულება: მობრუნება (90°)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
-msgstr "გამოსახულება: მობრუნება (180 გრად)"
+msgid "Image: Rotate (180°)"
+msgstr "გამოსახულება: მობრუნება (180°)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
-msgstr "გამოსახულება: მობრუნება (270 გრად)"
+msgid "Image: Rotate (270°)"
+msgstr "გამოსახულება: მობრუნება (270°)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "გამოსახულება: მსგავსების ჩვენება"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "გამოსახულება: დაყოფა (2 სვეტი)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
-msgstr "გამოსახულება: დაყოფა (2 ხაზი)"
+msgid "Image: Split (2 rows)"
+msgstr "გამოსახულება: დაყოფა (2 რიგი)"
 
 #: Menu
 msgid "Image: Split (4 parts)"
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: ჭვირნიშნის დამატება (ქვემოდან)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: PDF-ების შეერთება"
+msgid "PDF: Concatenate files"
+msgstr "PDF: ფაილების შეერთება"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: მინდვრების ამოჭრა"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: PNG-ში გატანა"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: PNG-ში გადაყვანა"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,16 +1450,16 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: მეტამონაცემების წაშლა"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
-msgstr "PDF: მობრუნება (90 გრად)"
+msgid "PDF: Rotate (90°)"
+msgstr "PDF: მობრუნება (90°)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
-msgstr "PDF: მობრუნება (180 გრად)"
+msgid "PDF: Rotate (180°)"
+msgstr "PDF: მობრუნება (180°)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
-msgstr "PDF: მობრუნება (270 გრად)"
+msgid "PDF: Rotate (270°)"
+msgstr "PDF: მობრუნება (270°)"
 
 #: Menu
 msgid "PDF: Show signatures"
@@ -1489,8 +1470,8 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: დაყოფა (2 სვეტი)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
-msgstr "PDF: დაყოფა (2 ხაზი)"
+msgid "PDF: Split (2 rows)"
+msgstr "PDF: დაყოფა (2 რიგი)"
 
 #: Menu
 msgid "PDF: Split (4 parts)"
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "წვდომების ჩამოყრა (რეკურსიული)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "ბინარული: ფაილების გაყოფა"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "მავნე პროგრამების ძებნა (ClamAV-ით)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "ფაილის ინფორმაციის ჩვენება"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "ფაილის მეტამონაცემების ჩვენება"
+msgid "Show embedded metadata"
+msgstr "ჩაშენებული მეტამონაცემების ჩვენება"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: SVGZ-ის გაშლა"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: PDF-ში გატანა"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: PDF-ში გადაყვანა"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: PNG-ში გატანა"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: PNG-ში გადაყვანა"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "ტექსტი: ტაბულაციის გადაყვანა 4 ჰარეში"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "ტექსტი: ნორმალიზაცია (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "ტექსტი: ხაზის გადატანების გადაყვანა LF-ში"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "ვიდეო: გადაყვანა MKV-ში"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "ვიდეო: გადაყვანა MKV-ში (კოპირება)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "ვიდეო: გადაყვანა MP4-ში"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "ვიდეო: გადაყვანა MP4-ში (კოპირება)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "ვიდეო: გადაყვანა WebM-ში"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "ვიდეო: გადაყვანა WebM-ში (კოპირება)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "ვიდეო: GIF-ში გატანა"
+msgid "Video: Convert to GIF"
+msgstr "ვიდეო: GIF-ში გადაყვანა"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,32 +1690,20 @@ msgid "Video: Remove audio"
 msgstr "ვიდეო: აუდიოს მოცილება"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "ვიდეო: ზომის შეცვლა (25 პროც)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "ვიდეო: ზომის შეცვლა (50 პროც)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "ვიდეო: ზომის შეცვლა (75 პროც)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "ვიდეო: ზომის შეცვლა (მორგებული)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
-msgstr "ვიდეო: მობრუნება (90 გრად)"
+msgid "Video: Rotate (90°)"
+msgstr "ვიდეო: მობრუნება (90°)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
-msgstr "ვიდეო: მობრუნება (180 გრად)"
+msgid "Video: Rotate (180°)"
+msgstr "ვიდეო: მობრუნება (180°)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
-msgstr "ვიდეო: მობრუნება (270 გრად)"
+msgid "Video: Rotate (270°)"
+msgstr "ვიდეო: მობრუნება (270°)"
 
 #: install.sh
 msgid "Check for basic dependencies"

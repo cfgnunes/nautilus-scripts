@@ -269,9 +269,6 @@ msgstr "Entrez la fréquence d'images (FPS)."
 msgid "Enter the speed factor."
 msgstr "Entrez le facteur de vitesse."
 
-msgid "Enter the size of the output files."
-msgstr "Entrez la taille des fichiers de sortie."
-
 msgid "Enter the pages to extract."
 msgstr "Entrez les pages à extraire."
 
@@ -565,8 +562,8 @@ msgid "Audio: Quality"
 msgstr "Audio: Qualité"
 
 #: Menu
-msgid "Document: Convert, Export"
-msgstr "Document: Convertir, Exporter"
+msgid "Document: Convert"
+msgstr "Document: Convertir"
 
 #: Menu
 msgid "Document: Text files"
@@ -577,12 +574,12 @@ msgid "Image: Color"
 msgstr "Image: Couleur"
 
 #: Menu
-msgid "Image: Combine, Split"
-msgstr "Image: Combiner, Diviser"
+msgid "Image: Concatenate, Split"
+msgstr "Image: Concaténer, Diviser"
 
 #: Menu
-msgid "Image: Convert, Export"
-msgstr "Image: Convertir, Exporter"
+msgid "Image: Convert"
+msgstr "Image: Convertir"
 
 #: Menu
 msgid "Image: Crop, Resize"
@@ -593,8 +590,8 @@ msgid "Image: Flip, Rotate"
 msgstr "Image: Retourner, Pivoter"
 
 #: Menu
-msgid "Image: Metadata, Exif"
-msgstr "Image: Métadonnées, Exif"
+msgid "Image: Metadata"
+msgstr "Image: Métadonnées"
 
 #: Menu
 msgid "Image: Optimize, Reduce"
@@ -625,16 +622,16 @@ msgid "PDF: Annotations"
 msgstr "PDF: Annotations"
 
 #: Menu
-msgid "PDF: Combine, Split"
-msgstr "PDF: Combiner, Diviser"
+msgid "PDF: Concatenate, Split"
+msgstr "PDF: Concaténer, Diviser"
 
 #: Menu
-msgid "PDF: Convert, Export"
-msgstr "PDF: Convertir, Exporter"
+msgid "PDF: Extract"
+msgstr "PDF: Extraire"
 
 #: Menu
-msgid "PDF: Crop"
-msgstr "PDF: Rogner"
+msgid "PDF: Convert"
+msgstr "PDF: Convertir"
 
 #: Menu
 msgid "PDF: Security"
@@ -649,8 +646,8 @@ msgid "PDF: Optimize, Reduce"
 msgstr "PDF: Optimiser, Réduire"
 
 #: Menu
-msgid "PDF: Rotate"
-msgstr "PDF: Pivoter"
+msgid "PDF: Rotate, Crop"
+msgstr "PDF: Pivoter, rogner"
 
 #: Menu
 msgid "PDF: Signatures"
@@ -661,10 +658,6 @@ msgid "PDF: Text recognition (OCR)"
 msgstr "PDF: Reconnaissance de texte (OCR)"
 
 #: Menu
-msgid "PDF: Tools"
-msgstr "PDF: Outils"
-
-#: Menu
 msgid "PDF: Watermark"
 msgstr "PDF: Filigrane"
 
@@ -673,12 +666,12 @@ msgid "Video: Audio track"
 msgstr "Vidéo: Piste audio"
 
 #: Menu
-msgid "Video: Convert, Export"
-msgstr "Vidéo: Convertir, Exporter"
+msgid "Video: Convert"
+msgstr "Vidéo: Convertir"
 
 #: Menu
-msgid "Video: Export frames"
-msgstr "Vidéo: Exporter des images"
+msgid "Video: Extract frames"
+msgstr "Vidéo: Extraire des images"
 
 #: Menu
 msgid "Video: Flip, Rotate"
@@ -689,8 +682,8 @@ msgid "Video: Resize"
 msgstr "Vidéo: Redimensionner"
 
 #: Menu
-msgid "Video: Speed, Frame rate"
-msgstr "Vidéo: Vitesse, Fréquence d'images"
+msgid "Video: Speed, Frames"
+msgstr "Vidéo: Vitesse, Images"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -767,10 +760,6 @@ msgstr "Audio: Supprimer les silences (extrémités)"
 #: Menu
 msgid "Create backup (via Rsync)"
 msgstr "Créer une sauvegarde (via Rsync)"
-
-#: Menu
-msgid "Binary: Concatenate files"
-msgstr "Binaire: Concaténer les fichiers"
 
 #: Menu
 msgid "Code editor"
@@ -889,12 +878,12 @@ msgid "Document: Convert to ODT"
 msgstr "Document: Convertir en ODT"
 
 #: Menu
-msgid "Document: Export to PDF"
-msgstr "Document: Exporter en PDF"
+msgid "Document: Convert to PDF"
+msgstr "Document: Convertir en PDF"
 
 #: Menu
-msgid "Document: Export to PDF (landscape)"
-msgstr "Document: Exporter en PDF (paysage)"
+msgid "Document: Convert to PDF (landscape)"
+msgstr "Document: Convertir en PDF (paysage)"
 
 #: Menu
 msgid "Document: Convert to TXT"
@@ -1073,12 +1062,12 @@ msgid "Image: Color white to alpha"
 msgstr "Image: Couleur blanc vers alpha"
 
 #: Menu
-msgid "Image: Combine into GIF"
-msgstr "Image: Combiner en GIF"
+msgid "Image: Concatenate into GIF"
+msgstr "Image: Concaténer en GIF"
 
 #: Menu
-msgid "Image: Combine into PDF"
-msgstr "Image: Combiner en PDF"
+msgid "Image: Concatenate into PDF"
+msgstr "Image: Concaténer en PDF"
 
 #: Menu
 msgid "Image: Convert to AVIF"
@@ -1117,8 +1106,8 @@ msgid "Image: Desaturate"
 msgstr "Image: Désaturer"
 
 #: Menu
-msgid "Image: Export to PDF"
-msgstr "Image: Exporter en PDF"
+msgid "Image: Convert to PDF"
+msgstr "Image: Convertir en PDF"
 
 #: Menu
 msgid "Image: Find similar"
@@ -1189,18 +1178,6 @@ msgid "Image: Rename from metadata"
 msgstr "Image: Renommer à partir des métadonnées"
 
 #: Menu
-msgid "Image: Resize (25 pct)"
-msgstr "Image: Redimensionner (25 pct)"
-
-#: Menu
-msgid "Image: Resize (50 pct)"
-msgstr "Image: Redimensionner (50 pct)"
-
-#: Menu
-msgid "Image: Resize (75 pct)"
-msgstr "Image: Redimensionner (75 pct)"
-
-#: Menu
 msgid "Image: Resize (1920x1080)"
 msgstr "Image: Redimensionner (1920x1080)"
 
@@ -1217,23 +1194,27 @@ msgid "Image: Resize (custom)"
 msgstr "Image: Redimensionner (personnalisé)"
 
 #: Menu
-msgid "Image: Rotate (90 deg)"
+msgid "Image: Rotate (90°)"
 msgstr "Image: Pivoter (90 °)"
 
 #: Menu
-msgid "Image: Rotate (180 deg)"
+msgid "Image: Rotate (180°)"
 msgstr "Image: Pivoter (180 °)"
 
 #: Menu
-msgid "Image: Rotate (270 deg)"
+msgid "Image: Rotate (270°)"
 msgstr "Image: Pivoter (270 °)"
+
+#: Menu
+msgid "Image: Show similar"
+msgstr "Image: Afficher les similaires"
 
 #: Menu
 msgid "Image: Split (2 columns)"
 msgstr "Image: Diviser (2 colonnes)"
 
 #: Menu
-msgid "Image: Split (2 lines)"
+msgid "Image: Split (2 rows)"
 msgstr "Image: Diviser (2 lignes)"
 
 #: Menu
@@ -1329,8 +1310,8 @@ msgid "PDF: Add watermark (under)"
 msgstr "PDF: Ajouter un filigrane (par-dessous)"
 
 #: Menu
-msgid "PDF: Concatenate PDFs"
-msgstr "PDF: Concaténer les PDF"
+msgid "PDF: Concatenate files"
+msgstr "PDF: Concaténer les fichiers"
 
 #: Menu
 msgid "PDF: Convert to grayscale"
@@ -1345,8 +1326,8 @@ msgid "PDF: Crop margins"
 msgstr "PDF: Rogner les marges"
 
 #: Menu
-msgid "PDF: Export to PNG"
-msgstr "PDF: Exporter en PNG"
+msgid "PDF: Convert to PNG"
+msgstr "PDF: Convertir en PNG"
 
 #: Menu
 msgid "PDF: Remove password"
@@ -1469,15 +1450,15 @@ msgid "PDF: Remove metadata"
 msgstr "PDF: Supprimer les métadonnées"
 
 #: Menu
-msgid "PDF: Rotate (90 deg)"
+msgid "PDF: Rotate (90°)"
 msgstr "PDF: Pivoter (90 °)"
 
 #: Menu
-msgid "PDF: Rotate (180 deg)"
+msgid "PDF: Rotate (180°)"
 msgstr "PDF: Pivoter (180 °)"
 
 #: Menu
-msgid "PDF: Rotate (270 deg)"
+msgid "PDF: Rotate (270°)"
 msgstr "PDF: Pivoter (270 °)"
 
 #: Menu
@@ -1489,7 +1470,7 @@ msgid "PDF: Split (2 columns)"
 msgstr "PDF: Diviser (2 colonnes)"
 
 #: Menu
-msgid "PDF: Split (2 lines)"
+msgid "PDF: Split (2 rows)"
 msgstr "PDF: Diviser (2 lignes)"
 
 #: Menu
@@ -1549,10 +1530,6 @@ msgid "Reset permissions (recursive)"
 msgstr "Réinitialiser les permissions (récursif)"
 
 #: Menu
-msgid "Binary: Split files"
-msgstr "Binaire: Diviser les fichiers"
-
-#: Menu
 msgid "Scan for malware (via ClamAV)"
 msgstr "Rechercher logiciels malveillants (via ClamAV)"
 
@@ -1565,8 +1542,8 @@ msgid "Show file information"
 msgstr "Afficher les informations des fichiers"
 
 #: Menu
-msgid "Show file metadata"
-msgstr "Afficher les métadonnées des fichiers"
+msgid "Show embedded metadata"
+msgstr "Afficher les métadonnées intégrées"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
@@ -1577,12 +1554,12 @@ msgid "SVG: Decompress SVGZ"
 msgstr "SVG: Décompresser SVGZ"
 
 #: Menu
-msgid "SVG: Export to PDF"
-msgstr "SVG: Exporter en PDF"
+msgid "SVG: Convert to PDF"
+msgstr "SVG: Convertir en PDF"
 
 #: Menu
-msgid "SVG: Export to PNG"
-msgstr "SVG: Exporter en PNG"
+msgid "SVG: Convert to PNG"
+msgstr "SVG: Convertir en PNG"
 
 #: Menu
 msgid "SVG: Replace fonts"
@@ -1605,8 +1582,8 @@ msgid "Text: Convert tabs to 4 spaces"
 msgstr "Texte: Convertir tabulations en 4 espaces"
 
 #: Menu
-msgid "Text: Normalize (UTF-8)"
-msgstr "Texte: Normaliser (UTF-8)"
+msgid "Text: Convert line breaks to LF"
+msgstr "Texte: Convertir les sauts de ligne en LF"
 
 #: Menu
 msgid "Text: Encode to UTF-8"
@@ -1685,28 +1662,16 @@ msgid "Video: Convert to MKV"
 msgstr "Vidéo: Convertir en MKV"
 
 #: Menu
-msgid "Video: Convert to MKV (copy)"
-msgstr "Vidéo: Convertir en MKV (copie)"
-
-#: Menu
 msgid "Video: Convert to MP4"
 msgstr "Vidéo: Convertir en MP4"
-
-#: Menu
-msgid "Video: Convert to MP4 (copy)"
-msgstr "Vidéo: Convertir en MP4 (copie)"
 
 #: Menu
 msgid "Video: Convert to WebM"
 msgstr "Vidéo: Convertir en WebM"
 
 #: Menu
-msgid "Video: Convert to WebM (copy)"
-msgstr "Vidéo: Convertir en WebM (copie)"
-
-#: Menu
-msgid "Video: Export to GIF"
-msgstr "Vidéo: Exporter en GIF"
+msgid "Video: Convert to GIF"
+msgstr "Vidéo: Convertir en GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1725,31 +1690,19 @@ msgid "Video: Remove audio"
 msgstr "Vidéo: Supprimer l'audio"
 
 #: Menu
-msgid "Video: Resize (25 pct)"
-msgstr "Vidéo: Redimensionner (25 pct)"
-
-#: Menu
-msgid "Video: Resize (50 pct)"
-msgstr "Vidéo: Redimensionner (50 pct)"
-
-#: Menu
-msgid "Video: Resize (75 pct)"
-msgstr "Vidéo: Redimensionner (75 pct)"
-
-#: Menu
 msgid "Video: Resize (custom)"
 msgstr "Vidéo: Redimensionner (personnalisé)"
 
 #: Menu
-msgid "Video: Rotate (90 deg)"
+msgid "Video: Rotate (90°)"
 msgstr "Vidéo: Pivoter (90 °)"
 
 #: Menu
-msgid "Video: Rotate (180 deg)"
+msgid "Video: Rotate (180°)"
 msgstr "Vidéo: Pivoter (180 °)"
 
 #: Menu
-msgid "Video: Rotate (270 deg)"
+msgid "Video: Rotate (270°)"
 msgstr "Vidéo: Pivoter (270 °)"
 
 #: install.sh
