@@ -251,6 +251,9 @@ msgstr "Entrez la tolérance (0-100%)."
 msgid "Enter the target size."
 msgstr "Entrez la taille."
 
+msgid "Enter the font name."
+msgstr "Entrez le nom de la police."
+
 msgid "Enter the resolution in DPI."
 msgstr "Entrez la résolution en DPI."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: Exporter en PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: Remplacer les polices par Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: Remplacer les polices par Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: Remplacer les polices par Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG: Remplacer les polices"
 
 #: Menu
 msgid "Terminal"

@@ -251,6 +251,9 @@ msgstr "Adja meg a toleranciát (0-100%)."
 msgid "Enter the target size."
 msgstr "Adja meg a célméretet."
 
+msgid "Enter the font name."
+msgstr "Adja meg a betűtípus nevét."
+
 msgid "Enter the resolution in DPI."
 msgstr "Adja meg a felbontást DPI-ben."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: exportálás PNG-be"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: betűtípusok cseréje Charterre"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: betűtípusok cseréje Helveticára"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: betűtípusok cseréje Timesre"
+msgid "SVG: Replace fonts"
+msgstr "SVG: betűtípusok cseréje"
 
 #: Menu
 msgid "Terminal"

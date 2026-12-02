@@ -251,6 +251,9 @@ msgstr "Введите допуск (0-100%)."
 msgid "Enter the target size."
 msgstr "Введите размер."
 
+msgid "Enter the font name."
+msgstr "Введите название шрифта."
+
 msgid "Enter the resolution in DPI."
 msgstr "Введите разрешение в DPI."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: экспортировать в PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: заменить шрифты на Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: заменить шрифты на Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: заменить шрифты на Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG: заменить шрифты"
 
 #: Menu
 msgid "Terminal"

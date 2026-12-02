@@ -251,6 +251,9 @@ msgstr "Voer de tolerantie in (0-100%)."
 msgid "Enter the target size."
 msgstr "Voer de grootte in."
 
+msgid "Enter the font name."
+msgstr "Voer de naam van het lettertype in."
+
 msgid "Enter the resolution in DPI."
 msgstr "Voer de resolutie in DPI in."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: exporteren naar png"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: lettertypen → Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: lettertypen → Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: lettertypen → Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG: lettertypen vervangen"
 
 #: Menu
 msgid "Terminal"

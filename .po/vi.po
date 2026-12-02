@@ -251,6 +251,9 @@ msgstr "Nhập dung sai (0-100%)."
 msgid "Enter the target size."
 msgstr "Nhập kích thước."
 
+msgid "Enter the font name."
+msgstr "Nhập tên font."
+
 msgid "Enter the resolution in DPI."
 msgstr "Nhập độ phân giải theo DPI."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: Xuất sang PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: Thay font sang Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: Thay font sang Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: Thay font sang Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG: Thay font"
 
 #: Menu
 msgid "Terminal"

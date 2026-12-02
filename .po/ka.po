@@ -251,6 +251,9 @@ msgstr "შეიყვანეთ ტოლერანტობა (0-100%)."
 msgid "Enter the target size."
 msgstr "შეიყვანეთ სამიზნე ზომა."
 
+msgid "Enter the font name."
+msgstr "შეიყვანეთ ფონტის სახელი."
+
 msgid "Enter the resolution in DPI."
 msgstr "შეიყვანეთ გარჩევადობა DPI-ში."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: PNG-ში გატანა"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: ფონტების ჩანაცვლება Charter-ით"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: ფონტების ჩანაცვლება Helvetica-ით"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: ფონტების ჩანაცვლება Times-ით"
+msgid "SVG: Replace fonts"
+msgstr "SVG: ფონტების ჩანაცვლება"
 
 #: Menu
 msgid "Terminal"

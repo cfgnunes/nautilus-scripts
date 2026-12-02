@@ -251,6 +251,9 @@ msgstr "सहनशीलता दर्ज करें (0-100%)।"
 msgid "Enter the target size."
 msgstr "आकार दर्ज करें।"
 
+msgid "Enter the font name."
+msgstr "फ़ॉन्ट का नाम दर्ज करें।"
+
 msgid "Enter the resolution in DPI."
 msgstr "DPI में रेज़ोल्यूशन दर्ज करें।"
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: PNG में निर्यात करें"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: फ़ॉन्ट्स को चार्टर से बदलें"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: फ़ॉन्ट्स को हेल्वेटिका से बदलें"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: फ़ॉन्ट्स को टाइम्स से बदलें"
+msgid "SVG: Replace fonts"
+msgstr "SVG: फ़ॉन्ट्स बदलें"
 
 #: Menu
 msgid "Terminal"

@@ -251,6 +251,9 @@ msgstr "許容値を入力してください (0-100%)。"
 msgid "Enter the target size."
 msgstr "サイズを入力してください。"
 
+msgid "Enter the font name."
+msgstr "フォント名を入力してください。"
+
 msgid "Enter the resolution in DPI."
 msgstr "解像度をDPIで入力してください。"
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG：PNGにエクスポート"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG：フォントをCharterに置換"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG：フォントをHelveticaに置換"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG：フォントをTimesに置換"
+msgid "SVG: Replace fonts"
+msgstr "SVG：フォントを置換"
 
 #: Menu
 msgid "Terminal"

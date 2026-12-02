@@ -251,6 +251,9 @@ msgstr "Zadejte toleranci (0-100%)."
 msgid "Enter the target size."
 msgstr "Zadejte cílovou velikost."
 
+msgid "Enter the font name."
+msgstr "Zadejte název písma."
+
 msgid "Enter the resolution in DPI."
 msgstr "Zadejte rozlišení v DPI."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: exportovat do PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: nahradit písma za Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: nahradit písma za Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: nahradit písma za Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG: nahradit písma"
 
 #: Menu
 msgid "Terminal"

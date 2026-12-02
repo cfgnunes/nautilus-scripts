@@ -250,6 +250,9 @@ msgstr ""
 msgid "Enter the target size."
 msgstr ""
 
+msgid "Enter the font name."
+msgstr ""
+
 msgid "Enter the resolution in DPI."
 msgstr ""
 
@@ -1594,15 +1597,7 @@ msgid "SVG: Export to PNG"
 msgstr ""
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr ""
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr ""
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
+msgid "SVG: Replace fonts"
 msgstr ""
 
 #: Menu

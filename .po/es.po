@@ -251,6 +251,9 @@ msgstr "Ingrese la tolerancia (0-100%)."
 msgid "Enter the target size."
 msgstr "Ingrese el tamaño."
 
+msgid "Enter the font name."
+msgstr "Ingrese el nombre de la fuente."
+
 msgid "Enter the resolution in DPI."
 msgstr "Introduzca la resolución en DPI."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: Exportar a PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: Reemplazar fuentes por Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: Reemplazar fuentes por Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: Reemplazar fuentes por Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG: Reemplazar fuentes"
 
 #: Menu
 msgid "Terminal"

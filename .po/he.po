@@ -251,6 +251,9 @@ msgstr "נא למלא את הסובלנות (0-100%)."
 msgid "Enter the target size."
 msgstr "נא למלא את הגודל."
 
+msgid "Enter the font name."
+msgstr "נא למלא את שם הגופן."
+
 msgid "Enter the resolution in DPI."
 msgstr "הזינו את הרזולוציה ב-DPI."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "קובץ SVG: ייצוא כקובץ PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "קובץ SVG: החלפת הגופנים לגופן Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "קובץ SVG: החלפת הגופנים לגופן Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "קובץ SVG: החלפת הגופנים לגופן Times"
+msgid "SVG: Replace fonts"
+msgstr "קובץ SVG: החלפת הגופנים"
 
 #: Menu
 msgid "Terminal"

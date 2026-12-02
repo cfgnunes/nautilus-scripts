@@ -251,6 +251,9 @@ msgstr "请输入容差 (0-100%)。"
 msgid "Enter the target size."
 msgstr "请输入尺寸。"
 
+msgid "Enter the font name."
+msgstr "请输入字体名称。"
+
 msgid "Enter the resolution in DPI."
 msgstr "请输入分辨率（DPI）。"
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG：导出为PNG"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG：替换字体为Charter"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG：替换字体为Helvetica"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG：替换字体为Times"
+msgid "SVG: Replace fonts"
+msgstr "SVG：替换字体"
 
 #: Menu
 msgid "Terminal"

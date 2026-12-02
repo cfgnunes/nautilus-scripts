@@ -251,6 +251,9 @@ msgstr "Toleransı girin (0-100%)."
 msgid "Enter the target size."
 msgstr "Boyutu girin."
 
+msgid "Enter the font name."
+msgstr "Yazı tipi adını girin."
+
 msgid "Enter the resolution in DPI."
 msgstr "Çözünürlüğü DPI cinsinden girin."
 
@@ -1595,16 +1598,8 @@ msgid "SVG: Export to PNG"
 msgstr "SVG: PNG'ye dışa aktar"
 
 #: Menu
-msgid "SVG: Replace fonts with Charter"
-msgstr "SVG: Yazı tiplerini Charter ile değiştir"
-
-#: Menu
-msgid "SVG: Replace fonts with Helvetica"
-msgstr "SVG: Yazı tiplerini Helvetica ile değiştir"
-
-#: Menu
-msgid "SVG: Replace fonts with Times"
-msgstr "SVG: Yazı tiplerini Times ile değiştir"
+msgid "SVG: Replace fonts"
+msgstr "SVG: Yazı tiplerini değiştir"
 
 #: Menu
 msgid "Terminal"
