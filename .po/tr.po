@@ -254,6 +254,15 @@ msgstr "Boyutu girin."
 msgid "Enter the resolution in DPI."
 msgstr "Çözünürlüğü DPI cinsinden girin."
 
+msgid "Enter the aspect ratio."
+msgstr "En-boy oranını girin."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Kare hızını (FPS) girin."
+
+msgid "Enter the speed factor."
+msgstr "Hız çarpanını girin."
+
 msgid "Enter the size of the output files."
 msgstr "Çıktı dosyalarının boyutunu girin."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: Filigran"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Video: En-boy oranı"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Video: Ses parçası"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Video: Çevir, Döndür"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Video: Kare hızı"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Video: Boyutlandır"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Video: Hız"
+msgid "Video: Tools"
+msgstr "Video: Araçlar"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "SHA512 dosyasını doğrula"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Video: En-boy oranını 1:1 yap"
+msgid "Video: Change aspect ratio"
+msgstr "Video: En-boy oranını değiştir"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Video: En-boy oranını 4:3 yap"
+msgid "Video: Change frame rate"
+msgstr "Video: Kare hızını değiştir"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Video: En-boy oranını 16:9 yap"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Video: En-boy oranını 16:10 yap"
+msgid "Video: Change speed"
+msgstr "Video: Hızı değiştir"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Video: WebM'e dönüştür (kopyala)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Video: Kareleri dışa aktar (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Video: Kareleri dışa aktar (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Video: Kareleri dışa aktar (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Video: GIF'e dışa aktar (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Video: GIF'e dışa aktar (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Video: GIF'e dışa aktar (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "Video: GIF'e dışa aktar"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Video: Çevir (yatay)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Video: Çevir (dikey)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Video: Kare hızını 30 FPS yap"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Video: Kare hızını 60 FPS yap"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Video: Döndür (180 derece)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Video: Döndür (270 derece)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Video: Hızını 0.5 yap"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Video: Hızını 1.5 yap"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Video: Hızını 2.0 yap"
 
 #: install.sh
 msgid "Check for basic dependencies"

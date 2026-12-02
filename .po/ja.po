@@ -254,6 +254,15 @@ msgstr "サイズを入力してください。"
 msgid "Enter the resolution in DPI."
 msgstr "解像度をDPIで入力してください。"
 
+msgid "Enter the aspect ratio."
+msgstr "アスペクト比を入力してください。"
+
+msgid "Enter the frame rate (FPS)."
+msgstr "フレームレート（FPS）を入力してください。"
+
+msgid "Enter the speed factor."
+msgstr "速度の倍率を入力してください。"
+
 msgid "Enter the size of the output files."
 msgstr "出力ファイルのサイズを入力してください。"
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF：透かし"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "動画：アスペクト比"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "動画：音声トラック"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "動画：反転・回転"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "動画：フレームレート"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "動画：サイズ変更"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "動画：速度"
+msgid "Video: Tools"
+msgstr "動画：ツール"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "SHA512ファイルを検証"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "動画：アスペクト比を1:1に"
+msgid "Video: Change aspect ratio"
+msgstr "動画：アスペクト比を変更"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "動画：アスペクト比を4:3に"
+msgid "Video: Change frame rate"
+msgstr "動画：フレームレートを変更"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "動画：アスペクト比を16:9に"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "動画：アスペクト比を16:10に"
+msgid "Video: Change speed"
+msgstr "動画：速度を変更"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "動画：WebMに変換 (コピー)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "動画：フレームをエクスポート (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "動画：フレームをエクスポート (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "動画：フレームをエクスポート (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "動画：GIFにエクスポート (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "動画：GIFにエクスポート (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "動画：GIFにエクスポート (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "動画：GIFにエクスポート"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "動画：反転 (水平)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "動画：反転 (垂直)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "動画：フレームレートを30 FPSに"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "動画：フレームレートを60 FPSに"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "動画：回転 (180度)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "動画：回転 (270度)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "動画：速度を0.5倍に"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "動画：速度を1.5倍に"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "動画：速度を2.0倍に"
 
 #: install.sh
 msgid "Check for basic dependencies"

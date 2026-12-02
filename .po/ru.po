@@ -254,6 +254,15 @@ msgstr "Введите размер."
 msgid "Enter the resolution in DPI."
 msgstr "Введите разрешение в DPI."
 
+msgid "Enter the aspect ratio."
+msgstr "Введите соотношение сторон."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Введите частоту кадров (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "Введите коэффициент скорости."
+
 msgid "Enter the size of the output files."
 msgstr "Введите размер выходных файлов."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: водяной знак"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Видео: соотношение сторон"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Видео: аудиодорожка"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Видео: отразить, повернуть"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Видео: частота кадров"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Видео: изменить размер"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Видео: скорость"
+msgid "Video: Tools"
+msgstr "Видео: инструменты"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "Проверить файл SHA512"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Видео: соотношение 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "Видео: изменить соотношение сторон"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Видео: соотношение 4:3"
+msgid "Video: Change frame rate"
+msgstr "Видео: изменить частоту кадров"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Видео: соотношение 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Видео: соотношение 16:10"
+msgid "Video: Change speed"
+msgstr "Видео: изменить скорость"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Видео: конвертировать в WebM (копирование)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Видео: экспортировать кадры (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Видео: экспортировать кадры (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Видео: экспортировать кадры (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Видео: экспортировать в GIF (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Видео: экспортировать в GIF (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Видео: экспортировать в GIF (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "Видео: экспортировать в GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Видео: отразить (горизонтально)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Видео: отразить (вертикально)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Видео: частота кадров 30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Видео: частота кадров 60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Видео: повернуть (180°)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Видео: повернуть (270°)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Видео: скорость 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Видео: скорость 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Видео: скорость 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"

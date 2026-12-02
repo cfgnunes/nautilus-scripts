@@ -254,6 +254,15 @@ msgstr "Ange målstorleken."
 msgid "Enter the resolution in DPI."
 msgstr "Ange upplösningen i DPI."
 
+msgid "Enter the aspect ratio."
+msgstr "Ange bildformatet."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Ange bildfrekvensen (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "Ange hastighetsfaktorn."
+
 msgid "Enter the size of the output files."
 msgstr "Ange storleken på utdatafilerna."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: vattenstämpel"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Video: bildformat"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Video: ljudspår"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Video: vänd, rotera"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Video: bildfrekvens"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Video: ändra storlek"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Video: hastighet"
+msgid "Video: Tools"
+msgstr "Video: verktyg"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "Verifiera fil SHA512"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Video: bildformat 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "Video: ändra bildformat"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Video: bildformat 4:3"
+msgid "Video: Change frame rate"
+msgstr "Video: ändra bildfrekvens"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Video: bildformat 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Video: bildformat 16:10"
+msgid "Video: Change speed"
+msgstr "Video: ändra hastighet"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Video: konvertera till WebM (kopia)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Video: exportera bildrutor (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Video: exportera bildrutor (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Video: exportera bildrutor (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Video: exportera till GIF (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Video: exportera till GIF (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Video: exportera till GIF (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "Video: exportera till GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Video: vänd (horisontellt)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Video: vänd (vertikalt)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Video: bildfrekvens 30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Video: bildfrekvens 60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Video: rotera (180°)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Video: rotera (270°)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Video: hastighet 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Video: hastighet 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Video: hastighet 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"

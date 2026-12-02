@@ -254,6 +254,15 @@ msgstr "Voer de grootte in."
 msgid "Enter the resolution in DPI."
 msgstr "Voer de resolutie in DPI in."
 
+msgid "Enter the aspect ratio."
+msgstr "Voer de beeldverhouding in."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Voer de framesnelheid (FPS) in."
+
+msgid "Enter the speed factor."
+msgstr "Voer de snelheidsfactor in."
+
 msgid "Enter the size of the output files."
 msgstr "Voer de grootte van de uitvoerbestanden in."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: watermerk"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Video: beeldverhouding"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Video: audiospoor"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Video: spiegelen, draaien"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Video: framesnelheid"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Video: grootte aanpassen"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Video: snelheid"
+msgid "Video: Tools"
+msgstr "Video: hulpmiddelen"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "SHA512-bestand verifiëren"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Video: 1:1-beeldverhouding"
+msgid "Video: Change aspect ratio"
+msgstr "Video: beeldverhouding wijzigen"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Video: 4:3-beeldverhouding"
+msgid "Video: Change frame rate"
+msgstr "Video: framesnelheid wijzigen"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Video: 16:9-beeldverhouding"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Video: 16:10-beeldverhouding"
+msgid "Video: Change speed"
+msgstr "Video: snelheid wijzigen"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Video: converteren naar WebM (kopiëren)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Video: frames exporteren (1 fps)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Video: frames exporteren (5 fps)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Video: frames exporteren (10 fps)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Video: exporteren naar gif (1 fps)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Video: exporteren naar gif (5 fps)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Video: exporteren naar gif (10 fps)"
+msgid "Video: Export to GIF"
+msgstr "Video: exporteren naar gif"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Video: spiegelen (horizontaal)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Video: spiegelen (verticaal)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Video: framesnelheid instellen op 30 fps"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Video: framesnelheid instellen op 60 fps"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Video: draaien (180 grd.)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Video: draaien (270 grd.)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Video: snelheid instellen op 0,5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Video: snelheid instellen op 1,5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Video: snelheid instellen op 2,0"
 
 #: install.sh
 msgid "Check for basic dependencies"

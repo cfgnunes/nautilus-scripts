@@ -254,6 +254,15 @@ msgstr "请输入尺寸。"
 msgid "Enter the resolution in DPI."
 msgstr "请输入分辨率（DPI）。"
 
+msgid "Enter the aspect ratio."
+msgstr "请输入宽高比。"
+
+msgid "Enter the frame rate (FPS)."
+msgstr "请输入帧率（FPS）。"
+
+msgid "Enter the speed factor."
+msgstr "请输入速度倍数。"
+
 msgid "Enter the size of the output files."
 msgstr "请输入输出文件的大小。"
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF：水印"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "视频：宽高比"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "视频：音轨"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "视频：翻转、旋转"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "视频：帧率"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "视频：调整大小"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "视频：速度"
+msgid "Video: Tools"
+msgstr "视频：工具"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "验证 SHA512 文件"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "视频：画面比例设为1:1"
+msgid "Video: Change aspect ratio"
+msgstr "视频：更改宽高比"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "视频：画面比例设为4:3"
+msgid "Video: Change frame rate"
+msgstr "视频：更改帧率"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "视频：画面比例设为16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "视频：画面比例设为16:10"
+msgid "Video: Change speed"
+msgstr "视频：更改速度"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "视频：转换为WebM（复制）"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "视频：导出帧（1 FPS）"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "视频：导出帧（5 FPS）"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "视频：导出帧（10 FPS）"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "视频：导出为GIF（1 FPS）"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "视频：导出为GIF（5 FPS）"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "视频：导出为GIF（10 FPS）"
+msgid "Video: Export to GIF"
+msgstr "视频：导出为GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "视频：水平翻转"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "视频：垂直翻转"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "视频：帧率设为 30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "视频：帧率设为 60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "视频：旋转（180度）"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "视频：旋转（270度）"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "视频：速度调整为 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "视频：速度调整为 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "视频：速度调整为 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"

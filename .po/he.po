@@ -254,6 +254,15 @@ msgstr "נא למלא את הגודל."
 msgid "Enter the resolution in DPI."
 msgstr "הזינו את הרזולוציה ב-DPI."
 
+msgid "Enter the aspect ratio."
+msgstr "הזינו את יחס התצוגה."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "הזינו את קצב התמוניות (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "הזינו את מקדם המהירות."
+
 msgid "Enter the size of the output files."
 msgstr "נא למלא את גודל קובצי הפלט."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "קובץ PDF: סימן מים"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "וידאו: יחס תצוגה"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "וידאו: רצועת שמע"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "וידאו: היפוך, סיבוב"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "וידאו: קצב תמוניות (FPS)"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "וידאו: שינוי גודל"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "וידאו: מהירות"
+msgid "Video: Tools"
+msgstr "וידאו: כלים"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "אימות קובץ SHA512"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "וידאו: שינוי ליחס תצוגה 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "וידאו: שינוי יחס תצוגה"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "וידאו: שינוי ליחס תצוגה 4:3"
+msgid "Video: Change frame rate"
+msgstr "וידאו: שינוי קצב התמוניות"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "וידאו: שינוי ליחס תצוגה 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "וידאו: שינוי ליחס תצוגה 16:10"
+msgid "Video: Change speed"
+msgstr "וידאו: שינוי מהירות"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "וידאו: המרה לקובץ WebM (עותק)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "וידאו: ייצוא תמוניות (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "וידאו: ייצוא תמוניות (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "וידאו: ייצוא תמוניות (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "וידאו: ייצוא כקובץ GIF (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "וידאו: ייצוא כקובץ GIF (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "וידאו: ייצוא כקובץ GIF (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "וידאו: ייצוא כקובץ GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "וידאו: היפוך (אופקי)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "וידאו: היפוך (אנכי)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "וידאו: שינוי קצב התמוניות ל־30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "וידאו: שינוי קצב התמוניות ל־60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "וידאו: סיבוב (180 מעלות)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "וידאו: סיבוב (270 מעלות)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "וידאו: שינוי למהירות 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "וידאו: שינוי למהירות 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "וידאו: שינוי למהירות 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"

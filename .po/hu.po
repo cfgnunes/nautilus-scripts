@@ -254,6 +254,15 @@ msgstr "Adja meg a célméretet."
 msgid "Enter the resolution in DPI."
 msgstr "Adja meg a felbontást DPI-ben."
 
+msgid "Enter the aspect ratio."
+msgstr "Adja meg a képarányt."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Adja meg a képkockasebességet (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "Adja meg a sebességi tényezőt."
+
 msgid "Enter the size of the output files."
 msgstr "Adja meg a kimeneti fájlok méretét."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: vízjel"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Videó: képarány"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Videó: hangsáv"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Videó: tükrözés, forgatás"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Videó: képkockasebesség"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Videó: átméretezés"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Videó: sebesség"
+msgid "Video: Tools"
+msgstr "Videó: eszközök"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "Fájl ellenőrzése SHA512"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Videó: képarány 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "Videó: képarány módosítása"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Videó: képarány 4:3"
+msgid "Video: Change frame rate"
+msgstr "Videó: képkockasebesség módosítása"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Videó: képarány 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Videó: képarány 16:10"
+msgid "Video: Change speed"
+msgstr "Videó: sebesség módosítása"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Videó: konvertálás WebM formátumra (másolat)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Videó: képkockák exportálása (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Videó: képkockák exportálása (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Videó: képkockák exportálása (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Videó: exportálás GIF-be (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Videó: exportálás GIF-be (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Videó: exportálás GIF-be (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "Videó: exportálás GIF-be"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Videó: tükrözés (vízszintes)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Videó: tükrözés (függőleges)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Videó: képkockasebesség 30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Videó: képkockasebesség 60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Videó: forgatás (180°)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Videó: forgatás (270°)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Videó: sebesség 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Videó: sebesség 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Videó: sebesség 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"

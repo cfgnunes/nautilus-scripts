@@ -253,6 +253,15 @@ msgstr ""
 msgid "Enter the resolution in DPI."
 msgstr ""
 
+msgid "Enter the aspect ratio."
+msgstr ""
+
+msgid "Enter the frame rate (FPS)."
+msgstr ""
+
+msgid "Enter the speed factor."
+msgstr ""
+
 msgid "Enter the size of the output files."
 msgstr ""
 
@@ -653,10 +662,6 @@ msgid "PDF: Watermark"
 msgstr ""
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr ""
-
-#: Menu
 msgid "Video: Audio track"
 msgstr ""
 
@@ -673,15 +678,11 @@ msgid "Video: Flip, Rotate"
 msgstr ""
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr ""
-
-#: Menu
 msgid "Video: Resize"
 msgstr ""
 
 #: Menu
-msgid "Video: Speed"
+msgid "Video: Tools"
 msgstr ""
 
 #: Menu
@@ -1685,19 +1686,15 @@ msgid "Verify SHA512 file"
 msgstr ""
 
 #: Menu
-msgid "Video: Aspect to 1:1"
+msgid "Video: Change aspect ratio"
 msgstr ""
 
 #: Menu
-msgid "Video: Aspect to 4:3"
+msgid "Video: Change frame rate"
 msgstr ""
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr ""
-
-#: Menu
-msgid "Video: Aspect to 16:10"
+msgid "Video: Change speed"
 msgstr ""
 
 #: Menu
@@ -1725,27 +1722,7 @@ msgid "Video: Convert to WebM (copy)"
 msgstr ""
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr ""
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr ""
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr ""
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr ""
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr ""
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
+msgid "Video: Export to GIF"
 msgstr ""
 
 #: Menu
@@ -1758,14 +1735,6 @@ msgstr ""
 
 #: Menu
 msgid "Video: Flip (vertical)"
-msgstr ""
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr ""
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
 msgstr ""
 
 #: Menu
@@ -1798,18 +1767,6 @@ msgstr ""
 
 #: Menu
 msgid "Video: Rotate (270 deg)"
-msgstr ""
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr ""
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr ""
-
-#: Menu
-msgid "Video: Speed to 2.0"
 msgstr ""
 
 #: install.sh

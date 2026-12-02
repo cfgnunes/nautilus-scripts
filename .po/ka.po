@@ -254,6 +254,15 @@ msgstr "შეიყვანეთ სამიზნე ზომა."
 msgid "Enter the resolution in DPI."
 msgstr "შეიყვანეთ გარჩევადობა DPI-ში."
 
+msgid "Enter the aspect ratio."
+msgstr "შეიყვანეთ გვერდების ფარდობა."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "შეიყვანეთ კადრების სიხშირე (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "შეიყვანეთ სიჩქარის კოეფიციენტი."
+
 msgid "Enter the size of the output files."
 msgstr "შეიყვანეთ გამომავალი ფაილების ზომა."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: ჭვირნიშანი"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "ვიდეო: გვერდების ფარდობა"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "ვიდეო: აუდიობილიკი"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "ვიდეო: გადაბრუნება, მობრუნება"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "ვიდეო: კადრების სიხშირე"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "ვიდეო: ზომის შეცვლა"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "ვიდეო: სიჩქარე"
+msgid "Video: Tools"
+msgstr "ვიდეო: ხელსაწყოები"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "SHA512 ფაილის გადამოწმება"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "ვიდეო: ფარდობა 1:1-ში"
+msgid "Video: Change aspect ratio"
+msgstr "ვიდეო: გვერდების ფარდობის შეცვლა"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "ვიდეო: ფარდობა 4:3-ში"
+msgid "Video: Change frame rate"
+msgstr "ვიდეო: კადრების სიხშირის შეცვლა"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "ვიდეო: ფარდობა 16:9-ში"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "ვიდეო: ფარდობა 16:10-ში"
+msgid "Video: Change speed"
+msgstr "ვიდეო: სიჩქარის შეცვლა"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "ვიდეო: გადაყვანა WebM-ში (კოპირება)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "ვიდეო: კადრების გატანა (1 კადრ/წმ)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "ვიდეო: კადრების გატანა (5 კადრ/წმ)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "ვიდეო: კადრების გატანა (10 კადრ/წმ)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "ვიდეო: GIF-ში გატანა (1 კადრ/წმ)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "ვიდეო: GIF-ში გატანა (5 კადრ/წმ)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "ვიდეო: GIF-ში გატანა (10 კადრ/წმ)"
+msgid "Video: Export to GIF"
+msgstr "ვიდეო: GIF-ში გატანა"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "ვიდეო: გადაბრუნება (ჰორიზო�
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "ვიდეო: გადაბრუნება (ვერტიკალურად)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "ვიდეო: კადრების სიხშირე 30 კადრ/წმ-ზე"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "ვიდეო: კადრების სიხშირე 60 კადრ/წმ-ზე"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "ვიდეო: მობრუნება (180 გრად)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "ვიდეო: მობრუნება (270 გრად)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "ვიდეო: სიჩქარე 0.5-ზე"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "ვიდეო: სიჩქარე 1.5-ზე"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "ვიდეო: სიჩქარე 2.0-ზე"
 
 #: install.sh
 msgid "Check for basic dependencies"

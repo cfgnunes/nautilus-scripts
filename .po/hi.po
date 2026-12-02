@@ -254,6 +254,15 @@ msgstr "आकार दर्ज करें।"
 msgid "Enter the resolution in DPI."
 msgstr "DPI में रेज़ोल्यूशन दर्ज करें।"
 
+msgid "Enter the aspect ratio."
+msgstr "पहलू अनुपात दर्ज करें।"
+
+msgid "Enter the frame rate (FPS)."
+msgstr "फ़्रेम दर (FPS) दर्ज करें।"
+
+msgid "Enter the speed factor."
+msgstr "गति का गुणक दर्ज करें।"
+
 msgid "Enter the size of the output files."
 msgstr "आउटपुट फ़ाइलों का आकार दर्ज करें।"
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: वॉटरमार्क"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "वीडियो: पहलू अनुपात"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "वीडियो: ऑडियो ट्रैक"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "वीडियो: पलटें, घुमाएँ"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "वीडियो: फ़्रेम दर"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "वीडियो: आकार बदलें"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "वीडियो: गति"
+msgid "Video: Tools"
+msgstr "वीडियो: उपकरण"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "SHA512 फ़ाइल सत्यापित करें"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "वीडियो: पहलू 1:1 करें"
+msgid "Video: Change aspect ratio"
+msgstr "वीडियो: पहलू अनुपात बदलें"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "वीडियो: पहलू 4:3 करें"
+msgid "Video: Change frame rate"
+msgstr "वीडियो: फ़्रेम दर बदलें"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "वीडियो: पहलू 16:9 करें"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "वीडियो: पहलू 16:10 करें"
+msgid "Video: Change speed"
+msgstr "वीडियो: गति बदलें"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "वीडियो: WebM में कन्वर्ट करें (कॉपी)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "वीडियो: फ़्रेम निर्यात करें (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "वीडियो: फ़्रेम निर्यात करें (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "वीडियो: फ़्रेम निर्यात करें (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "वीडियो: GIF में निर्यात करें (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "वीडियो: GIF में निर्यात करें (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "वीडियो: GIF में निर्यात करें (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "वीडियो: GIF में निर्यात करें"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "वीडियो: पलटें (क्षैतिज)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "वीडियो: पलटें (ऊर्ध्वाधर)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "वीडियो: फ़्रेम दर 30 FPS करें"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "वीडियो: फ़्रेम दर 60 FPS करें"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "वीडियो: घुमाएँ (180 डिग्री)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "वीडियो: घुमाएँ (270 डिग्री)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "वीडियो: गति 0.5 करें"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "वीडियो: गति 1.5 करें"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "वीडियो: गति 2.0 करें"
 
 #: install.sh
 msgid "Check for basic dependencies"

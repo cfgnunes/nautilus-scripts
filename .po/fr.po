@@ -254,6 +254,15 @@ msgstr "Entrez la taille."
 msgid "Enter the resolution in DPI."
 msgstr "Entrez la résolution en DPI."
 
+msgid "Enter the aspect ratio."
+msgstr "Entrez le ratio d'aspect."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Entrez la fréquence d'images (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "Entrez le facteur de vitesse."
+
 msgid "Enter the size of the output files."
 msgstr "Entrez la taille des fichiers de sortie."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: Filigrane"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Vidéo: Ratio d'aspect"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Vidéo: Piste audio"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Vidéo: Retourner, Pivoter"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Vidéo: Fréquence d'images"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Vidéo: Redimensionner"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Vidéo: Vitesse"
+msgid "Video: Tools"
+msgstr "Vidéo: Outils"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "Vérifier le fichier SHA512"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Vidéo: Ratio à 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "Vidéo: Changer le ratio d'aspect"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Vidéo: Ratio à 4:3"
+msgid "Video: Change frame rate"
+msgstr "Vidéo: Changer la fréquence d'images"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Vidéo: Ratio à 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Vidéo: Ratio à 16:10"
+msgid "Video: Change speed"
+msgstr "Vidéo: Changer la vitesse"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Vidéo: Convertir en WebM (copie)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Vidéo: Exporter des images (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Vidéo: Exporter des images (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Vidéo: Exporter des images (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Vidéo: Exporter en GIF (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Vidéo: Exporter en GIF (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Vidéo: Exporter en GIF (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "Vidéo: Exporter en GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Vidéo: Retourner (horizontal)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Vidéo: Retourner (vertical)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Vidéo: Fréquence d'images à 30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Vidéo: Fréquence d'images à 60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Vidéo: Pivoter (180 °)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Vidéo: Pivoter (270 °)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Vidéo: Vitesse à 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Vidéo: Vitesse à 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Vidéo: Vitesse à 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"

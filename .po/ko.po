@@ -254,6 +254,15 @@ msgstr "크기를 입력하세요."
 msgid "Enter the resolution in DPI."
 msgstr "해상도를 DPI 단위로 입력하세요."
 
+msgid "Enter the aspect ratio."
+msgstr "화면 비율을 입력하세요."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "프레임률(FPS)을 입력하세요."
+
+msgid "Enter the speed factor."
+msgstr "속도 배율을 입력하세요."
+
 msgid "Enter the size of the output files."
 msgstr "출력 파일의 크기를 입력하세요."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: 워터마크"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "비디오: 화면 비율"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "비디오: 오디오 트랙"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "비디오: 뒤집기, 회전"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "비디오: 프레임률"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "비디오: 크기 조정"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "비디오: 속도"
+msgid "Video: Tools"
+msgstr "비디오: 도구"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "SHA512 파일 확인"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "비디오: 화면 비율 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "비디오: 화면 비율 변경"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "비디오: 화면 비율 4:3"
+msgid "Video: Change frame rate"
+msgstr "비디오: 프레임률 변경"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "비디오: 화면 비율 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "비디오: 화면 비율 16:10"
+msgid "Video: Change speed"
+msgstr "비디오: 속도 변경"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "비디오: WebM로 변환 (복사)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "비디오: 프레임 내보내기 (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "비디오: 프레임 내보내기 (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "비디오: 프레임 내보내기 (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "비디오: GIF로 내보내기 (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "비디오: GIF로 내보내기 (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "비디오: GIF로 내보내기 (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "비디오: GIF로 내보내기"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "비디오: 뒤집기 (가로)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "비디오: 뒤집기 (세로)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "비디오: 프레임률 30 FPS로"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "비디오: 프레임률 60 FPS로"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "비디오: 회전 (180도)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "비디오: 회전 (270도)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "비디오: 속도 0.5배"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "비디오: 속도 1.5배"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "비디오: 속도 2.0배"
 
 #: install.sh
 msgid "Check for basic dependencies"

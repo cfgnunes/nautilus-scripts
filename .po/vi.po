@@ -254,6 +254,15 @@ msgstr "Nhập kích thước."
 msgid "Enter the resolution in DPI."
 msgstr "Nhập độ phân giải theo DPI."
 
+msgid "Enter the aspect ratio."
+msgstr "Nhập tỷ lệ khung hình."
+
+msgid "Enter the frame rate (FPS)."
+msgstr "Nhập tốc độ khung hình (FPS)."
+
+msgid "Enter the speed factor."
+msgstr "Nhập hệ số tốc độ."
+
 msgid "Enter the size of the output files."
 msgstr "Nhập kích thước các tệp đầu ra."
 
@@ -654,10 +663,6 @@ msgid "PDF: Watermark"
 msgstr "PDF: Watermark"
 
 #: Menu
-msgid "Video: Aspect ratio"
-msgstr "Video: Tỷ lệ khung hình"
-
-#: Menu
 msgid "Video: Audio track"
 msgstr "Video: Dòng âm thanh"
 
@@ -674,16 +679,12 @@ msgid "Video: Flip, Rotate"
 msgstr "Video: Lật, Xoay"
 
 #: Menu
-msgid "Video: Frame rate"
-msgstr "Video: Tốc độ khung hình"
-
-#: Menu
 msgid "Video: Resize"
 msgstr "Video: Thay đổi kích thước"
 
 #: Menu
-msgid "Video: Speed"
-msgstr "Video: Tốc độ"
+msgid "Video: Tools"
+msgstr "Video: Công cụ"
 
 #: Menu
 msgid "Audio: Check quality"
@@ -1686,20 +1687,16 @@ msgid "Verify SHA512 file"
 msgstr "Xác minh tệp SHA512"
 
 #: Menu
-msgid "Video: Aspect to 1:1"
-msgstr "Video: Tỷ lệ 1:1"
+msgid "Video: Change aspect ratio"
+msgstr "Video: Thay đổi tỷ lệ khung hình"
 
 #: Menu
-msgid "Video: Aspect to 4:3"
-msgstr "Video: Tỷ lệ 4:3"
+msgid "Video: Change frame rate"
+msgstr "Video: Thay đổi tốc độ khung hình"
 
 #: Menu
-msgid "Video: Aspect to 16:9"
-msgstr "Video: Tỷ lệ 16:9"
-
-#: Menu
-msgid "Video: Aspect to 16:10"
-msgstr "Video: Tỷ lệ 16:10"
+msgid "Video: Change speed"
+msgstr "Video: Thay đổi tốc độ"
 
 #: Menu
 msgid "Video: Convert to MKV"
@@ -1726,28 +1723,8 @@ msgid "Video: Convert to WebM (copy)"
 msgstr "Video: Chuyển sang WebM (copy)"
 
 #: Menu
-msgid "Video: Export frames (1 FPS)"
-msgstr "Video: Xuất khung hình (1 FPS)"
-
-#: Menu
-msgid "Video: Export frames (5 FPS)"
-msgstr "Video: Xuất khung hình (5 FPS)"
-
-#: Menu
-msgid "Video: Export frames (10 FPS)"
-msgstr "Video: Xuất khung hình (10 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (1 FPS)"
-msgstr "Video: Xuất thành GIF (1 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (5 FPS)"
-msgstr "Video: Xuất thành GIF (5 FPS)"
-
-#: Menu
-msgid "Video: Export to GIF (10 FPS)"
-msgstr "Video: Xuất thành GIF (10 FPS)"
+msgid "Video: Export to GIF"
+msgstr "Video: Xuất thành GIF"
 
 #: Menu
 msgid "Video: Extract audio"
@@ -1760,14 +1737,6 @@ msgstr "Video: Lật (ngang)"
 #: Menu
 msgid "Video: Flip (vertical)"
 msgstr "Video: Lật (dọc)"
-
-#: Menu
-msgid "Video: Frame rate to 30 FPS"
-msgstr "Video: Đặt tốc độ khung hình thành 30 FPS"
-
-#: Menu
-msgid "Video: Frame rate to 60 FPS"
-msgstr "Video: Đặt tốc độ khung hình thành 60 FPS"
 
 #: Menu
 msgid "Video: Remove audio"
@@ -1800,18 +1769,6 @@ msgstr "Video: Xoay (180 độ)"
 #: Menu
 msgid "Video: Rotate (270 deg)"
 msgstr "Video: Xoay (270 độ)"
-
-#: Menu
-msgid "Video: Speed to 0.5"
-msgstr "Video: Tốc độ 0.5"
-
-#: Menu
-msgid "Video: Speed to 1.5"
-msgstr "Video: Tốc độ 1.5"
-
-#: Menu
-msgid "Video: Speed to 2.0"
-msgstr "Video: Tốc độ 2.0"
 
 #: install.sh
 msgid "Check for basic dependencies"
