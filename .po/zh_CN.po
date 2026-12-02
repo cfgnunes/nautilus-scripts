@@ -689,8 +689,8 @@ msgid "Video: Resize"
 msgstr "视频：调整大小"
 
 #: Menu
-msgid "Video: Tools"
-msgstr "视频：工具"
+msgid "Video: Speed, Frame rate"
+msgstr "视频：速度、帧率"
 
 #: Menu
 msgid "Audio: Check quality"

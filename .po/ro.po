@@ -689,8 +689,8 @@ msgid "Video: Resize"
 msgstr "Video: redimensionare"
 
 #: Menu
-msgid "Video: Tools"
-msgstr "Video: instrumente"
+msgid "Video: Speed, Frame rate"
+msgstr "Video: viteză, frecvență cadre"
 
 #: Menu
 msgid "Audio: Check quality"

@@ -689,8 +689,8 @@ msgid "Video: Resize"
 msgstr "비디오: 크기 조정"
 
 #: Menu
-msgid "Video: Tools"
-msgstr "비디오: 도구"
+msgid "Video: Speed, Frame rate"
+msgstr "비디오: 속도, 프레임률"
 
 #: Menu
 msgid "Audio: Check quality"
