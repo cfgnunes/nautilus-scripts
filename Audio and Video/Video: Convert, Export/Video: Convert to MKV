@@ -32,14 +32,24 @@ _main_task() {
         "par_extension_opt=replace; par_extension=mkv")
 
     # Run the main process.
-    std_output=$(_run_in_sandbox "$output_dir" "false" \
-        ffmpeg -hide_banner -y \
-        -i "$input_file" \
-        -map 0:v? \
-        -map 0:a? \
-        -map 0:s? \
-        -- "$output_file" 2>&1)
-    _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
+    # Try to avoid re-encoding by copying the streams first,
+    # and re-encode only if the container does not accept them.
+    local copy_opts=""
+    local -i status=1
+    for copy_opts in "-c copy" ""; do
+        # shellcheck disable=SC2086
+        std_output=$(_run_in_sandbox "$output_dir" "false" \
+            ffmpeg -hide_banner -y \
+            -i "$input_file" \
+            -map 0:v? \
+            -map 0:a? \
+            -map 0:s? \
+            $copy_opts \
+            -- "$output_file" 2>&1)
+        status=$?
+        [[ "$status" -eq 0 ]] && break
+    done
+    _check_output "$status" "$std_output" "$input_file" "$output_file" || return 1
 }
 
 _main "$@"

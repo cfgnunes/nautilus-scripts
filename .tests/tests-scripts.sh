@@ -407,7 +407,6 @@ _main() {
     # SECTION: Video
     # -------------------------------------------------------------------------
 
-    # IGNORED: Audio and Video/Video: Convert, Export/Video: Convert to WebM (copy)
 
     __test_scripts_file "$fixture_mp4" "Test video.mp4" "empty" \
         "Audio and Video/Video: Resize/Video: Change aspect ratio|Test video (aspect 16:9).mp4" \
@@ -416,8 +415,6 @@ _main() {
         "Audio and Video/Video: Convert, Export/Video: Convert to MKV|Test video.mkv" \
         "Audio and Video/Video: Convert, Export/Video: Convert to MP4|Test video (2).mp4" \
         "Audio and Video/Video: Convert, Export/Video: Convert to WebM|Test video.webm" \
-        "Audio and Video/Video: Convert, Export/Video: Convert to MKV (copy)|Test video.mkv" \
-        "Audio and Video/Video: Convert, Export/Video: Convert to MP4 (copy)|Test video (2).mp4" \
         "Audio and Video/Video: Convert, Export/Video: Export to GIF|Test video (5 FPS).gif" \
         "Audio and Video/Video: Convert, Export/Video: Export frames|Output/Test video.mp4_frame_00001.png" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (horizontal)|Test video (flipped-h).mp4" \
