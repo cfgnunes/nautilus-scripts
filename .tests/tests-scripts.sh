@@ -350,26 +350,26 @@ _main() {
         "$fixture_mp3::Test audio.mp3" \
         "$fixture_mp3::Test audio 2.mp3"
     __test_script \
-        "Audio and Video/Audio and Video: Tools/Media: Concatenate files" \
+        "Audio and Video/Audio: Mix/Audio: Concatenate files" \
         "empty" "Concatenated media.mp3" \
         "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
 
     __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
-        "Audio and Video/Audio and Video: Tools/Media: List basic metadata"
+        "Audio and Video/Media: Metadata/Media: List duration, artist and title"
 
     __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
-        "Audio and Video/Audio and Video: Tools/Media: Remove metadata|Test audio (no metadata).mp3"
+        "Audio and Video/Media: Metadata/Media: Remove metadata|Test audio (no metadata).mp3"
 
     __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
-        "Audio and Video/Audio and Video: Tools/Media: Show information"
+        "Audio and Video/Media: Metadata/Media: Show information"
 
     __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
-        "Audio and Video/Audio: Channels/Audio: Mix channels to mono|Test audio (mono).mp3"
+        "Audio and Video/Audio: Mix/Audio: Mix channels to mono|Test audio (mono).mp3"
 
     __test_begin \
         "$fixture_mp3::Test audio.mp3" \
         "$fixture_mp3::Test audio 2.mp3"
-    __test_script "Audio and Video/Audio: Channels/Audio: Mix two files" \
+    __test_script "Audio and Video/Audio: Mix/Audio: Mix two files" \
         "empty" "Mixed audio.wav" \
         "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
 
@@ -503,6 +503,8 @@ _main() {
 
     # IGNORED: Directories and Files/Compare items
 
+    # IGNORED: Directories and Files/Open item location
+
     __test_begin
     echo "one" >"$temp_dir/file1.txt"
     echo "two" >"$temp_dir/file2.txt"
@@ -607,8 +609,8 @@ _main() {
         "$temp_dir/Test permissions/Sub dir/.ssh/nested/Nested file.txt" "600"
 
     for dir_script in \
-        "Directories and Files/Show embedded metadata" \
-        "Directories and Files/Show file information"; do
+        "Image/Image: Metadata/Image: Show EXIF metadata" \
+        "Directories and Files/Show type information"; do
         __test_begin
         __generate_fixture_text "$temp_dir/Test file.txt"
         __test_script "$dir_script" "text" "" "$temp_dir"
@@ -772,7 +774,7 @@ _main() {
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
         "Image/Image: Color/Image: Desaturate|Test image (desaturated).png" \
-        "Image/Image: Color/Image: Generate multiple hues|Output/Test image (2).png"
+        "Image/Image: Color/Image: Generate hue variations|Output/Test image (2).png"
 
     __test_begin \
         "$fixture_png::Test image.png" \
@@ -854,8 +856,8 @@ _main() {
         "Image/Image: Optimize, Reduce/Image: Reduce (JPG, 1000kB max)|Test image (reduced).jpg" \
         "Image/Image: Optimize, Reduce/Image: Reduce (JPG, 500kB max)|Test image (reduced).jpg"
 
-    # IGNORED: Image/Image: Similarity/Image: Find similar
-    # IGNORED: Image/Image: Similarity/Image: Show similar
+    # IGNORED: Image/Image: Similarity/Image: Find similar (list)
+    # IGNORED: Image/Image: Similarity/Image: Find similar (open viewer)
 
     # IGNORED: Image/Image: SVG files/SVG: Convert to PDF
 
@@ -952,31 +954,30 @@ _main() {
     __test_script "Links/List symbolic links" "text" "" "$temp_dir"
 
     # -------------------------------------------------------------------------
-    # SECTION: Network and Internet
+    # SECTION: Git and Internet
     # -------------------------------------------------------------------------
 
-    # IGNORED: Network and Internet/Git: Clone URLs
-    # IGNORED: Network and Internet/Git: Open repository website
-    # IGNORED: Network and Internet/Update scripts
-    # IGNORED: Network and Internet/URL: Download file
+    # IGNORED: Git and Internet/Git: Clone URLs
+    # IGNORED: Git and Internet/Git: Open repository website
+    # IGNORED: Git and Internet/URL: Download file
 
     __test_begin
     git clone --quiet "https://github.com/cfgnunes/nautilus-scripts.git" \
         "$temp_dir/nautilus-scripts"
     rm -- "$temp_dir/nautilus-scripts/README.md"
-    __test_script "Network and Internet/Git: Reset and pull" "empty" \
+    __test_script "Git and Internet/Git: Reset and pull" "empty" \
         "nautilus-scripts/README.md" "$temp_dir/nautilus-scripts"
 
     __test_begin
     echo "https://github.com/cfgnunes/nautilus-scripts.git" \
         >"$temp_dir/Test internet.txt"
-    __test_script "Network and Internet/URL: Check HTTP status" "text" "" \
+    __test_script "Git and Internet/URL: Check HTTP status" "text" "" \
         "$temp_dir/Test internet.txt"
 
     __test_begin
     echo "https://www.rfc-editor.org/rfc/rfc2616.txt" \
         >"$temp_dir/Test internet.txt"
-    __test_script "Network and Internet/URL: Show HTTP headers" "text" "" \
+    __test_script "Git and Internet/URL: Show HTTP headers" "text" "" \
         "$temp_dir/Test internet.txt"
 
     # -------------------------------------------------------------------------
@@ -985,7 +986,6 @@ _main() {
 
     # IGNORED: Open with/Code editor
     # IGNORED: Open with/Disk usage analyzer
-    # IGNORED: Open with/Open item location
     # IGNORED: Open with/Terminal
     # IGNORED: Open with/Terminal (synced panes)
 
@@ -1096,12 +1096,13 @@ _main() {
     __check_path_missing "$temp_dir/Test Rename"
 
     # -------------------------------------------------------------------------
-    # SECTION: Security and Backup
+    # SECTION: Maintenance
     # -------------------------------------------------------------------------
 
-    # IGNORED: Security and Backup/Create backup (via Rsync)
-    # IGNORED: Security and Backup/Scan for malware (via ClamAV)
-    # IGNORED: Security and Backup/Scan for malware (via Lenspect)
+    # IGNORED: Maintenance/Update scripts
+    # IGNORED: Maintenance/Create backup (via Rsync)
+    # IGNORED: Maintenance/Scan for malware (via ClamAV)
+    # IGNORED: Maintenance/Scan for malware (via Lenspect)
 
     printf "\nFinished! "
     printf "Results: %s tests, %s failed.\n" "$_TOTAL_TESTS" "$_TOTAL_FAILED"
