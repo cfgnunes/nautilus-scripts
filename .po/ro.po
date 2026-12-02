@@ -167,9 +167,6 @@ msgstr "Trebuie să selectați cel mult"
 msgid "Could not find the output directory!"
 msgstr "Nu s-a găsit directorul de ieșire!"
 
-msgid "Accessed recently"
-msgstr "Accesate recent"
-
 msgid "File"
 msgstr "Fișier"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Pagină"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Accesate recent"
+
+#: Menu
 msgid "Archive"
 msgstr "Arhivă"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Criptare"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git și internet"
+
+#: Menu
 msgid "Image"
 msgstr "Imagine"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Legături"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Rețea și internet"
+msgid "Maintenance"
+msgstr "Întreținere"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Redenumire fișiere"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Securitate și backup"
+msgid "Media: Metadata"
+msgstr "Media: metadate"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Audio și video: instrumente"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Audio: canale"
+msgid "Audio: Mix"
+msgstr "Audio: mixare"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Imagine: conversie în PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Imagine: găsire similare"
+msgid "Image: Find similar (list)"
+msgstr "Imagine: găsire similare (listă)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Imagine: oglindire (vertical)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Imagine: generare mai multe nuanțe"
+msgid "Image: Generate hue variations"
+msgstr "Imagine: generare variații de nuanță"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Imagine: rotire (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Imagine: afișare similare"
+msgid "Image: Find similar (open viewer)"
+msgstr "Imagine: găsire similare (deschide vizualizatorul)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Listare legături simbolice"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: concatenare fișiere"
+msgid "Audio: Concatenate files"
+msgstr "Audio: concatenare fișiere"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: eliminare metadate"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: listare metadate de bază"
+msgid "Media: List duration, artist and title"
+msgstr "Media: Listează durata, artistul și titlul"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Scanare malware (prin Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Afișare informații fișier"
+msgid "Show type information"
+msgstr "Afișează informații despre tip"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Afișare metadate încorporate"
+msgid "Image: Show EXIF metadata"
+msgstr "Imagine: afișare metadate EXIF"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

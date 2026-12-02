@@ -167,9 +167,6 @@ msgstr "Bạn chỉ được chọn tối đa"
 msgid "Could not find the output directory!"
 msgstr "Không tìm thấy thư mục đầu ra!"
 
-msgid "Accessed recently"
-msgstr "Truy cập gần đây"
-
 msgid "File"
 msgstr "Tệp"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Trang"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Truy cập gần đây"
+
+#: Menu
 msgid "Archive"
 msgstr "Lưu trữ"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Mã hóa"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git và Internet"
+
+#: Menu
 msgid "Image"
 msgstr "Hình ảnh"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Liên kết"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Mạng và Internet"
+msgid "Maintenance"
+msgstr "Bảo trì"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Đổi tên tệp"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Bảo mật và Sao lưu"
+msgid "Media: Metadata"
+msgstr "Media: Metadata"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Âm thanh và Video: Công cụ"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Âm thanh: Kênh"
+msgid "Audio: Mix"
+msgstr "Âm thanh: Trộn"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Hình ảnh: Chuyển thành PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Hình ảnh: Tìm tương tự"
+msgid "Image: Find similar (list)"
+msgstr "Hình ảnh: Tìm tương tự (danh sách)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Hình ảnh: Lật (dọc)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Hình ảnh: Tạo nhiều sắc thái"
+msgid "Image: Generate hue variations"
+msgstr "Hình ảnh: Tạo các biến thể sắc thái"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Hình ảnh: Xoay (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Hình ảnh: Hiển thị tương tự"
+msgid "Image: Find similar (open viewer)"
+msgstr "Hình ảnh: Tìm tương tự (mở trình xem)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Liệt kê liên kết tượng trưng"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: Nối tệp"
+msgid "Audio: Concatenate files"
+msgstr "Âm thanh: Nối tệp"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: Xóa metadata"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: Liệt kê metadata cơ bản"
+msgid "Media: List duration, artist and title"
+msgstr "Phương tiện: Liệt kê thời lượng, nghệ sĩ và tiêu đề"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Quét phần mềm độc hại (qua Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Hiển thị thông tin tệp"
+msgid "Show type information"
+msgstr "Hiển thị thông tin loại"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Hiển thị metadata nhúng"
+msgid "Image: Show EXIF metadata"
+msgstr "Hình ảnh: Hiển thị metadata EXIF"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

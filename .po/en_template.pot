@@ -166,9 +166,6 @@ msgstr ""
 msgid "Could not find the output directory!"
 msgstr ""
 
-msgid "Accessed recently"
-msgstr ""
-
 msgid "File"
 msgstr ""
 
@@ -485,6 +482,10 @@ msgid "Page"
 msgstr ""
 
 #: Menu
+msgid "Accessed recently"
+msgstr ""
+
+#: Menu
 msgid "Archive"
 msgstr ""
 
@@ -513,6 +514,10 @@ msgid "Encryption"
 msgstr ""
 
 #: Menu
+msgid "Git and Internet"
+msgstr ""
+
+#: Menu
 msgid "Image"
 msgstr ""
 
@@ -521,7 +526,7 @@ msgid "Links"
 msgstr ""
 
 #: Menu
-msgid "Network and Internet"
+msgid "Maintenance"
 msgstr ""
 
 #: Menu
@@ -533,15 +538,11 @@ msgid "Rename files"
 msgstr ""
 
 #: Menu
-msgid "Security and Backup"
+msgid "Media: Metadata"
 msgstr ""
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr ""
-
-#: Menu
-msgid "Audio: Channels"
+msgid "Audio: Mix"
 msgstr ""
 
 #: Menu
@@ -1109,7 +1110,7 @@ msgid "Image: Convert to PDF"
 msgstr ""
 
 #: Menu
-msgid "Image: Find similar"
+msgid "Image: Find similar (list)"
 msgstr ""
 
 #: Menu
@@ -1121,7 +1122,7 @@ msgid "Image: Flip (vertical)"
 msgstr ""
 
 #: Menu
-msgid "Image: Generate multiple hues"
+msgid "Image: Generate hue variations"
 msgstr ""
 
 #: Menu
@@ -1205,7 +1206,7 @@ msgid "Image: Rotate (270°)"
 msgstr ""
 
 #: Menu
-msgid "Image: Show similar"
+msgid "Image: Find similar (open viewer)"
 msgstr ""
 
 #: Menu
@@ -1249,7 +1250,7 @@ msgid "List symbolic links"
 msgstr ""
 
 #: Menu
-msgid "Media: Concatenate files"
+msgid "Audio: Concatenate files"
 msgstr ""
 
 #: Menu
@@ -1257,7 +1258,7 @@ msgid "Media: Remove metadata"
 msgstr ""
 
 #: Menu
-msgid "Media: List basic metadata"
+msgid "Media: List duration, artist and title"
 msgstr ""
 
 #: Menu
@@ -1537,11 +1538,11 @@ msgid "Scan for malware (via Lenspect)"
 msgstr ""
 
 #: Menu
-msgid "Show file information"
+msgid "Show type information"
 msgstr ""
 
 #: Menu
-msgid "Show embedded metadata"
+msgid "Image: Show EXIF metadata"
 msgstr ""
 
 #: Menu

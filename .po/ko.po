@@ -167,9 +167,6 @@ msgstr "최대 선택 가능:"
 msgid "Could not find the output directory!"
 msgstr "출력 디렉토리를 찾을 수 없습니다!"
 
-msgid "Accessed recently"
-msgstr "최근 접근"
-
 msgid "File"
 msgstr "파일"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "페이지"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "최근 접근"
+
+#: Menu
 msgid "Archive"
 msgstr "압축"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "암호화"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git 및 인터넷"
+
+#: Menu
 msgid "Image"
 msgstr "이미지"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "링크"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "네트워크 및 인터넷"
+msgid "Maintenance"
+msgstr "유지 관리"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "파일 이름 변경"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "보안 및 백업"
+msgid "Media: Metadata"
+msgstr "미디어: 메타데이터"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "오디오 및 비디오: 도구"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "오디오: 채널"
+msgid "Audio: Mix"
+msgstr "오디오: 믹스"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "이미지: PDF로 변환"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "이미지: 유사 항목 찾기"
+msgid "Image: Find similar (list)"
+msgstr "이미지: 유사 항목 찾기 (목록)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "이미지: 뒤집기 (세로)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "이미지: 다양한 색조 생성"
+msgid "Image: Generate hue variations"
+msgstr "이미지: 색조 변형 생성"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "이미지: 회전 (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "이미지: 유사 항목 표시"
+msgid "Image: Find similar (open viewer)"
+msgstr "이미지: 유사 항목 찾기 (뷰어 열기)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "심볼릭 링크 나열"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "미디어: 파일 연결"
+msgid "Audio: Concatenate files"
+msgstr "오디오: 파일 연결"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "미디어: 메타데이터 제거"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "미디어: 기본 메타데이터 나열"
+msgid "Media: List duration, artist and title"
+msgstr "미디어: 길이, 아티스트, 제목 나열"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "악성코드 검사 (Lenspect 사용)"
 
 #: Menu
-msgid "Show file information"
-msgstr "파일 정보 표시"
+msgid "Show type information"
+msgstr "유형 정보 표시"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "내장 메타데이터 표시"
+msgid "Image: Show EXIF metadata"
+msgstr "이미지: EXIF 메타데이터 표시"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

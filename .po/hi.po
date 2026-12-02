@@ -167,9 +167,6 @@ msgstr "आपको अधिकतम इतनी तक चुनना ह�
 msgid "Could not find the output directory!"
 msgstr "आउटपुट निर्देशिका नहीं मिली!"
 
-msgid "Accessed recently"
-msgstr "हाल ही में एक्सेस किया गया"
-
 msgid "File"
 msgstr "फ़ाइल"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "पृष्ठ"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "हाल ही में एक्सेस किया गया"
+
+#: Menu
 msgid "Archive"
 msgstr "आर्काइव"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "एन्क्रिप्शन"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git और इंटरनेट"
+
+#: Menu
 msgid "Image"
 msgstr "छवि"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "लिंक"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "नेटवर्क और इंटरनेट"
+msgid "Maintenance"
+msgstr "रखरखाव"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "फ़ाइलों के नाम बदलें"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "सुरक्षा और बैकअप"
+msgid "Media: Metadata"
+msgstr "मीडिया: मेटाडेटा"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "ऑडियो और वीडियो: उपकरण"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "ऑडियो: चैनल"
+msgid "Audio: Mix"
+msgstr "ऑडियो: मिश्रण"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "छवि: PDF में कन्वर्ट करें"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "छवि: समान खोजें"
+msgid "Image: Find similar (list)"
+msgstr "छवि: समान खोजें (सूची)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "छवि: पलटें (ऊर्ध्वाधर)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "छवि: एकाधिक रंगत उत्पन्न करें"
+msgid "Image: Generate hue variations"
+msgstr "छवि: रंगत विविधताएँ उत्पन्न करें"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "छवि: घुमाएँ (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "छवि: समान दिखाएँ"
+msgid "Image: Find similar (open viewer)"
+msgstr "छवि: समान खोजें (व्यूअर खोलें)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "सिंबोलिक लिंक सूचीबद्ध करें"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "मीडिया: फ़ाइलें संयोजित करें"
+msgid "Audio: Concatenate files"
+msgstr "ऑडियो: फ़ाइलें संयोजित करें"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "मीडिया: मेटाडेटा हटाएँ"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "मीडिया: बेसिक मेटाडेटा सूचीबद्ध करें"
+msgid "Media: List duration, artist and title"
+msgstr "मीडिया: अवधि, कलाकार और शीर्षक सूचीबद्ध करें"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "मैलवेयर के लिए स्कैन करें (Lenspect के माध्यम से)"
 
 #: Menu
-msgid "Show file information"
-msgstr "फ़ाइल जानकारी दिखाएँ"
+msgid "Show type information"
+msgstr "प्रकार की जानकारी दिखाएँ"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "एम्बेडेड मेटाडेटा दिखाएँ"
+msgid "Image: Show EXIF metadata"
+msgstr "छवि: EXIF मेटाडेटा दिखाएँ"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

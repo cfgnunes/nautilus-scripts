@@ -167,9 +167,6 @@ msgstr "Kies maximaal"
 msgid "Could not find the output directory!"
 msgstr "De uitvoermap is niet aangetroffen!"
 
-msgid "Accessed recently"
-msgstr "Onlangs bezocht"
-
 msgid "File"
 msgstr "Bestand"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Pagina"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Onlangs bezocht"
+
+#: Menu
 msgid "Archive"
 msgstr "Archief"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Versleuteling"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git en internet"
+
+#: Menu
 msgid "Image"
 msgstr "Afbeelding"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Links"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Netwerk en internet"
+msgid "Maintenance"
+msgstr "Onderhoud"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Bestanden hernoemen"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Beveiliging en back-up"
+msgid "Media: Metadata"
+msgstr "Media: metagegevens"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Audio en video: hulpmiddelen"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Audio: kanalen"
+msgid "Audio: Mix"
+msgstr "Audio: mixen"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Afbeelding: converteren naar pdf"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Afbeelding: vergelijkbare zoeken"
+msgid "Image: Find similar (list)"
+msgstr "Afbeelding: vergelijkbare zoeken (lijst)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Afbeelding: spiegelen (verticaal)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Afbeelding: meerdere kleurverlopen maken"
+msgid "Image: Generate hue variations"
+msgstr "Afbeelding: tintvarianten maken"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Afbeelding: draaien (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Afbeelding: vergelijkbare tonen"
+msgid "Image: Find similar (open viewer)"
+msgstr "Afbeelding: vergelijkbare zoeken (viewer openen)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Snelkoppelingen tonen"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: bestanden samenvoegen"
+msgid "Audio: Concatenate files"
+msgstr "Audio: bestanden samenvoegen"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: metagegevens wissen"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: metagegevens tonen"
+msgid "Media: List duration, artist and title"
+msgstr "Media: Duur, artiest en titel weergeven"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Scannen op malware (met Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Bestandsinformatie tonen"
+msgid "Show type information"
+msgstr "Type-informatie tonen"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Ingesloten metagegevens tonen"
+msgid "Image: Show EXIF metadata"
+msgstr "Afbeelding: EXIF-metagegevens tonen"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

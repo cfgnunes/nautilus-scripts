@@ -167,9 +167,6 @@ msgstr "Musíte vybrat nejvýše"
 msgid "Could not find the output directory!"
 msgstr "Nepodařilo se najít výstupní adresář!"
 
-msgid "Accessed recently"
-msgstr "Naposledy použito"
-
 msgid "File"
 msgstr "Soubor"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Stránka"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Naposledy použito"
+
+#: Menu
 msgid "Archive"
 msgstr "Archiv"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Šifrování"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git a internet"
+
+#: Menu
 msgid "Image"
 msgstr "Obrázek"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Odkazy"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Síť a internet"
+msgid "Maintenance"
+msgstr "Údržba"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Přejmenovat soubory"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Zabezpečení a záloha"
+msgid "Media: Metadata"
+msgstr "Média: metadata"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Zvuk a video: nástroje"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Zvuk: kanály"
+msgid "Audio: Mix"
+msgstr "Zvuk: mix"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Obrázek: převést na PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Obrázek: najít podobné"
+msgid "Image: Find similar (list)"
+msgstr "Obrázek: najít podobné (seznam)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Obrázek: převrátit (svisle)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Obrázek: vytvořit více odstínů"
+msgid "Image: Generate hue variations"
+msgstr "Obrázek: vytvořit varianty odstínů"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Obrázek: otočit (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Obrázek: zobrazit podobné"
+msgid "Image: Find similar (open viewer)"
+msgstr "Obrázek: najít podobné (otevřít prohlížeč)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Vypsat symbolické odkazy"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Média: spojit soubory"
+msgid "Audio: Concatenate files"
+msgstr "Zvuk: spojit soubory"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Média: odstranit metadata"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Média: vypsat základní metadata"
+msgid "Media: List duration, artist and title"
+msgstr "Média: Zobrazit délku, interpreta a název"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Vyhledat malware (přes Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Zobrazit informace o souboru"
+msgid "Show type information"
+msgstr "Zobrazit informace o typu"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Zobrazit vložená metadata"
+msgid "Image: Show EXIF metadata"
+msgstr "Obrázek: zobrazit metadata EXIF"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

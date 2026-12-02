@@ -167,9 +167,6 @@ msgstr "უნდა აირჩიოთ არაუმეტეს"
 msgid "Could not find the output directory!"
 msgstr "გამოტანის საქაღალდის პოვნა შეუძლებელია!"
 
-msgid "Accessed recently"
-msgstr "გახსნეს ახლახან"
-
 msgid "File"
 msgstr "ფაილი"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "გვერდი"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "გახსნეს ახლახან"
+
+#: Menu
 msgid "Archive"
 msgstr "არქივი"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "დაშიფვრა"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git და ინტერნეტი"
+
+#: Menu
 msgid "Image"
 msgstr "გამოსახულება"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "ბმულები"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "ქსელი და ინტერნეტი"
+msgid "Maintenance"
+msgstr "მომსახურება"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "ფაილების სახელის გადარქმევა"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "უსაფრთხოება და სარეზერვო ასლი"
+msgid "Media: Metadata"
+msgstr "მედია: მეტამონაცემები"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "აუდიო და ვიდეო: ხელსაწყოები"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "აუდიო: არხები"
+msgid "Audio: Mix"
+msgstr "აუდიო: შერევა"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "გამოსახულება: PDF-ში გადაყვანა"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "გამოსახულება: მსგავსების პოვნა"
+msgid "Image: Find similar (list)"
+msgstr "გამოსახულება: მსგავსის პოვნა (სია)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "გამოსახულება: გადაბრუნება (ვერტიკალურად)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "გამოსახულება: ერთზე მეტი ტონის გენერაცია"
+msgid "Image: Generate hue variations"
+msgstr "გამოსახულება: ტონის ვარიაციების გენერაცია"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "გამოსახულება: მობრუნება (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "გამოსახულება: მსგავსების ჩვენება"
+msgid "Image: Find similar (open viewer)"
+msgstr "გამოსახულება: მსგავსის პოვნა (დამთვალიერებლის გახსნა)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "სიმბმულების სია"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "მედია: ფაილების შეერთება"
+msgid "Audio: Concatenate files"
+msgstr "აუდიო: ფაილების შეერთება"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "მედია: მეტამონაცემების წაშლა"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "მედია: საბაზისო მეტამონაცემების სია"
+msgid "Media: List duration, artist and title"
+msgstr "მედია: ხანგრძლივობის, შემსრულებლისა და სათაურის ჩვენება"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "მავნე პროგრამების ძებნა (Lenspect-ით)"
 
 #: Menu
-msgid "Show file information"
-msgstr "ფაილის ინფორმაციის ჩვენება"
+msgid "Show type information"
+msgstr "ტიპის ინფორმაციის ჩვენება"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "ჩაშენებული მეტამონაცემების ჩვენება"
+msgid "Image: Show EXIF metadata"
+msgstr "გამოსახულება: EXIF მეტამონაცემების ჩვენება"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

@@ -167,9 +167,6 @@ msgstr "Du måste välja högst"
 msgid "Could not find the output directory!"
 msgstr "Kunde inte hitta utdatakatalogen!"
 
-msgid "Accessed recently"
-msgstr "Användes nyligen"
-
 msgid "File"
 msgstr "Fil"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Sida"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Användes nyligen"
+
+#: Menu
 msgid "Archive"
 msgstr "Arkiv"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Kryptering"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git och internet"
+
+#: Menu
 msgid "Image"
 msgstr "Bild"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Länkar"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Nätverk och internet"
+msgid "Maintenance"
+msgstr "Underhåll"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Byt namn på filer"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Säkerhet och säkerhetskopiering"
+msgid "Media: Metadata"
+msgstr "Media: metadata"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Ljud och video: verktyg"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Ljud: kanaler"
+msgid "Audio: Mix"
+msgstr "Ljud: mixa"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Bild: konvertera till PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Bild: hitta liknande"
+msgid "Image: Find similar (list)"
+msgstr "Bild: hitta liknande (lista)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Bild: vänd (vertikalt)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Bild: generera flera nyanser"
+msgid "Image: Generate hue variations"
+msgstr "Bild: generera nyansvarianter"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Bild: rotera (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Bild: visa liknande"
+msgid "Image: Find similar (open viewer)"
+msgstr "Bild: hitta liknande (öppna bildvisare)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Lista symboliska länkar"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: sammanfoga filer"
+msgid "Audio: Concatenate files"
+msgstr "Ljud: sammanfoga filer"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: ta bort metadata"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: lista grundläggande metadata"
+msgid "Media: List duration, artist and title"
+msgstr "Media: Lista längd, artist och titel"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Sök efter skadlig kod (via Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Visa filinformation"
+msgid "Show type information"
+msgstr "Visa typinformation"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Visa inbäddade metadata"
+msgid "Image: Show EXIF metadata"
+msgstr "Bild: visa EXIF-metadata"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

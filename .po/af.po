@@ -167,9 +167,6 @@ msgstr "Kies hoogstens"
 msgid "Could not find the output directory!"
 msgstr "Kon nie die uitsetgids vind nie!"
 
-msgid "Accessed recently"
-msgstr "Onlangs gebruik"
-
 msgid "File"
 msgstr "Lêer"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Bladsy"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Onlangs gebruik"
+
+#: Menu
 msgid "Archive"
 msgstr "Argief"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Enkripsie"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git en internet"
+
+#: Menu
 msgid "Image"
 msgstr "Beeld"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Skakels"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Netwerk en internet"
+msgid "Maintenance"
+msgstr "Instandhouding"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Hernoem lêers"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Sekuriteit en rugsteun"
+msgid "Media: Metadata"
+msgstr "Media: metagegewens"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Oudio en video: Gereedskap"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Oudio: Kanale"
+msgid "Audio: Mix"
+msgstr "Oudio: Meng"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Beeld: Omskep na PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Beeld: Vind soortgelyke"
+msgid "Image: Find similar (list)"
+msgstr "Beeld: Vind soortgelyke (lys)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Beeld: Keer om (vertikaal)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Beeld: Genereer veelvuldige skakerings"
+msgid "Image: Generate hue variations"
+msgstr "Beeld: Genereer skakeringsvariasies"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Beeld: Roteer (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Beeld: Wys soortgelyke"
+msgid "Image: Find similar (open viewer)"
+msgstr "Beeld: Vind soortgelyke (open kyker)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Lys simboliese skakels"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: Voeg lêers saam"
+msgid "Audio: Concatenate files"
+msgstr "Oudio: Voeg lêers saam"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: Verwyder metagegewens"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: Lys basiese metagegewens"
+msgid "Media: List duration, artist and title"
+msgstr "Media: Lys duur, kunstenaar en titel"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Skandeer vir wanware (deur Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Wys lêerinligting"
+msgid "Show type information"
+msgstr "Wys tipe-inligting"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Wys ingebedde metagegewens"
+msgid "Image: Show EXIF metadata"
+msgstr "Beeld: Wys EXIF-metagegewens"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

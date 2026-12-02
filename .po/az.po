@@ -167,9 +167,6 @@ msgstr "Ən çoxu bu sayda seçməlisiniz"
 msgid "Could not find the output directory!"
 msgstr "Çıxış qovluğu tapılmadı!"
 
-msgid "Accessed recently"
-msgstr "Son açılanlar"
-
 msgid "File"
 msgstr "Fayl"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Səhifə"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Son açılanlar"
+
+#: Menu
 msgid "Archive"
 msgstr "Arxiv"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Şifrələmə"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git və internet"
+
+#: Menu
 msgid "Image"
 msgstr "Şəkil"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Keçidlər"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Şəbəkə və internet"
+msgid "Maintenance"
+msgstr "Texniki xidmət"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Faylların adını dəyiş"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Təhlükəsizlik və ehtiyat nüsxə"
+msgid "Media: Metadata"
+msgstr "Media: metaməlumat"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Audio və video: Alətlər"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Audio: Kanallar"
+msgid "Audio: Mix"
+msgstr "Audio: Qarışdırma"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Şəkil: PDF formatına çevir"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Şəkil: Oxşarlarını tap"
+msgid "Image: Find similar (list)"
+msgstr "Şəkil: Oxşarı tap (siyahı)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Şəkil: Şaquli əks etdir"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Şəkil: Müxtəlif rəng çalarları yarat"
+msgid "Image: Generate hue variations"
+msgstr "Şəkil: Rəng çaları variasiyaları yarat"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Şəkil: Fırlat (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Şəkil: Oxşarlarını göstər"
+msgid "Image: Find similar (open viewer)"
+msgstr "Şəkil: Oxşarı tap (baxıcını aç)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Simvolik keçidləri siyahıla"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: Faylları birləşdir"
+msgid "Audio: Concatenate files"
+msgstr "Audio: Faylları birləşdir"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: Metaməlumatı sil"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: Əsas metaməlumatı siyahıla"
+msgid "Media: List duration, artist and title"
+msgstr "Media: Müddət, ifaçı və başlığı sadala"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Zərərli proqramları skan et (Lenspect ilə)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Fayl məlumatını göstər"
+msgid "Show type information"
+msgstr "Növ məlumatını göstər"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Daxili metaməlumatı göstər"
+msgid "Image: Show EXIF metadata"
+msgstr "Şəkil: EXIF metaməlumatını göstər"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

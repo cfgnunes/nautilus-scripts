@@ -167,9 +167,6 @@ msgstr "En fazla şunu seçmelisiniz"
 msgid "Could not find the output directory!"
 msgstr "Çıktı dizini bulunamadı!"
 
-msgid "Accessed recently"
-msgstr "Son erişilen"
-
 msgid "File"
 msgstr "Dosya"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Sayfa"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Son erişilen"
+
+#: Menu
 msgid "Archive"
 msgstr "Arşiv"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Şifreleme"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git ve İnternet"
+
+#: Menu
 msgid "Image"
 msgstr "Görüntü"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Bağlantılar"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Ağ ve İnternet"
+msgid "Maintenance"
+msgstr "Bakım"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Dosyaları yeniden adlandır"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Güvenlik ve Yedekleme"
+msgid "Media: Metadata"
+msgstr "Ortam: Meta veri"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Ses ve Video: Araçlar"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Ses: Kanallar"
+msgid "Audio: Mix"
+msgstr "Ses: Karıştırma"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Görüntü: PDF'e dönüştür"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Görüntü: Benzerlerini bul"
+msgid "Image: Find similar (list)"
+msgstr "Görüntü: Benzerini bul (liste)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Görüntü: Çevir (dikey)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Görüntü: Birden fazla ton oluştur"
+msgid "Image: Generate hue variations"
+msgstr "Görüntü: Ton varyasyonları oluştur"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Görüntü: Döndür (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Görüntü: Benzerlerini göster"
+msgid "Image: Find similar (open viewer)"
+msgstr "Görüntü: Benzerini bul (görüntüleyiciyi aç)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Sembolik bağlantıları listele"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Ortam: Dosyaları birleştir"
+msgid "Audio: Concatenate files"
+msgstr "Ses: Dosyaları birleştir"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Ortam: Meta verileri kaldır"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Ortam: Temel meta verileri listele"
+msgid "Media: List duration, artist and title"
+msgstr "Medya: Süre, sanatçı ve başlığı listele"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Kötü amaçlı yazılım tara (Lenspect ile)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Dosya bilgilerini göster"
+msgid "Show type information"
+msgstr "Tür bilgisini göster"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Gömülü meta verileri göster"
+msgid "Image: Show EXIF metadata"
+msgstr "Görüntü: EXIF meta verilerini göster"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

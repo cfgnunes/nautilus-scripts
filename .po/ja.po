@@ -167,9 +167,6 @@ msgstr "最大で選択できる数："
 msgid "Could not find the output directory!"
 msgstr "出力ディレクトリが見つかりません！"
 
-msgid "Accessed recently"
-msgstr "最近アクセス"
-
 msgid "File"
 msgstr "ファイル"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "ページ"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "最近アクセス"
+
+#: Menu
 msgid "Archive"
 msgstr "アーカイブ"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "暗号化"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git とインターネット"
+
+#: Menu
 msgid "Image"
 msgstr "画像"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "リンク"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "ネットワークとインターネット"
+msgid "Maintenance"
+msgstr "メンテナンス"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "ファイル名変更"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "セキュリティとバックアップ"
+msgid "Media: Metadata"
+msgstr "メディア：メタデータ"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "音声と動画：ツール"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "音声：チャンネル"
+msgid "Audio: Mix"
+msgstr "音声：ミックス"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "画像：PDFに変換"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "画像：類似を検索"
+msgid "Image: Find similar (list)"
+msgstr "画像：類似を検索 (リスト)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "画像：反転 (垂直)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "画像：複数の色調を生成"
+msgid "Image: Generate hue variations"
+msgstr "画像：色調のバリエーションを生成"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "画像：回転 (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "画像：類似を表示"
+msgid "Image: Find similar (open viewer)"
+msgstr "画像：類似を検索 (ビューアで開く)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "シンボリックリンクを一覧表示"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "メディア：ファイルを連結"
+msgid "Audio: Concatenate files"
+msgstr "音声：ファイルを連結"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "メディア：メタデータを削除"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "メディア：基本のメタデータを一覧表示"
+msgid "Media: List duration, artist and title"
+msgstr "メディア: 長さ、アーティスト、タイトルを一覧表示"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "マルウェアをスキャン (Lenspectを使用)"
 
 #: Menu
-msgid "Show file information"
-msgstr "ファイル情報を表示"
+msgid "Show type information"
+msgstr "タイプ情報を表示"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "埋め込まれたメタデータを表示"
+msgid "Image: Show EXIF metadata"
+msgstr "画像：EXIFメタデータを表示"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

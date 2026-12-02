@@ -167,9 +167,6 @@ msgstr "Możesz wybrać maksymalnie"
 msgid "Could not find the output directory!"
 msgstr "Nie można znaleźć katalogu wyjściowego!"
 
-msgid "Accessed recently"
-msgstr "Ostatnio otwierane"
-
 msgid "File"
 msgstr "Plik"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Strona"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Ostatnio otwierane"
+
+#: Menu
 msgid "Archive"
 msgstr "Archiwum"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Szyfrowanie"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git i internet"
+
+#: Menu
 msgid "Image"
 msgstr "Obraz"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Łącza"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Sieć i internet"
+msgid "Maintenance"
+msgstr "Konserwacja"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Zmień nazwy plików"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Bezpieczeństwo i kopia zapasowa"
+msgid "Media: Metadata"
+msgstr "Media: Metadane"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Audio i wideo: Narzędzia"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Audio: Kanały"
+msgid "Audio: Mix"
+msgstr "Audio: Miksowanie"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Obraz: Konwertuj na PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Obraz: Znajdź podobne"
+msgid "Image: Find similar (list)"
+msgstr "Obraz: Znajdź podobne (lista)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Obraz: Odbij (pionowo)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Obraz: Wygeneruj wiele odcieni"
+msgid "Image: Generate hue variations"
+msgstr "Obraz: Wygeneruj warianty odcieni"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Obraz: Obróć (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Obraz: Pokaż podobne"
+msgid "Image: Find similar (open viewer)"
+msgstr "Obraz: Znajdź podobne (otwórz przeglądarkę)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Wyświetl dowiązania symboliczne"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Media: Połącz pliki"
+msgid "Audio: Concatenate files"
+msgstr "Audio: Połącz pliki"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Media: Usuń metadane"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Media: Pokaż podstawowe metadane"
+msgid "Media: List duration, artist and title"
+msgstr "Media: Wyświetl czas trwania, wykonawcę i tytuł"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Skanuj w poszukiwaniu złośliwego oprogramowania (przez Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Pokaż informacje o plikach"
+msgid "Show type information"
+msgstr "Pokaż informacje o typie"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Pokaż osadzone metadane"
+msgid "Image: Show EXIF metadata"
+msgstr "Obraz: Pokaż metadane EXIF"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

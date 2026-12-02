@@ -167,9 +167,6 @@ msgstr "Вы должны выбрать до"
 msgid "Could not find the output directory!"
 msgstr "Не удалось найти выходной каталог!"
 
-msgid "Accessed recently"
-msgstr "Недавно открытые"
-
 msgid "File"
 msgstr "Файл"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Страница"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Недавно открытые"
+
+#: Menu
 msgid "Archive"
 msgstr "Архив"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Шифрование"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git и интернет"
+
+#: Menu
 msgid "Image"
 msgstr "Изображение"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Ссылки"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Сеть и интернет"
+msgid "Maintenance"
+msgstr "Обслуживание"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Переименовать файлы"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Безопасность и резервное копирование"
+msgid "Media: Metadata"
+msgstr "Медиа: метаданные"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Аудио и видео: инструменты"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Аудио: каналы"
+msgid "Audio: Mix"
+msgstr "Аудио: микширование"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Изображение: конвертировать в PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Изображение: найти похожие"
+msgid "Image: Find similar (list)"
+msgstr "Изображение: найти похожие (список)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Изображение: отразить (вертикально)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Изображение: сгенерировать множественные оттенки"
+msgid "Image: Generate hue variations"
+msgstr "Изображение: создать варианты оттенков"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Изображение: повернуть (270°)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Изображение: показать похожие"
+msgid "Image: Find similar (open viewer)"
+msgstr "Изображение: найти похожие (открыть просмотрщик)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Показать символические ссылки"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Медиа: объединить файлы"
+msgid "Audio: Concatenate files"
+msgstr "Аудио: объединить файлы"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Медиа: удалить метаданные"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Медиа: показать основные метаданные"
+msgid "Media: List duration, artist and title"
+msgstr "Медиа: Показать длительность, исполнителя и название"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Сканировать на вредоносное ПО (Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Показать информацию о файлах"
+msgid "Show type information"
+msgstr "Показать информацию о типе"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Показать встроенные метаданные"
+msgid "Image: Show EXIF metadata"
+msgstr "Изображение: показать метаданные EXIF"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"

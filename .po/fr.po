@@ -167,9 +167,6 @@ msgstr "Vous devez sélectionner jusqu'à"
 msgid "Could not find the output directory!"
 msgstr "Impossible de trouver le répertoire de sortie !"
 
-msgid "Accessed recently"
-msgstr "Accès récents"
-
 msgid "File"
 msgstr "Fichier"
 
@@ -486,6 +483,10 @@ msgid "Page"
 msgstr "Page"
 
 #: Menu
+msgid "Accessed recently"
+msgstr "Accès récents"
+
+#: Menu
 msgid "Archive"
 msgstr "Archive"
 
@@ -514,6 +515,10 @@ msgid "Encryption"
 msgstr "Chiffrement"
 
 #: Menu
+msgid "Git and Internet"
+msgstr "Git et Internet"
+
+#: Menu
 msgid "Image"
 msgstr "Image"
 
@@ -522,8 +527,8 @@ msgid "Links"
 msgstr "Liens"
 
 #: Menu
-msgid "Network and Internet"
-msgstr "Réseau et Internet"
+msgid "Maintenance"
+msgstr "Maintenance"
 
 #: Menu
 msgid "Open with"
@@ -534,16 +539,12 @@ msgid "Rename files"
 msgstr "Renommer les fichiers"
 
 #: Menu
-msgid "Security and Backup"
-msgstr "Sécurité et Sauvegarde"
+msgid "Media: Metadata"
+msgstr "Média: Métadonnées"
 
 #: Menu
-msgid "Audio and Video: Tools"
-msgstr "Audio et Vidéo: Outils"
-
-#: Menu
-msgid "Audio: Channels"
-msgstr "Audio: Canaux"
+msgid "Audio: Mix"
+msgstr "Audio: Mixage"
 
 #: Menu
 msgid "Audio: Convert"
@@ -1110,8 +1111,8 @@ msgid "Image: Convert to PDF"
 msgstr "Image: Convertir en PDF"
 
 #: Menu
-msgid "Image: Find similar"
-msgstr "Image: Trouver les similaires"
+msgid "Image: Find similar (list)"
+msgstr "Image: Trouver les similaires (liste)"
 
 #: Menu
 msgid "Image: Flip (horizontal)"
@@ -1122,8 +1123,8 @@ msgid "Image: Flip (vertical)"
 msgstr "Image: Retourner (vertical)"
 
 #: Menu
-msgid "Image: Generate multiple hues"
-msgstr "Image: Générer des teintes multiples"
+msgid "Image: Generate hue variations"
+msgstr "Image: Générer des variations de teinte"
 
 #: Menu
 msgid "Image: Optimize PNG"
@@ -1206,8 +1207,8 @@ msgid "Image: Rotate (270°)"
 msgstr "Image: Pivoter (270 °)"
 
 #: Menu
-msgid "Image: Show similar"
-msgstr "Image: Afficher les similaires"
+msgid "Image: Find similar (open viewer)"
+msgstr "Image: Trouver les similaires (ouvrir la visionneuse)"
 
 #: Menu
 msgid "Image: Split (2 columns)"
@@ -1250,16 +1251,16 @@ msgid "List symbolic links"
 msgstr "Lister les liens symboliques"
 
 #: Menu
-msgid "Media: Concatenate files"
-msgstr "Média: Concaténer les fichiers"
+msgid "Audio: Concatenate files"
+msgstr "Audio: Concaténer les fichiers"
 
 #: Menu
 msgid "Media: Remove metadata"
 msgstr "Média: Supprimer les métadonnées"
 
 #: Menu
-msgid "Media: List basic metadata"
-msgstr "Média: Lister les métadonnées de base"
+msgid "Media: List duration, artist and title"
+msgstr "Média : Lister la durée, l'artiste et le titre"
 
 #: Menu
 msgid "Media: Show information"
@@ -1538,12 +1539,12 @@ msgid "Scan for malware (via Lenspect)"
 msgstr "Rechercher logiciels malveillants (via Lenspect)"
 
 #: Menu
-msgid "Show file information"
-msgstr "Afficher les informations des fichiers"
+msgid "Show type information"
+msgstr "Afficher les informations de type"
 
 #: Menu
-msgid "Show embedded metadata"
-msgstr "Afficher les métadonnées intégrées"
+msgid "Image: Show EXIF metadata"
+msgstr "Image: Afficher les métadonnées EXIF"
 
 #: Menu
 msgid "SVG: Compress to SVGZ"
