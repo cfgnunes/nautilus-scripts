@@ -11,7 +11,7 @@ _main() {
     local -a input_files=()
     local output_dir=""
     local msg=""
-    local default_input="512"
+    local default_input=512
 
     # Execute initial checks.
     _check_dependencies "inkscape"
