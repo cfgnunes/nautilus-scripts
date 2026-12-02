@@ -799,7 +799,8 @@ _main() {
 
     __test_scripts_file "$fixture_txt" "Test text.txt" "empty" \
         "Document/Document: Text files/Text: Encode to UTF-8|Test text (UTF-8).txt" \
-        "Document/Document: Text files/Text: Convert tabs to 4 spaces|Test text (4 spaces).txt"
+        "Document/Document: Text files/Text: Convert tabs to 4 spaces|Test text (4 spaces).txt" \
+        "Document/Document: Text files/Text: Convert line breaks to LF|Test text (LF).txt"
 
     __test_scripts_stdout "$fixture_txt" "Test text.txt" \
         "Document/Document: Text files/Text: List encodings" \
