@@ -309,13 +309,12 @@ _main() {
     # SECTION: Archive
     # -------------------------------------------------------------------------
 
-    # IGNORED: Archive/Compress to '7z' with password
-    # IGNORED: Archive/Compress to 'zip' with password
-
     __test_begin
     __generate_fixture_archive_dir
     __test_script "Archive/Compress to '7z'" "empty" "Test archive.7z" \
         "$temp_dir/Test archive"
+
+    # IGNORED: Archive/Compress to '7z' with password
 
     __test_begin
     __generate_fixture_archive_dir
@@ -337,6 +336,8 @@ _main() {
     __test_script "Archive/Compress to 'zip'" "empty" "Test archive.zip" \
         "$temp_dir/Test archive"
 
+    # IGNORED: Archive/Compress to 'zip' with password
+
     __test_begin "$fixture_tgz::Test archive.tar.gz"
     __test_script "Archive/Extract here" "empty" \
         "Test archive/Test archive 1" \
@@ -345,33 +346,6 @@ _main() {
     # -------------------------------------------------------------------------
     # SECTION: Audio and Video
     # -------------------------------------------------------------------------
-
-    __test_begin \
-        "$fixture_mp3::Test audio.mp3" \
-        "$fixture_mp3::Test audio 2.mp3"
-    __test_script \
-        "Audio and Video/Audio: Mix/Audio: Concatenate files" \
-        "empty" "Concatenated media.mp3" \
-        "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
-
-    __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
-        "Audio and Video/Media: Metadata/Media: List duration, artist and title"
-
-    __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
-        "Audio and Video/Media: Metadata/Media: Remove metadata|Test audio (no metadata).mp3"
-
-    __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
-        "Audio and Video/Media: Metadata/Media: Show information"
-
-    __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
-        "Audio and Video/Audio: Mix/Audio: Mix channels to mono|Test audio (mono).mp3"
-
-    __test_begin \
-        "$fixture_mp3::Test audio.mp3" \
-        "$fixture_mp3::Test audio 2.mp3"
-    __test_script "Audio and Video/Audio: Mix/Audio: Mix two files" \
-        "empty" "Mixed audio.wav" \
-        "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
 
     __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
         "Audio and Video/Audio: Convert/Audio: Convert to FLAC|Test audio.flac" \
@@ -391,8 +365,23 @@ _main() {
         "Audio and Video/Audio: Effects/Audio: Remove silence (extremities)|Test audio (no silence).mp3" \
         "Audio and Video/Audio: Effects/Audio: Remove silence (sections)|Test audio (no silence).mp3"
 
-    # IGNORED: Audio and Video/Audio: MP3 files/MP3: Maximize volume
-    # IGNORED: Audio and Video/Audio: MP3 files/MP3: Normalize volume
+    __test_begin \
+        "$fixture_mp3::Test audio.mp3" \
+        "$fixture_mp3::Test audio 2.mp3"
+    __test_script \
+        "Audio and Video/Audio: Mix/Audio: Concatenate files" \
+        "empty" "Concatenated media.mp3" \
+        "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
+
+    __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
+        "Audio and Video/Audio: Mix/Audio: Mix channels to mono|Test audio (mono).mp3"
+
+    __test_begin \
+        "$fixture_mp3::Test audio.mp3" \
+        "$fixture_mp3::Test audio 2.mp3"
+    __test_script "Audio and Video/Audio: Mix/Audio: Mix two files" \
+        "empty" "Mixed audio.wav" \
+        "$temp_dir/Test audio.mp3" "$temp_dir/Test audio 2.mp3"
 
     __test_begin "$fixture_mp3_tag::Test audio.mp3"
     __test_script \
@@ -407,11 +396,23 @@ _main() {
     __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
         "Audio and Video/Audio: MP3 files/MP3: List encoding details"
 
+    # IGNORED: Audio and Video/Audio: MP3 files/MP3: Maximize volume
+    # IGNORED: Audio and Video/Audio: MP3 files/MP3: Normalize volume
+
     __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
         "Audio and Video/Audio: Quality/Audio: Check quality"
 
     __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
         "Audio and Video/Audio: Quality/Audio: Generate spectrogram|Test audio.png"
+
+    __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
+        "Audio and Video/Media: Metadata/Media: List duration, artist and title"
+
+    __test_scripts_file "$fixture_mp3" "Test audio.mp3" "empty" \
+        "Audio and Video/Media: Metadata/Media: Remove metadata|Test audio (no metadata).mp3"
+
+    __test_scripts_stdout "$fixture_mp3" "Test audio.mp3" \
+        "Audio and Video/Media: Metadata/Media: Show information"
 
     __test_scripts_file "$fixture_mp4" "Test video.mp4" "empty" \
         "Audio and Video/Video: Audio track/Video: Extract audio|Test video.m4a" \
@@ -443,11 +444,6 @@ _main() {
     # SECTION: Checksum
     # -------------------------------------------------------------------------
 
-    # IGNORED: Checksum/Generate MD5 file
-    # IGNORED: Checksum/Generate SHA1 file
-    # IGNORED: Checksum/Generate SHA256 file
-    # IGNORED: Checksum/Generate SHA512 file
-
     local hash_script=""
     for hash_script in \
         "Checksum/Compute all checksums" \
@@ -461,6 +457,11 @@ _main() {
         __check_file_nonempty "$temp_dir/Test hash"
         __check_file_nonempty "$std_output"
     done
+
+    # IGNORED: Checksum/Generate MD5 file
+    # IGNORED: Checksum/Generate SHA1 file
+    # IGNORED: Checksum/Generate SHA256 file
+    # IGNORED: Checksum/Generate SHA512 file
 
     __test_begin
     echo "Content of 'Test hash'." >"$temp_dir/Test hash"
@@ -502,8 +503,6 @@ _main() {
     # -------------------------------------------------------------------------
 
     # IGNORED: Directories and Files/Compare items
-
-    # IGNORED: Directories and Files/Open item location
 
     __test_begin
     echo "one" >"$temp_dir/file1.txt"
@@ -571,6 +570,8 @@ _main() {
         __test_script "$dir_script" "text" "" "$temp_dir"
     done
 
+    # IGNORED: Directories and Files/Open item location
+
     __test_begin
     mkdir -p -- "$temp_dir/Test permissions/Sub dir/.ssh/nested"
     echo "Content of 'Normal file'." \
@@ -608,13 +609,10 @@ _main() {
     __check_permission \
         "$temp_dir/Test permissions/Sub dir/.ssh/nested/Nested file.txt" "600"
 
-    for dir_script in \
-        "Image/Image: Metadata/Image: Show metadata" \
-        "Directories and Files/Show file types"; do
-        __test_begin
-        __generate_fixture_text "$temp_dir/Test file.txt"
-        __test_script "$dir_script" "text" "" "$temp_dir"
-    done
+    __test_begin
+    __generate_fixture_text "$temp_dir/Test file.txt"
+    __test_script "Directories and Files/Show file types" "text" "" \
+        "$temp_dir"
 
     # -------------------------------------------------------------------------
     # SECTION: Document
@@ -658,11 +656,12 @@ _main() {
         "Document/Document: Text files/Text: Remove trailing spaces|Test text (no trailing).txt"
 
     # IGNORED: Document/PDF: Annotations/PDF: Extract annotations
-    # IGNORED: Document/PDF: Annotations/PDF: List annotations
 
     __test_begin "$fixture_pdf::Test document PDF.pdf"
     __test_script "Document/PDF: Annotations/PDF: Find annotated PDFs" \
         "empty" "" "$temp_dir"
+
+    # IGNORED: Document/PDF: Annotations/PDF: List annotations
 
     __test_begin "$fixture_pdf::Test document PDF.pdf"
     __test_script "Document/PDF: Annotations/PDF: Remove annotations" \
@@ -687,10 +686,10 @@ _main() {
         "Document/PDF: Convert/PDF: Convert to PDFA-2b|Test document PDF (PDFA-2b).pdf" \
         "Document/PDF: Convert/PDF: Convert to PNG|Output/Test document PDF-1.png"
 
-    # IGNORED: Document/PDF: Extract/PDF: Extract pages
-
     __test_scripts_file "$fixture_pdf" "Test document PDF.pdf" "empty" \
         "Document/PDF: Extract/PDF: Extract images|Output/Test document PDF-000.jpg"
+
+    # IGNORED: Document/PDF: Extract/PDF: Extract pages
 
     __test_scripts_file "$fixture_pdf" "Test document PDF.pdf" "empty" \
         "Document/PDF: Multi-page layout/PDF: Layout (2 pages, landscape)|Test document PDF (2 pages, landscape).pdf" \
@@ -716,15 +715,15 @@ _main() {
         "Document/PDF: Rotate, Crop/PDF: Rotate (270°)|Test document PDF (270°).pdf" \
         "Document/PDF: Rotate, Crop/PDF: Rotate (90°)|Test document PDF (90°).pdf"
 
-    # IGNORED: Document/PDF: Security/PDF: Remove password
-    # IGNORED: Document/PDF: Security/PDF: Set password
-
     __test_begin "$fixture_pdf::Test document PDF.pdf"
     __test_script "Document/PDF: Security/PDF: Find password-protected PDFs" \
         "empty" "" "$temp_dir"
 
     __test_scripts_file "$fixture_pdf" "Test document PDF.pdf" "empty" \
         "Document/PDF: Security/PDF: Remove metadata|Test document PDF (no metadata).pdf"
+
+    # IGNORED: Document/PDF: Security/PDF: Remove password
+    # IGNORED: Document/PDF: Security/PDF: Set password
 
     __test_begin "$fixture_pdf::Test document PDF.pdf"
     __test_script "Document/PDF: Signatures/PDF: Find signed PDFs" \
@@ -734,6 +733,11 @@ _main() {
     __test_script "Document/PDF: Signatures/PDF: Show signatures" \
         "text" "" "$temp_dir"
 
+    __test_begin "$fixture_pdf::Test document PDF.pdf"
+    __test_script \
+        "Document/PDF: Text recognition (OCR)/PDF: Find non-searchable PDFs" \
+        "empty" "" "$temp_dir"
+
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Afrikaans)
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (English)
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (French)
@@ -742,12 +746,6 @@ _main() {
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Portuguese)
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Russian)
     # IGNORED: Document/PDF: Text recognition (OCR)/PDF: Perform OCR (Spanish)
-
-    __test_begin "$fixture_pdf::Test document PDF.pdf"
-    __test_script \
-        "Document/PDF: Text recognition (OCR)/PDF: Find non-searchable PDFs" \
-        "empty" "" "$temp_dir"
-
     # IGNORED: Document/PDF: Watermark/PDF: Add watermark (over)
     # IGNORED: Document/PDF: Watermark/PDF: Add watermark (under)
 
@@ -767,6 +765,34 @@ _main() {
     # IGNORED: Encryption/Sign and encrypt with keys
     # IGNORED: Encryption/Sign and encrypt with keys (ASCII)
     # IGNORED: Encryption/Verify signature
+
+    # -------------------------------------------------------------------------
+    # SECTION: Git and Internet
+    # -------------------------------------------------------------------------
+
+    # IGNORED: Git and Internet/Git: Clone URLs
+    # IGNORED: Git and Internet/Git: Open repository website
+
+    __test_begin
+    git clone --quiet "https://github.com/cfgnunes/nautilus-scripts.git" \
+        "$temp_dir/nautilus-scripts"
+    rm -- "$temp_dir/nautilus-scripts/README.md"
+    __test_script "Git and Internet/Git: Reset and pull" "empty" \
+        "nautilus-scripts/README.md" "$temp_dir/nautilus-scripts"
+
+    __test_begin
+    echo "https://github.com/cfgnunes/nautilus-scripts.git" \
+        >"$temp_dir/Test internet.txt"
+    __test_script "Git and Internet/URL: Check HTTP status" "text" "" \
+        "$temp_dir/Test internet.txt"
+
+    # IGNORED: Git and Internet/URL: Download file
+
+    __test_begin
+    echo "https://www.rfc-editor.org/rfc/rfc2616.txt" \
+        >"$temp_dir/Test internet.txt"
+    __test_script "Git and Internet/URL: Show HTTP headers" "text" "" \
+        "$temp_dir/Test internet.txt"
 
     # -------------------------------------------------------------------------
     # SECTION: Image
@@ -851,6 +877,11 @@ _main() {
         "$temp_dir/Test image.jpg"
     __check_path_missing "$temp_dir/Test image.jpg"
 
+    __test_begin
+    __generate_fixture_text "$temp_dir/Test file.txt"
+    __test_script "Image/Image: Metadata/Image: Show metadata" "text" "" \
+        "$temp_dir"
+
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
         "Image/Image: Optimize, Reduce/Image: Optimize PNG|Test image (optimized).png" \
         "Image/Image: Optimize, Reduce/Image: Reduce (JPG, 1000kB max)|Test image (reduced).jpg" \
@@ -859,15 +890,17 @@ _main() {
     # IGNORED: Image/Image: Similarity/Image: Find similar (list)
     # IGNORED: Image/Image: Similarity/Image: Find similar (open viewer)
 
-    # IGNORED: Image/Image: SVG files/SVG: Convert to PDF
-
     fixture_svg="$fixtures_dir/Test image SVG.svg"
     fixture_svgz="$fixtures_dir/Test image SVG.svgz"
     cp -- "$ROOT_DIR/screenshot.svg" "$fixture_svg"
     gzip --no-name -c "$fixture_svg" >"$fixture_svgz"
 
     __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
-        "Image/Image: SVG files/SVG: Compress to SVGZ|Test image SVG.svgz" \
+        "Image/Image: SVG files/SVG: Compress to SVGZ|Test image SVG.svgz"
+
+    # IGNORED: Image/Image: SVG files/SVG: Convert to PDF
+
+    __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
         "Image/Image: SVG files/SVG: Convert to PNG|Test image SVG (512 px).png"
 
     __test_scripts_file "$fixture_svgz" "Test image SVG.svgz" "empty" \
@@ -877,12 +910,6 @@ _main() {
         "Image/Image: SVG files/SVG: Replace fonts|Test image SVG (font Times).svg"
 
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Afrikaans)
-    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (French)
-    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (German)
-    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Italian)
-    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Portuguese)
-    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Russian)
-    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Spanish)
 
     __test_begin
     font_file=$(fc-match -f '%{file}' sans 2>/dev/null)
@@ -900,6 +927,13 @@ _main() {
         "Image/Image: Text recognition (OCR)/Image: Perform OCR (English)" \
         "empty" "Test image OCR (OCR eng).txt" \
         "$temp_dir/Test image OCR.png"
+
+    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (French)
+    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (German)
+    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Italian)
+    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Portuguese)
+    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Russian)
+    # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Spanish)
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
         "Image/Image: Transparency/Image: Alpha to black|Test image (bg black).png" \
@@ -922,20 +956,19 @@ _main() {
     # SECTION: Links
     # -------------------------------------------------------------------------
 
-    # IGNORED: Links/Create hard link to...
-    # IGNORED: Links/Create symbolic link to...
-    # IGNORED: Links/Paste as hard link
-    # IGNORED: Links/Paste as symbolic link
-
     __test_begin
     echo "Content of 'link'." >"$temp_dir/link"
     __test_script "Links/Create hard link here" "empty" "Hard link to link" \
         "$temp_dir/link"
 
+    # IGNORED: Links/Create hard link to...
+
     __test_begin
     echo "Content of 'link'." >"$temp_dir/link"
     __test_script "Links/Create symbolic link here" "empty" "Link to link" \
         "$temp_dir/link"
+
+    # IGNORED: Links/Create symbolic link to...
 
     __test_begin
     echo "Content of 'link'." >"$temp_dir/link"
@@ -953,32 +986,17 @@ _main() {
     ln -s -- "$temp_dir/link" "$temp_dir/link-sym"
     __test_script "Links/List symbolic links" "text" "" "$temp_dir"
 
+    # IGNORED: Links/Paste as hard link
+    # IGNORED: Links/Paste as symbolic link
+
     # -------------------------------------------------------------------------
-    # SECTION: Git and Internet
+    # SECTION: Maintenance
     # -------------------------------------------------------------------------
 
-    # IGNORED: Git and Internet/Git: Clone URLs
-    # IGNORED: Git and Internet/Git: Open repository website
-    # IGNORED: Git and Internet/URL: Download file
-
-    __test_begin
-    git clone --quiet "https://github.com/cfgnunes/nautilus-scripts.git" \
-        "$temp_dir/nautilus-scripts"
-    rm -- "$temp_dir/nautilus-scripts/README.md"
-    __test_script "Git and Internet/Git: Reset and pull" "empty" \
-        "nautilus-scripts/README.md" "$temp_dir/nautilus-scripts"
-
-    __test_begin
-    echo "https://github.com/cfgnunes/nautilus-scripts.git" \
-        >"$temp_dir/Test internet.txt"
-    __test_script "Git and Internet/URL: Check HTTP status" "text" "" \
-        "$temp_dir/Test internet.txt"
-
-    __test_begin
-    echo "https://www.rfc-editor.org/rfc/rfc2616.txt" \
-        >"$temp_dir/Test internet.txt"
-    __test_script "Git and Internet/URL: Show HTTP headers" "text" "" \
-        "$temp_dir/Test internet.txt"
+    # IGNORED: Maintenance/Create backup (via Rsync)
+    # IGNORED: Maintenance/Scan for malware (via ClamAV)
+    # IGNORED: Maintenance/Scan for malware (via Lenspect)
+    # IGNORED: Maintenance/Update scripts
 
     # -------------------------------------------------------------------------
     # SECTION: Open with
@@ -1094,15 +1112,6 @@ _main() {
         "TEST RENAME/SUB DIR/FILE NAME.TXT" "$temp_dir/Test Rename"
     __check_file_nonempty "$temp_dir/TEST RENAME/TOP FILE.TXT"
     __check_path_missing "$temp_dir/Test Rename"
-
-    # -------------------------------------------------------------------------
-    # SECTION: Maintenance
-    # -------------------------------------------------------------------------
-
-    # IGNORED: Maintenance/Update scripts
-    # IGNORED: Maintenance/Create backup (via Rsync)
-    # IGNORED: Maintenance/Scan for malware (via ClamAV)
-    # IGNORED: Maintenance/Scan for malware (via Lenspect)
 
     printf "\nFinished! "
     printf "Results: %s tests, %s failed.\n" "$_TOTAL_TESTS" "$_TOTAL_FAILED"
