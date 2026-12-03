@@ -89,10 +89,14 @@ _extract_git_urls() {
 
     [[ -z "$data" ]] && return
 
-    # Convert HTTPS to SSH form (URLs with credentials or a port are kept as is).
+    # Convert HTTPS to SSH form.
+    #   https://host/owner/repo -> git@host:owner/repo
+    # URLs with credentials or a port are kept as is.
     data=$(sed -E 's#https://([^/@:]+)/([^/]+)/([^ ]+)#git@\1:\2/\3#g' <<<"$data")
 
-    # Append ".git" to each URL line where it is missing.
+    # In lines that start with a URL prefix (git@, https://, ssh://, git://),
+    # remove trailing slashes and append ".git" if missing.
+    #   git@host:owner/repo -> git@host:owner/repo.git
     data=$(sed -E '/^(git@|(https?|ssh|git):\/\/)/{s#/+$##; /\.git$/!s#$#.git#}' <<<"$data")
 
     # Keep only valid Git URLs.
