@@ -56,17 +56,42 @@ _create_links() {
     fi
 }
 
-_encode_path_gtk() {
+# Escape a file path for use in a GTK accel path, the same way Nemo and Caja
+# do for script actions:
+#   "/" -> "\\s"
+#   "&" -> "\\a"
+#   Any byte outside the set that GLib keeps -> "%XX" (percent-encoding).
+#
+# References:
+# - Nemo: escape_action_name() in src/nemo-view.c
+#   See: https://github.com/linuxmint/nemo/blob/master/src/nemo-view.c
+#
+# - Caja: escape_action_name() in src/file-manager/fm-directory-view.c
+#   See: https://github.com/mate-desktop/caja/blob/master/src/file-manager/fm-directory-view.c
+#
+# - GLib: g_filename_to_uri() in glib/gconvert.c builds the URI used by Nemo
+#   and Caja. It calls g_escape_uri_string().
+#   See: https://github.com/GNOME/glib/blob/main/glib/gconvert.c
+#
+# - GTK 3: accel_map_print() in gtk/gtkaccelmap.c doubles backslashes with
+#   g_strescape() when saving the accel path.
+#   See: https://github.com/GNOME/gtk/blob/gtk-3-24/gtk/gtkaccelmap.c
+_escape_accel_path() {
     local string=$1
-    local length="${#string}"
-
     local c=""
-    local i=""
-    for ((i = 0; i < length; i++)); do
-        c="${string:i:1}"
+    local i=0
+
+    # In the C locale, each character is one byte (and ranges are ASCII-only).
+    # So multibyte characters become "%C3%A9", etc.
+    local LC_ALL=C
+
+    for ((i = 0; i < ${#string}; i++)); do
+        c=${string:i:1}
         case "$c" in
-        [a-zA-Z0-9:\'\(\).~\\_-]) printf "%s" "$c" ;;
-        *) printf "%s" "$c" | hexdump -v -e '/1 "-%02X" ' | sed "s|-|\%|g" ;;
+        [a-zA-Z0-9\!\$\'\(\)*+,.:=@_~-]) printf "%s" "$c" ;;
+        "/") printf "%s" '\\s' ;;
+        "&") printf "%s" '\\a' ;;
+        *) printf "%%%02X" "'$c" ;;
         esac
     done
 }
@@ -95,8 +120,7 @@ _install_accels_gnome2() {
             keyboard_shortcut=${keyboard_shortcut//Control/Primary}
 
             if [[ -n "$keyboard_shortcut" ]]; then
-                filename=${filename//\//\\\\s}
-                filename=$(_encode_path_gtk "$filename")
+                filename=$(_escape_accel_path "$filename")
 
                 printf "%s\n" '(gtk_accel_path "<Actions>/ScriptsGroup/script_file:\\s\\s'"$filename"'" "'"$keyboard_shortcut"'")'
             fi
