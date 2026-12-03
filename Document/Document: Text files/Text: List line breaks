@@ -43,15 +43,19 @@ _main_task() {
     local output_dir=$2
     local std_output=""
 
-    # Run the main process.
-    std_output=$(hexdump -v -e '/1 "%02X-" ' -- "$input_file")
-    [[ -z "$std_output" ]] && return
+    [[ ! -s "$input_file" ]] && return
 
-    if [[ "$std_output" == *"0D-0A-"* ]]; then
+    __has_pattern() {
+        LC_ALL=C grep --quiet --text --null-data --perl-regexp \
+            -- "$1" "$input_file"
+    }
+
+    # Run the main process.
+    if __has_pattern '\r\n'; then
         std_output="CRLF (Windows)"
-    elif [[ "$std_output" == *"0A-"* ]]; then
+    elif __has_pattern '\n'; then
         std_output="LF (Unix/Linux)"
-    elif [[ "$std_output" == *"0D-"* ]]; then
+    elif __has_pattern '\r'; then
         std_output="CR (Mac OS Classic)"
     else
         std_output="__MSG_NoLB__"

@@ -37,11 +37,16 @@ _main() {
 _main_task() {
     local input_file=$1
     local file_encoding=""
-    local hex_dump=""
     local issues=""
 
+    [[ ! -s "$input_file" ]] && return
+
+    __has_pattern() {
+        LC_ALL=C grep --quiet --text --null-data --perl-regexp \
+            -- "$1" "$input_file"
+    }
+
     file_encoding=$(_get_file_encoding "$input_file")
-    hex_dump=$(hexdump -v -e '/1 "%02X-" ' -- "$input_file")
 
     # Checker: 'non UTF-8 encoding'.
     if [[ "${file_encoding,,}" != *"us-ascii"* &&
@@ -50,50 +55,44 @@ _main_task() {
     fi
 
     # Checker: 'UTF-8 with BOM'.
-    if [[ "${file_encoding,,}" == *"utf-8"* &&
-        "$hex_dump" == "EF-BB-BF-"* ]]; then
+    if [[ "${file_encoding,,}" == *"utf-8"* ]] &&
+        __has_pattern '\A\xEF\xBB\xBF'; then
         issues+="[UTF-8 with BOM]"
     fi
 
     # Checker: 'non-LF line break'.
-    if [[ "$hex_dump" == *"0D-"* ]]; then
+    if __has_pattern '\r'; then
         issues+="[non-LF line break]"
     fi
 
     # Checker: 'trailing whitespace'.
-    if [[ "$hex_dump" == *"20-0A-"* || "$hex_dump" == *"20-0D-"* ||
-        "$hex_dump" == *"09-0A-"* || "$hex_dump" == *"09-0D-"* ]]; then
+    if __has_pattern '[ \t][\r\n]'; then
         issues+="[trailing whitespace]"
     fi
 
     # Checker: 'mix tabs and spaces' (same line).
-    if [[ "$hex_dump" == *"20-09-"* || "$hex_dump" == *"09-20-"* ]]; then
+    if __has_pattern ' \t|\t '; then
         issues+="[mix tabs and spaces]"
     fi
 
     # Checker: 'mix tabs and spaces' (different lines).
     if [[ "$issues" != *"mix tabs and spaces"* ]]; then
-        if [[ "$hex_dump" == *"0D-20-"* && "$hex_dump" == *"0D-09-"* ]]; then
-            issues+="[mix tabs and spaces]"
+        if __has_pattern '\r '; then
+            __has_pattern '\r\t' && issues+="[mix tabs and spaces]"
         fi
     fi
     if [[ "$issues" != *"mix tabs and spaces"* ]]; then
-        if [[ "$hex_dump" == *"0A-20-"* && "$hex_dump" == *"0A-09-"* ]]; then
-            issues+="[mix tabs and spaces]"
+        if __has_pattern '\n '; then
+            __has_pattern '\n\t' && issues+="[mix tabs and spaces]"
         fi
     fi
 
-    local eof=${hex_dump: -9}
-
     # Checker: 'missing line at the end'.
-    if [[ "$eof" != *"0A-" && "$eof" != *"0D-" ]]; then
+    if __has_pattern '[^\r\n]\z'; then
         issues+="[missing line at the end]"
-    else
-        if [[ "$eof" == *"0D-0D-" || "$eof" == *"0A-0A-" ||
-            "$eof" == "0A-0D-0A-" ]]; then
-            # Checker: 'has many line breaks at the end'.
-            issues+="[extra lines at the end]"
-        fi
+    elif __has_pattern '(\r\r|\n\n|\n\r\n)\z'; then
+        # Checker: 'has many line breaks at the end'.
+        issues+="[extra lines at the end]"
     fi
 
     # Save the result only for files with issues.
