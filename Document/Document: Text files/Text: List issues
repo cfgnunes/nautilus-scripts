@@ -95,11 +95,10 @@ _main_task() {
         issues+="[extra lines at the end]"
     fi
 
+    [[ -z "$issues" ]] && return
+
     # Save the result only for files with issues.
-    if [[ -n "$issues" ]]; then
-        _storage_text_write \
-            "$issues$COL_SEP$(_text_remove_pwd "$input_file")"
-    fi
+    _storage_text_write "$issues$COL_SEP$(_text_remove_pwd "$input_file")"
 }
 
 _main "$@"
