@@ -1391,8 +1391,11 @@ __run_precompiled_resolve_url() {
     __resolve_with_stub() {
         # shellcheck disable=SC2317,SC2329
         _url_grep() {
-            printf "%s|%s" "$1" "$2" >"$_TEMP_DIR/url_grep_args"
-            printf "%s" "$__STUB_RESULT"
+            printf "%s\n" "$1" >>"$_TEMP_DIR/url_grep_args"
+            case "$1" in
+            *"/releases.atom") printf "/releases/tag/v1" ;;
+            *) printf "%s" "$__STUB_RESULT" ;;
+            esac
         }
         _precompiled_resolve_url "$1"
     }
@@ -1401,12 +1404,14 @@ __run_precompiled_resolve_url() {
     __test_equal "Plain URL is returned unchanged." \
         "https://example.com/app.tar.gz" "$output"
 
-    __STUB_RESULT="https://github.com/o/r/releases/download/v1/app.tgz"
-    output=$(__resolve_with_stub "github|owner/repo|app.*tgz")
+    __STUB_RESULT="/o/r/releases/download/v1/app.tgz"
+    rm -f -- "$_TEMP_DIR/url_grep_args"
+    output=$(__resolve_with_stub "github|owner/repo|https.*/app.*tgz")
     __test_equal "GitHub spec returns the resolved URL." \
-        "$__STUB_RESULT" "$output"
-    __test_equal "GitHub spec queries the latest release API." \
-        "https://api.github.com/repos/owner/repo/releases/latest|app.*tgz" \
+        "https://github.com$__STUB_RESULT" "$output"
+    __test_equal "GitHub spec queries the release Atom feed and assets." \
+        "https://github.com/owner/repo/releases.atom
+https://github.com/owner/repo/releases/expanded_assets/v1" \
         "$(<"$_TEMP_DIR/url_grep_args")"
 
     __STUB_RESULT="/files/app.tar.xz"

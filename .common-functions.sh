@@ -1322,10 +1322,14 @@ _precompiled_resolve_url() {
         rest="${spec#github|}"
         url="${rest%%|*}"
         regex="${rest#*|}"
-
-        local api_url=""
-        api_url="https://api.github.com/repos/${url}/releases/latest"
-        resolved_url=$(_url_grep "$api_url" "$regex")
+        local github="https://github.com"
+        local tag=""
+        tag=$(_url_grep "$github/${url}/releases.atom" "/releases/tag/[^\"]*")
+        # The assets page has relative links, so replace the leading 'https.*'.
+        resolved_url=$(_url_grep \
+            "$github/${url}/releases/expanded_assets/${tag##*/}" \
+            "/[^\"]*${regex#https.\*}")
+        [[ "$resolved_url" == /* ]] && resolved_url="$github$resolved_url"
         ;;
     "url_regex|"*)
         rest="${spec#url_regex|}"

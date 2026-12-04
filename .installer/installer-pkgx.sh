@@ -8,7 +8,7 @@ _install_pkgx() {
     local pkgx_dir="$USER_OPT_DIR/pkgx"
     local pkgx_cmd="$pkgx_dir/pkgx"
     local pkgx_cmd_tmp="$TEMP_DIR/pkgx"
-    local pkgx_url="https://api.github.com/repos/pkgxdev/pkgx/releases/latest"
+    local pkgx_url="https://github.com/pkgxdev/pkgx/releases"
 
     _echo ""
     _echo_info "$(_i18n 'Installing pkgx:')"
@@ -20,6 +20,7 @@ _install_pkgx() {
         return
     fi
 
+    local tag=""
     local tarball_regex=""
     local arch=""
     arch=$(uname -m)
@@ -35,19 +36,16 @@ _install_pkgx() {
     _echo_info "> $(_i18n 'Downloading the package...')"
 
     # Download and extract pkgx.
-    if _command_exists "curl"; then
-        {
-            curl -fsL "$pkgx_url" 2>/dev/null |
-                grep --ignore-case --only-matching -m1 "$tarball_regex" |
-                xargs curl -fsL | tar xz -C "$TEMP_DIR"
-        } 2>/dev/null
-    else
-        {
-            wget -qO- "$pkgx_url" 2>/dev/null |
-                grep --ignore-case --only-matching -m1 "$tarball_regex" |
-                xargs wget -qO- | tar xz -C "$TEMP_DIR"
-        } 2>/dev/null
-    fi
+    local -a fetch_cmd=(wget -qO-)
+    _command_exists "curl" && fetch_cmd=(curl -fsL)
+    {
+        tag=$("${fetch_cmd[@]}" "$pkgx_url.atom" |
+            grep -o -m1 '/releases/tag/[^"]*')
+        "${fetch_cmd[@]}" "$pkgx_url/expanded_assets/${tag##*/}" |
+            sed 's|href="/|href="https://github.com/|' |
+            grep --ignore-case --only-matching -m1 "$tarball_regex" |
+            xargs "${fetch_cmd[@]}" | tar xz -C "$TEMP_DIR"
+    } 2>/dev/null
 
     # Verify installation.
     if [[ ! -f "$pkgx_cmd_tmp" ]]; then
