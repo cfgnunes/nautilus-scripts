@@ -30,55 +30,30 @@ _main_task() {
     local input_file=$1
     local output_dir=$2
     local std_output=""
+    local exit_code=0
     local param="core.sshCommand=ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=3"
-
-    __git_repo_dir_name() {
-        local repo_url=$1
-        local dir_name=""
-
-        # Remove possible trailing slash from the URL.
-        repo_url=${repo_url%/}
-
-        # Extract the part after the last slash and remove .git if present.
-        dir_name=$(basename -- "$repo_url")
-        dir_name=${dir_name%.git}
-
-        printf "%s\n" "$dir_name"
-    }
-
-    local repo_dir_name=""
-    repo_dir_name=$(__git_repo_dir_name "$input_file")
+    local ssh_url=$input_file
 
     # Determine the directory name for cloning.
-    local dir_name=""
-    dir_name=$(_get_output_filename "$output_dir/$repo_dir_name" "$output_dir" "par_extension_opt=preserve")
+    local dir_name=${ssh_url##*/}
+    dir_name=$(_get_output_filename "$output_dir/${dir_name%.git}" "$output_dir" "par_extension_opt=preserve")
 
     # Run the main process.
-    # Attempt 1: Try cloning using SSH as-is.
-    local exit_code=0
-    std_output=$(LC_ALL=C.UTF-8 git -c "$param" clone -q -- "$input_file" "$dir_name" 2>&1)
+    # Attempt 1: Try cloning using SSH.
+    #   https://host/owner/repo.git -> git@host:owner/repo.git
+    if [[ "$ssh_url" =~ ^https?://([^/@]+)/(.*)$ ]]; then
+        ssh_url="git@${BASH_REMATCH[1]}:${BASH_REMATCH[2]}"
+    fi
+    std_output=$(GIT_TERMINAL_PROMPT=0 LC_ALL=C.UTF-8 \
+        git -c "$param" clone -q -- "$ssh_url" "$dir_name" 2>&1)
     exit_code=$?
 
-    # Attempt 2: If the first attempt failed,
-    # try SSH with '@ssh.' inserted in the host
-    # (only for URLs with a user and without HTTP(S) credentials).
-    if ((exit_code != 0)) && [[ "$input_file" == *"@"* ]] &&
-        [[ "$input_file" != *"@ssh."* && ! "$input_file" =~ ^https?:// ]]; then
-        std_output=$(LC_ALL=C.UTF-8 git -c "$param" clone -q -- "${input_file/@/@ssh.}" "$dir_name" 2>&1)
+    # Attempt 2: If the first attempt failed, clone using the original URL.
+    ssh_url=$input_file
+    if ((exit_code != 0)) && [[ "$ssh_url" != "git@"* ]]; then
+        std_output=$(GIT_TERMINAL_PROMPT=0 LC_ALL=C.UTF-8 \
+            git -c "$param" clone -q -- "$ssh_url" "$dir_name" 2>&1)
         exit_code=$?
-    fi
-
-    # If SSH attempts failed, try converting SSH URL to HTTPS and clone.
-    if ((exit_code != 0)); then
-        # Convert SSH to HTTPS form.
-        local https_url=${input_file/@ssh./@}
-        https_url=$(sed -E 's#git@([^:]+):([^/]+)/([^ ]+)#https://\1/\2/\3#g' <<<"$https_url")
-        # Skip if the URL did not change (the same clone would be repeated).
-        if [[ "$https_url" != "$input_file" ]]; then
-            input_file=$https_url
-            std_output=$(LC_ALL=C.UTF-8 git -c "$param" clone -q -- "$input_file" "$dir_name" 2>&1)
-            exit_code=$?
-        fi
     fi
 
     _check_output "$exit_code" "$std_output" "$input_file" "" || return 1
@@ -89,19 +64,38 @@ _extract_git_urls() {
 
     [[ -z "$data" ]] && return
 
-    # Convert HTTPS to SSH form.
-    #   https://host/owner/repo -> git@host:owner/repo
-    # URLs with credentials or a port are kept as is.
-    data=$(sed -E 's#https://([^/@:]+)/([^/]+)/([^ ]+)#git@\1:\2/\3#g' <<<"$data")
+    # Reduce a URL to the repository root, ending in ".git".
+    #   https://host/owner/repo/tree/main?x=1 -> https://host/owner/repo.git
+    #   https://host/group/sub/repo.git/info  -> https://host/group/sub/repo.git
+    #   https://host/group/sub/repo/-/issues  -> https://host/group/sub/repo.git
+    # Without ".git" or "/-/" the repository is assumed to be "owner/repo".
+    __get_repo_root_url() {
+        local url=${1%%[?#]*}
+        local regex="^((https?|ssh|git)://[^/]+/[^/]+/[^/]+|git@[^:/]+:[^/]+/[^/]+)"
+        # Remove trailing punctuation from the end.
+        while [[ "$url" == *[.:!,\)/] ]]; do
+            url=${url%?}
+        done
+        [[ "$url" == *"/-/"* ]] && url=${url%%/-/*}.git
+        [[ "$url" == *".git/"* ]] && url=${url%%.git/*}.git
+        if [[ "$url" != *".git" ]]; then
+            # Ignore links that are not repositories.
+            [[ "$url" =~ $regex ]] || return
+            url=${BASH_REMATCH[1]}.git
+        fi
+        printf "%s\n" "$url"
+    }
 
-    # In lines that start with a URL prefix (git@, https://, ssh://, git://),
-    # remove trailing slashes and append ".git" if missing.
-    #   git@host:owner/repo -> git@host:owner/repo.git
-    data=$(sed -E '/^(git@|(https?|ssh|git):\/\/)/{s#/+$##; /\.git$/!s#$#.git#}' <<<"$data")
-
-    # Keep only valid Git URLs.
-    data=$(grep --only-matching --perl-regexp "(?<![^\s,;\"'<>(])(git@|ssh://|git://|https?://)[^\s,;\"'<>]*?\.git(?=[\s,;\"'<>)]|\$)" <<<"$data")
-    data=$(sort --unique <<<"$data")
+    local url_regex="(git@|ssh://|git://|https?://)[^[:space:],;\"<>']+"
+    local line=""
+    local result=""
+    while IFS= read -r line; do
+        while [[ "$line" =~ $url_regex ]]; do
+            result+=$(__get_repo_root_url "${BASH_REMATCH[0]}")$'\n'
+            line=${line#*"${BASH_REMATCH[0]}"}
+        done
+    done <<<"$data"
+    data=$(sort --unique <<<"$result")
 
     printf "%s" "$data"
 }
