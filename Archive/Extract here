@@ -182,6 +182,7 @@ _get_command() {
         ["gpg"]="gpg"
         ["gz"]="gzip 7za"
         ["iso"]="xorriso bsdtar"
+        ["iso+udf"]="7za"
         ["lrz"]="lrzip"
         ["lz"]="lzip"
         ["lz4"]="lz4"
@@ -425,6 +426,13 @@ _get_command() {
             "gpg "* | "pgp "*) archive_type="gpg" ;;
             esac
         fi
+    fi
+
+    # Check for ISO with UDF filesystem.
+    if [[ "$archive_type" == "iso" ]] &&
+        dd if="$input_file" bs=2048 skip=16 count=64 2>/dev/null |
+        grep -a -P -q 'NSR0[23]'; then
+        archive_type="iso+udf"
     fi
 
     # Default extractor chain for unknown files.
