@@ -446,7 +446,7 @@ _bootstrap_repository() {
 _get_latest_version_github() {
     local owner="cfgnunes"
     local name="nautilus-scripts"
-    local url="https://api.github.com/repos/${owner}/${name}/tags?per_page=1"
+    local url="https://github.com/${owner}/${name}/releases.atom"
     local output=""
     local timeout_max=5
 
@@ -455,7 +455,7 @@ _get_latest_version_github() {
     elif _command_exists "wget"; then
         output=$(wget -qO- --timeout="$timeout_max" "$url" 2>/dev/null)
     fi
-    grep -o -m1 -P '"name":\s*"\K[^"]+' <<<"$output"
+    grep -o -m1 -P '/releases/tag/\K[^"]+' <<<"$output"
 }
 
 # -----------------------------------------------------------------------------
