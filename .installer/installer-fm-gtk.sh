@@ -9,11 +9,12 @@ _create_links() {
     local dst_dir_sub="$dst_dir${INSTALL_SUBCATEGORY:+/$INSTALL_SUBCATEGORY}"
 
     mkdir --parents -- "$dst_dir_sub"
-    ln -sfn -- "$INSTALL_DIR/.po" "$dst_dir_sub/.po"
 
     # Reset the modification timestamp, to mark the files as "old".
     find "$dst_dir" -type l -lname "$INSTALL_DIR/*" \
         ! -name '[0-9]*' -exec touch -h -d '@0' -- {} +
+
+    ln -sfn -- "$INSTALL_DIR/.po" "$dst_dir_sub/.po"
 
     local dir=""
     local name=""
