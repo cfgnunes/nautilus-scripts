@@ -430,8 +430,8 @@ _get_command() {
 
     # Check for ISO with UDF filesystem.
     if [[ "$archive_type" == "iso" ]] &&
-        dd if="$input_file" bs=2048 skip=16 count=64 2>/dev/null |
-        grep -a -P -q 'NSR0[23]'; then
+        grep -a -P -q 'NSR0[23]' \
+            < <(dd if="$input_file" bs=2048 skip=16 count=64 2>/dev/null); then
         archive_type="iso+udf"
     fi
 

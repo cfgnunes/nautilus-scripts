@@ -4017,7 +4017,7 @@ _get_file_mime() {
 # Description:
 #   This function clears all temporary text storage files.
 _storage_text_clean() {
-    rm -f -- "$TEMP_DIR_STORAGE_TEXT/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_STORAGE_TEXT:?}/"* 2>/dev/null
 }
 
 # Function: _storage_text_read_all

@@ -553,7 +553,7 @@ _install_scripts() {
 
     _echo_info "> $(_i18n 'Copying files...')"
     mkdir --parents -- "$INSTALL_DIR"
-    cp -rf -- "$SCRIPT_DIR/." "$INSTALL_DIR"
+    cp -Rf -- "$SCRIPT_DIR/." "$INSTALL_DIR"
 
     # Remove unselected categories from the install directory.
     if [[ "$OPT_CHOOSE_CATEGORIES" == "true" ]]; then

@@ -286,7 +286,7 @@ __run_add_path_env() {
 __run_check_output() {
     local temp_output="$_TEMP_DIR/check_output.txt"
 
-    rm -f -- "$TEMP_DIR_LOGS/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null
     __create_temp_files
     printf "content" >"$temp_output"
 
@@ -302,7 +302,7 @@ __run_check_output() {
     __test_exit_code "Success without output file check." 0 \
         _check_output "0" "" "$_TEMP_FILE1" ""
 
-    rm -f -- "$TEMP_DIR_LOGS/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null
     __clean_temp_files
 }
 
@@ -1213,23 +1213,23 @@ __run_log_error() {
     local expected_output=""
     local output=""
 
-    rm -f -- "$TEMP_DIR_LOGS/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null
     _log_error "message" "input_file" "std_output" "output_file"
-    output=$(cat -- "$TEMP_DIR_LOGS/"* 2>/dev/null | tail -n +2)
+    output=$(cat -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null | tail -n +2)
     expected_output=" > Input file: input_file"$'\n'" > Output file: output_file"$'\n'" > Error: message"$'\n'" > Standard output:"$'\n'"std_output"
 
     __test_equal "Check the log error content." "$expected_output" "$output"
 
-    rm -f -- "$TEMP_DIR_LOGS/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null
     _log_error "only message" "" "" ""
-    output=$(cat -- "$TEMP_DIR_LOGS/"* 2>/dev/null | tail -n +2)
+    output=$(cat -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null | tail -n +2)
     expected_output=" > Error: only message"
     __test_equal "Omit empty log fields." "$expected_output" "$output"
-    rm -f -- "$TEMP_DIR_LOGS/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null
 }
 
 __run_logs_consolidate() {
-    rm -f -- "$TEMP_DIR_LOGS/"* 2>/dev/null
+    rm -f -- "${TEMP_DIR_LOGS:?}/"* 2>/dev/null
     __test_exit_code "No logs to consolidate." 0 _logs_consolidate ""
 }
 
