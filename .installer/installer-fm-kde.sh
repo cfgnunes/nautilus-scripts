@@ -54,7 +54,7 @@ _install_actions_kio_servicemenus() {
     # -------------------------------------------------------------------------
     mkdir --parents -- "$menus_path" || return 1
 
-    # Set the old files date to 1970, to mark them as "old".
+    # Reset the modification timestamp, to mark the files as "old".
     find "$menus_path" -maxdepth 1 -type f -name "$APP_NAME-*.desktop" \
         -exec touch -d '@0' -- {} +
 
@@ -62,7 +62,7 @@ _install_actions_kio_servicemenus() {
     # there are no new files, stop here and keep the old ones.
     cp --force -- "$temp_dir/$APP_NAME-"*.desktop "$menus_path/" || return 1
 
-    # Delete only the files that still have the old date (the stale ones).
+    # Delete only the files that still have the old date.
     find "$menus_path" -maxdepth 1 -type f -name "$APP_NAME-*.desktop" \
         ! -newermt '@1' -delete
 }
