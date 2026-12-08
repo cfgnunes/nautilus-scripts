@@ -14,7 +14,7 @@ _create_links() {
     find "$dst_dir" -type l -lname "$INSTALL_DIR/*" \
         ! -name '[0-9]*' -exec touch -h -d '@0' -- {} +
 
-    ln -sfn -- "$INSTALL_DIR/.po" "$dst_dir_sub/.po"
+    ln -sfn -- "$INSTALL_DIR/.po" "$dst_dir/.po"
 
     local dir=""
     local name=""
@@ -59,7 +59,6 @@ _create_links() {
 
     # Move shared files to the parent directory if a sub-category is used.
     if [[ -n "$INSTALL_SUBCATEGORY" ]]; then
-        mv -- "$dst_dir_sub/.po" "$dst_dir_sub/.."
         mv -- "$dst_dir_sub/.common-functions.sh" "$dst_dir_sub/.."
         mv -- "$dst_dir_sub/.pkg-map.sh" "$dst_dir_sub/.."
     fi
