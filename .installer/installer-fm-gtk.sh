@@ -52,10 +52,10 @@ _create_links() {
     find "$dst_dir" -type l -lname "$INSTALL_DIR/*" ! -newermt '@1' -delete 2>/dev/null
 
     # Remove broken symlinks left by a previous install.
-    find "$dst_dir_sub" -type l -xtype l -lname "$INSTALL_DIR/*" -delete 2>/dev/null
+    find "$dst_dir" -type l -xtype l -lname "$INSTALL_DIR/*" -delete 2>/dev/null
 
     # Remove empty directories left by a previous install.
-    find "$dst_dir_sub" -type d -empty -delete 2>/dev/null
+    find "$dst_dir" -type d -empty -delete 2>/dev/null
 
     # Move shared files to the parent directory if a sub-category is used.
     if [[ -n "$INSTALL_SUBCATEGORY" ]]; then
