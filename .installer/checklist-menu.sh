@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Description: Display an interactive menu in the terminal.
+# Description: Display a checklist menu in the terminal.
+#
+# Arguments: <tag> <item> <true|false> repeated for each option.
+#
+# Output (stdout): the selected tags, quoted and separated by spaces.
 #
 # Keyboard commands:
 #                       <enter>: Confirms the current selection.
@@ -22,19 +26,23 @@
 #   143 on SIGTERM.
 #
 # Example of usage:
-#   source "multiselect-menu.sh"
-#   labels=("Option A" "Option B")
-#   initial_values=("true" "false")
-#   _multiselect_menu labels initial_values checked_values || return 1
-#   echo "Option A: ${checked_values[0]}"
-#   echo "Option B: ${checked_values[1]}"
+#   source "checklist-menu.sh"
+#   labels=("1" "Option A" true "2" "Option B" false)
+#   choices=$(_checklist_menu "${labels[@]}") || return 1
+#   echo "$choices"
 # =============================================================================
 
-_multiselect_menu() {
-    local -n ref_labels=$1
-    local -n ref_initial_values=$2
-    local -n ref_checked_values=$3
-    local labels_count=${#ref_labels[@]}
+_checklist_menu() {
+    local -a tags=()
+    local -a labels=()
+    local -a initial_values=()
+    while (($# >= 3)); do
+        tags+=("$1")
+        labels+=("$2")
+        initial_values+=("${3,,}")
+        shift 3
+    done
+    local labels_count=${#labels[@]}
 
     # Ensure that the terminal is interactive.
     [[ -t 0 ]] || return 2
@@ -48,14 +56,13 @@ _multiselect_menu() {
     __finish() {
         __restore_terminal
         trap - EXIT TERM HUP INT
-        eval "$old_traps"
     }
     __restore_terminal() {
-        printf "\033[?25h" # Show the cursor.
+        printf "\033[?25h" >&2 # Show the cursor.
         stty "$old_stty" 2>/dev/null
     }
     __cursor_to() {
-        printf "\033[%s;%sH" "$1" "${2:-1}"
+        printf "\033[%s;%sH" "$1" "${2:-1}" >&2
     }
     __get_cursor_row() {
         local row=""
@@ -91,24 +98,22 @@ _multiselect_menu() {
         local prefix=""
 
         local i
-        for i in "${!ref_labels[@]}"; do
+        for i in "${!labels[@]}"; do
             prefix="[ ]"
             [[ ${values[i]} == "true" ]] && prefix=$'[\033[0;32m*\033[0m]'
 
             __cursor_to "$((start_row + i))"
             if ((i == i_cursor)); then
-                printf "%s \033[7m%s\033[27m" "$prefix" "${ref_labels[i]}"
+                printf "%s \033[7m%s\033[27m" "$prefix" "${labels[i]}" >&2
             else
-                printf "%s %s" "$prefix" "${ref_labels[i]}"
+                printf "%s %s" "$prefix" "${labels[i]}" >&2
             fi
         done
     }
 
     # Save the original terminal state to restore later.
     local old_stty=""
-    local old_traps=""
     old_stty=$(stty -g)
-    old_traps=$(trap -p EXIT TERM HUP INT)
 
     # Turn off echoing of characters typed on the terminal.
     stty -echo
@@ -125,13 +130,13 @@ _multiselect_menu() {
     # Process the 'initial_values' parameter.
     local -a values=()
     local i=""
-    for i in "${!ref_labels[@]}"; do
-        values+=("${ref_initial_values[i]:-false}")
-        printf "\n"
+    for i in "${!labels[@]}"; do
+        values+=("${initial_values[i]:-false}")
+        printf "\n" >&2
     done
 
     # Determine the current screen position for overwriting the options.
-    printf '\033[6n'
+    printf '\033[6n' >&2
     if ! last_row=$(__get_cursor_row); then
         __finish
         return 1
@@ -141,7 +146,7 @@ _multiselect_menu() {
     # Main loop of the menu.
     i=0
     local key_cmd=""
-    printf "\033[?25l" # Hide the cursor.
+    printf "\033[?25l" >&2 # Hide the cursor.
     while true; do
         __print_menu "$i"
 
@@ -182,5 +187,10 @@ _multiselect_menu() {
     __cursor_to "$last_row"
     __finish
 
-    ref_checked_values=("${values[@]}")
+    # Output the selected tags.
+    local -a result=()
+    for i in "${!tags[@]}"; do
+        [[ ${values[i]} == "true" ]] && result+=("\"${tags[i]}\"")
+    done
+    printf "%s" "${result[*]}"
 }

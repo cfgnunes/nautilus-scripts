@@ -216,17 +216,15 @@ _on_exit() {
     rm -rf -- "$TEMP_DIR" 2>/dev/null
 }
 trap _on_exit EXIT
+trap "exit 130" INT
 
 _main() {
     # Variables for the main menu.
-    local -a menu_labels=()
-    local -a menu_initial_values=()
-    local -a menu_checked_values=()
+    local -a menu_options=()
+    local menu_choices=""
     # Variables for the categories menu.
-    local -a cat_dirs=()
-    local -a cat_dirs_translated=()
-    local -a cat_initial_values=()
-    local -a cat_checked_values=()
+    local -a cat_args=()
+    local cat_choices=""
 
     _log "[INF] Installation started."
 
@@ -256,21 +254,13 @@ _main() {
     _i18n_initialize
 
     # Available options presented in the interactive menu.
-    menu_labels=(
-        "$(_i18n 'Check for basic dependencies')"
-        "$(_i18n 'Install keyboard accelerators')"
-        "$(_i18n 'Close the file manager to reload configuration')"
-        "$(_i18n 'Install pkgx for dependencies')"
-        "$(_i18n 'Choose script categories to install')"
-    )
-
-    # Default states for the menu options.
-    menu_initial_values=(
-        "$OPT_INSTALL_BASIC_DEPS"
-        "$OPT_INSTALL_ACCELS"
-        "$OPT_CLOSE_FILE_MANAGER"
-        "$OPT_INSTALL_PKGX"
-        "$OPT_CHOOSE_CATEGORIES"
+    # Format: <tag> <label> <default state>.
+    menu_options=(
+        "OPT_INSTALL_BASIC_DEPS" "$(_i18n 'Check for basic dependencies')" "$OPT_INSTALL_BASIC_DEPS"
+        "OPT_INSTALL_ACCELS" "$(_i18n 'Install keyboard accelerators')" "$OPT_INSTALL_ACCELS"
+        "OPT_CLOSE_FILE_MANAGER" "$(_i18n 'Close the file manager to reload configuration')" "$OPT_CLOSE_FILE_MANAGER"
+        "OPT_INSTALL_PKGX" "$(_i18n 'Install pkgx for dependencies')" "$OPT_INSTALL_PKGX"
+        "OPT_CHOOSE_CATEGORIES" "$(_i18n 'Choose script categories to install')" "$OPT_CHOOSE_CATEGORIES"
     )
 
     _echo "$APP_FULL_NAME v$APP_VERSION"
@@ -280,22 +270,17 @@ _main() {
 
     if [[ "$OPT_INTERACTIVE_INSTALL" == "true" ]]; then
         _echo "$(_i18n 'Select the options (<SPACE> to check, <ENTER> to confirm):')"
-        _multiselect_menu \
-            "menu_labels" \
-            "menu_initial_values" \
-            "menu_checked_values" || return 1
+        menu_choices=$(_checklist_menu "${menu_options[@]}") || return 1
+        # Map menu selections into the option variables.
+        local i=0
+        for ((i = 0; i < ${#menu_options[@]}; i += 3)); do
+            printf -v "${menu_options[i]}" "false"
+            [[ " $menu_choices " == *" \"${menu_options[i]}\" "* ]] &&
+                printf -v "${menu_options[i]}" "true"
+        done
     else
         _echo_info "$(_i18n 'Installing in non-interactive mode...')"
-        menu_checked_values=("${menu_initial_values[@]}")
     fi
-
-    # Map menu selections into a comma-separated string of options.
-    OPT_INSTALL_BASIC_DEPS=${menu_checked_values[0]}
-    OPT_INSTALL_ACCELS=${menu_checked_values[1]}
-    OPT_CLOSE_FILE_MANAGER=${menu_checked_values[2]}
-    OPT_INSTALL_PKGX=${menu_checked_values[3]}
-    OPT_CHOOSE_CATEGORIES=${menu_checked_values[4]}
-
     _log_variable "OPT_INSTALL_BASIC_DEPS"
     _log_variable "OPT_INSTALL_ACCELS"
     _log_variable "OPT_CLOSE_FILE_MANAGER"
@@ -308,19 +293,14 @@ _main() {
     # Collect all available script categories (directories).
     local dir=""
     while IFS= read -r -d '' dir; do
-        cat_dirs+=("$dir")
-        cat_dirs_translated+=("$(_i18n "$dir")")
-        cat_initial_values+=("true")
+        cat_args+=("$dir" "$(_i18n "$dir")" "true")
     done < <(_list_scripts_categories)
 
     # If requested, let the user select which categories to install.
     if [[ "$OPT_CHOOSE_CATEGORIES" == "true" ]]; then
         _echo ""
         _echo "$(_i18n 'Select the options (<SPACE> to check, <ENTER> to confirm):')"
-        _multiselect_menu \
-            "cat_dirs_translated" \
-            "cat_initial_values" \
-            "cat_checked_values" || return 1
+        cat_choices=$(_checklist_menu "${cat_args[@]}") || return 1
     fi
 
     # Step 1: Check for basic dependencies.
@@ -337,7 +317,7 @@ _main() {
     _echo_info "$(_i18n 'Installing:')"
     _echo_info "> $(_i18n 'User'): $INSTALL_OWNER"
     _echo_info "> $(_i18n 'Directory'): $INSTALL_DIR"
-    _install_scripts "cat_checked_values" "cat_dirs"
+    _install_scripts "$cat_choices"
     _compat_older_systems
 
     # Step 3: Install file manager configurations.
@@ -566,8 +546,7 @@ _sanitize_string() {
 # -----------------------------------------------------------------------------
 
 _install_scripts() {
-    local -n ref_cat_checked_values=$1
-    local -n ref_cat_dirs=$2
+    local cat_choices=$1
 
     rm -rf -- "$INSTALL_DIR" 2>/dev/null
 
@@ -576,13 +555,13 @@ _install_scripts() {
     cp -rf -- "$SCRIPT_DIR/." "$INSTALL_DIR"
 
     # Remove unselected categories from the install directory.
-    if [[ ${#ref_cat_checked_values[@]} -gt 0 ]]; then
-        local i=0
-        for i in "${!ref_cat_dirs[@]}"; do
-            if [[ ${ref_cat_checked_values[i]} == "false" ]]; then
-                rm -rf -- "$INSTALL_DIR/${ref_cat_dirs[i]:?}"
+    if [[ "$OPT_CHOOSE_CATEGORIES" == "true" ]]; then
+        local dir=""
+        while IFS= read -r -d '' dir; do
+            if [[ " $cat_choices " != *" \"$dir\" "* ]]; then
+                rm -rf -- "$INSTALL_DIR/${dir:?}"
             fi
-        done
+        done < <(_list_scripts_categories)
     fi
 
     # Adjust ownership and permissions. Ensures all files belong to
