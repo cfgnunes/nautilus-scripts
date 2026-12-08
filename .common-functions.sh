@@ -1853,7 +1853,7 @@ _move_file() {
         file_src_id=$(stat -c "%d:%i" -- "$file_src" 2>/dev/null)
         file_dst_id=$(stat -c "%d:%i" -- "$file_dst" 2>/dev/null)
         if [[ "$file_src_id" == "$file_dst_id" &&
-            -z "$(find "$(dirname -- "$file_dst")" -maxdepth 1 \
+            -z "$(find "$(dirname -- "$file_dst")" -mindepth 1 -maxdepth 1 \
                 -name "$(basename -- "$file_dst" | sed 's/[][\*?]/\\&/g')" \
                 -print -quit 2>/dev/null)" ]]; then
             local temp_file=""

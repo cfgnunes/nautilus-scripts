@@ -44,7 +44,7 @@ _create_links() {
             mkdir --parents -- "$destination_path"
             ln -sf -- "$file_path" "$destination_path/$(_i18n "$name")"
         fi
-    done < <(find -L "$INSTALL_DIR" \
+    done < <(find -L "$INSTALL_DIR" -mindepth 1 \
         "${IGNORE_FIND_PATHS[@]}" -print0 2>/dev/null)
 
     # Delete only the files that still have the old date.
