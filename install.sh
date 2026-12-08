@@ -58,6 +58,7 @@ COMPATIBLE_FILE_MANAGERS=(
 # Directories to be ignored during install.
 IGNORE_FIND_PATHS=(
     ! -path "*/.editorconfig"
+    ! -path "*/.shellcheckrc"
     ! -path "*/install.sh"
     ! -path "*/LICENSE.txt"
     ! -path "*/README.md"
