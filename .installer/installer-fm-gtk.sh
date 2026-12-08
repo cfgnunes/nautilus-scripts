@@ -5,13 +5,14 @@
 # =============================================================================
 
 _create_links() {
-    local destination_dir=$1${INSTALL_SUBCATEGORY:+/$INSTALL_SUBCATEGORY}
+    local dst_dir=$1
+    local dst_dir_sub="$dst_dir${INSTALL_SUBCATEGORY:+/$INSTALL_SUBCATEGORY}"
 
-    mkdir --parents -- "$destination_dir"
-    ln -sfn -- "$INSTALL_DIR/.po" "$destination_dir/.po"
+    mkdir --parents -- "$dst_dir_sub"
+    ln -sfn -- "$INSTALL_DIR/.po" "$dst_dir_sub/.po"
 
     # Reset the modification timestamp, to mark the files as "old".
-    find "$1" -type l -lname "$INSTALL_DIR/*" \
+    find "$dst_dir" -type l -lname "$INSTALL_DIR/*" \
         ! -name '[0-9]*' -exec touch -h -d '@0' -- {} +
 
     local dir=""
@@ -30,9 +31,9 @@ _create_links() {
         translated_dir=$(_i18n_translate_path "$dir")
 
         # Create destination path.
-        local destination_path=$destination_dir
+        local destination_path=$dst_dir_sub
         if [[ -n "$translated_dir" ]]; then
-            destination_path="$destination_dir/$translated_dir"
+            destination_path="$dst_dir_sub/$translated_dir"
         fi
 
         if [[ -d "$file_path" ]]; then
@@ -47,19 +48,19 @@ _create_links() {
         "${IGNORE_FIND_PATHS[@]}" -print0 2>/dev/null)
 
     # Delete only the files that still have the old date.
-    find "$1" -type l -lname "$INSTALL_DIR/*" ! -newermt '@1' -delete 2>/dev/null
+    find "$dst_dir" -type l -lname "$INSTALL_DIR/*" ! -newermt '@1' -delete 2>/dev/null
 
     # Remove broken symlinks left by a previous install.
-    find "$destination_dir" -type l -xtype l -lname "$INSTALL_DIR/*" -delete 2>/dev/null
+    find "$dst_dir_sub" -type l -xtype l -lname "$INSTALL_DIR/*" -delete 2>/dev/null
 
     # Remove empty directories left by a previous install.
-    find "$destination_dir" -type d -empty -delete 2>/dev/null
+    find "$dst_dir_sub" -type d -empty -delete 2>/dev/null
 
     # Move shared files to the parent directory if a sub-category is used.
     if [[ -n "$INSTALL_SUBCATEGORY" ]]; then
-        mv -- "$destination_dir/.po" "$destination_dir/.."
-        mv -- "$destination_dir/.common-functions.sh" "$destination_dir/.."
-        mv -- "$destination_dir/.pkg-map.sh" "$destination_dir/.."
+        mv -- "$dst_dir_sub/.po" "$dst_dir_sub/.."
+        mv -- "$dst_dir_sub/.common-functions.sh" "$dst_dir_sub/.."
+        mv -- "$dst_dir_sub/.pkg-map.sh" "$dst_dir_sub/.."
     fi
 }
 
