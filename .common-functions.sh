@@ -634,7 +634,6 @@ _parse_parameters() {
     while IFS='|' read -r name operator value; do
         # Append the new value to the existing variable if the operator is '+'.
         [[ -n "$operator" ]] && value="${!name:-}$value"
-        # Assign the value using 'printf -v' to avoid 'eval'.
         printf -v "$name" '%s' "$value"
     done < <(
         # Put each assignment on its own line ('a=1; b=2').
