@@ -21,9 +21,6 @@
 #   0   if the selection was confirmed.
 #   1   if the user quits with <q> or <esc>.
 #   2   if the terminal is not interactive or input cannot be read.
-#   129 on SIGHUP.
-#   130 on <ctrl>+<c> (SIGINT).
-#   143 on SIGTERM.
 #
 # Example of usage:
 #   source "checklist-menu.sh"
@@ -48,18 +45,14 @@ _checklist_menu() {
     [[ -t 0 ]] || return 2
 
     # Helper functions.
-    __abort() {
-        __cursor_to "$last_row"
-        __finish
-        exit "$1"
-    }
-    __finish() {
-        __restore_terminal
-        trap - EXIT TERM HUP INT
-    }
+    # shellcheck disable=SC2317,SC2329
     __restore_terminal() {
+        local stty=$1
+        local row=$2
+
+        [[ -n $row ]] && __cursor_to "$row"
         printf "\033[?25h" >&2 # Show the cursor.
-        stty "$old_stty" 2>/dev/null
+        stty "$stty" 2>/dev/null
     }
     __cursor_to() {
         printf "\033[%s;%sH" "$1" "${2:-1}" >&2
@@ -121,11 +114,9 @@ _checklist_menu() {
     local last_row=""
     local start_row=""
 
-    # Ensure the terminal is restored on ctrl+c, kill, hangup or any exit.
-    trap "__abort 130" INT
-    trap "__abort 143" TERM
-    trap "__abort 129" HUP
-    trap "__restore_terminal" EXIT
+    # Restore the terminal on any exit.
+    # shellcheck disable=SC2064
+    trap "__restore_terminal '$old_stty'" EXIT
 
     # Process the 'initial_values' parameter.
     local -a values=()
@@ -137,11 +128,10 @@ _checklist_menu() {
 
     # Determine the current screen position for overwriting the options.
     printf '\033[6n' >&2
-    if ! last_row=$(__get_cursor_row); then
-        __finish
-        return 1
-    fi
+    last_row=$(__get_cursor_row) || return 1
     start_row=$((last_row - labels_count))
+    # shellcheck disable=SC2064
+    trap "__restore_terminal '$old_stty' '$last_row'" EXIT
 
     # Main loop of the menu.
     i=0
@@ -150,11 +140,7 @@ _checklist_menu() {
     while true; do
         __print_menu "$i"
 
-        if ! key_cmd=$(__get_key_cmd); then
-            __cursor_to "$last_row"
-            __finish
-            return 1
-        fi
+        key_cmd=$(__get_key_cmd) || return 1
 
         case $key_cmd in
         "confirm")
@@ -175,17 +161,13 @@ _checklist_menu() {
                 values=("${values[@]/*/true}")
             fi
             ;;
-        "quit") __abort 1 ;;
+        "quit") return 1 ;;
         "up") i=$(((i - 1 + labels_count) % labels_count)) ;;
         "down") i=$(((i + 1) % labels_count)) ;;
         "home") i=0 ;;
         "end") i=$((labels_count - 1)) ;;
         esac
     done
-
-    # Set the cursor position back to normal.
-    __cursor_to "$last_row"
-    __finish
 
     # Output the selected tags.
     local -a result=()
