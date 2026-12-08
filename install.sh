@@ -274,9 +274,11 @@ _main() {
         # Map menu selections into the option variables.
         local i=0
         for ((i = 0; i < ${#menu_options[@]}; i += 3)); do
-            printf -v "${menu_options[i]}" "false"
-            [[ " $menu_choices " == *" \"${menu_options[i]}\" "* ]] &&
+            if [[ " $menu_choices " == *" \"${menu_options[i]}\" "* ]]; then
                 printf -v "${menu_options[i]}" "true"
+            else
+                printf -v "${menu_options[i]}" "false"
+            fi
         done
     else
         _echo_info "$(_i18n 'Installing in non-interactive mode...')"
