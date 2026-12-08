@@ -578,8 +578,7 @@ _run_in_sandbox() {
     )
 
     local path=""
-    # bwrap can't mount on symlinks
-    # `readlink -f` is essential for bwrap to work
+    # Resolve symlinks to ensure valid mount targets for Bubblewrap.
     for path in "${sensitive_dirs[@]}"; do
         [[ -d "$path" ]] || continue
         sandbox_args+=(--tmpfs "$(readlink -f -- "$path")")
