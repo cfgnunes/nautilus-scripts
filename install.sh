@@ -182,31 +182,35 @@ _get_parameters_command_line() {
         -P | --no-install-pkgx) OPT_INSTALL_PKGX="false" ;;
         -q | --quiet) OPT_QUIET_INSTALL="true" ;;
         -h | --help)
-            echo "Usage: $0 [options]"
-            echo
-            echo "  -c, --check-dependencies        Check for basic dependencies."
-            echo "  -C, --no-check-dependencies     Do not check for basic dependencies."
-            echo "  -d, --sub-category NAME         Install the scripts in a subcategory."
-            echo "  -f, --close-file-manager        Close file manager after install."
-            echo "  -F, --no-close-file-manager     Do not close file manager after install."
-            echo "  -k, --install-shortcuts         Install keyboard accelerators."
-            echo "  -K, --no-install-shortcuts      Do not install keyboard accelerators."
-            echo "  -n, --non-interactive           Run without prompts."
-            echo "  -q, --quiet                     Suppress all output (silent mode)."
-            echo "  -p, --install-pkgx              Install pkgx for dependencies."
-            echo "  -P, --no-install-pkgx           Do not install pkgx."
-            echo "  -h, --help                      Show this help message and exit."
-            echo
+            _print_help
             exit 0
             ;;
         *)
             echo "Unknown option: $1" >&2
-            echo "Use --help for usage information." >&2
+            _print_help
             exit 1
             ;;
         esac
         shift
     done
+}
+
+_print_help() {
+    echo "Usage: $0 [options]"
+    echo
+    echo "  -c, --check-dependencies        Check for basic dependencies."
+    echo "  -C, --no-check-dependencies     Do not check for basic dependencies."
+    echo "  -d, --sub-category NAME         Install the scripts in a subcategory."
+    echo "  -f, --close-file-manager        Close file manager after install."
+    echo "  -F, --no-close-file-manager     Do not close file manager after install."
+    echo "  -k, --install-shortcuts         Install keyboard accelerators."
+    echo "  -K, --no-install-shortcuts      Do not install keyboard accelerators."
+    echo "  -n, --non-interactive           Run without prompts."
+    echo "  -q, --quiet                     Suppress all output (silent mode)."
+    echo "  -p, --install-pkgx              Install pkgx for dependencies."
+    echo "  -P, --no-install-pkgx           Do not install pkgx."
+    echo "  -h, --help                      Show this help message and exit."
+    echo
 }
 
 # -----------------------------------------------------------------------------
