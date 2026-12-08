@@ -10,6 +10,10 @@ _create_links() {
     mkdir --parents -- "$destination_dir"
     ln -sfn -- "$INSTALL_DIR/.po" "$destination_dir/.po"
 
+    # Reset the modification timestamp, to mark the files as "old".
+    find "$1" -type l -lname "$INSTALL_DIR/*" \
+        ! -name '[0-9]*' -exec touch -h -d '@0' -- {} +
+
     local dir=""
     local name=""
     local relative_path=""
@@ -41,6 +45,9 @@ _create_links() {
         fi
     done < <(find -L "$INSTALL_DIR" \
         "${IGNORE_FIND_PATHS[@]}" -print0 2>/dev/null)
+
+    # Delete only the files that still have the old date.
+    find "$1" -type l -lname "$INSTALL_DIR/*" ! -newermt '@1' -delete 2>/dev/null
 
     # Remove broken symlinks left by a previous install.
     find "$destination_dir" -type l -xtype l -lname "$INSTALL_DIR/*" -delete 2>/dev/null
