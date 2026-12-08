@@ -216,7 +216,6 @@ _on_exit() {
     rm -rf -- "$TEMP_DIR" 2>/dev/null
 }
 trap _on_exit EXIT
-trap "exit 130" INT
 
 _main() {
     # Variables for the main menu.
