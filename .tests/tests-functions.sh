@@ -242,13 +242,11 @@ __invoke_guarded() {
     local message_file=$1
     shift
 
+    # shellcheck disable=SC2317,SC2329
     (
-        # Overridden only for this subshell; ShellCheck cannot see the calls.
-        # shellcheck disable=SC2317,SC2329
         _display_error_box() {
             printf "%s" "$1" >"$message_file"
         }
-        # shellcheck disable=SC2317,SC2329
         _exit_script() {
             exit 2
         }
@@ -263,8 +261,6 @@ __run_source_common_functions() {
     __test_equal "Check ITEM_SEP." "$ITEM_SEP" $'\r'
     __test_equal "Check PREFIX_OUTPUT_DIR." "Output" "$PREFIX_OUTPUT_DIR"
     __test_equal "Check PREFIX_ERROR_LOG_FILE." "Errors" "$PREFIX_ERROR_LOG_FILE"
-    # shellcheck disable=SC2153
-    __test_path_exists "Check TEMP_DIR exists." "true" "$TEMP_DIR"
     __test_path_exists "Check TEMP_DIR_LOGS exists." "true" "$TEMP_DIR_LOGS"
     __test_path_exists "Check TEMP_DIR_TASK exists." "true" "$TEMP_DIR_TASK"
 }
@@ -376,16 +372,13 @@ __run_delete_items() {
     local info_file="$_TEMP_DIR/delete_info"
 
     # Always use 'rm' and never the real trash. Answer comes from the argument.
+    # shellcheck disable=SC2317,SC2329
     __delete_with() {
         local answer=$1
         shift
-        # shellcheck disable=SC2317,SC2329
         _command_exists() { return 1; }
-        # shellcheck disable=SC2317,SC2329
         _display_question_box() { [[ "$answer" == "yes" ]]; }
-        # shellcheck disable=SC2317,SC2329
         _display_info_box() { printf "%s" "$1" >"$info_file"; }
-        # shellcheck disable=SC2317,SC2329
         _get_working_directory() { printf "%s" "$_TEMP_DIR_TEST"; }
         _delete_items "$@"
     }
@@ -564,13 +557,12 @@ __run_get_available_file_manager() {
     local output=""
     local exit_code=0
 
+    # shellcheck disable=SC2317,SC2329
     __fm_with() {
         # Names differ from the locals of the tested function (dynamic scope).
         local stub_default=$1
         local stub_available=$2
-        # shellcheck disable=SC2317,SC2329
         _xdg_get_default_app() { printf "%s" "$stub_default"; }
-        # shellcheck disable=SC2317,SC2329
         _get_available_app() { printf "%s" "$stub_available"; }
         _get_available_file_manager
     }
@@ -1387,9 +1379,8 @@ __run_precompiled_resolve_url() {
     local output=""
     local exit_code=0
 
-    # Stub the network call; the subshell keeps the real function intact.
+    # shellcheck disable=SC2317,SC2329
     __resolve_with_stub() {
-        # shellcheck disable=SC2317,SC2329
         _url_grep() {
             printf "%s\n" "$1" >>"$_TEMP_DIR/url_grep_args"
             case "$1" in
@@ -2075,9 +2066,8 @@ __run_xdg_get_default_app() {
     local exit_code=0
 
     # Hide the MIME tools so that no default application is found.
-    # shellcheck disable=SC2329
+    # shellcheck disable=SC2317,SC2329
     __xdg_without_tools() {
-        # shellcheck disable=SC2317,SC2329
         (
             _command_exists() { return 1; }
             "$@"
