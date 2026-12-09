@@ -988,6 +988,7 @@ declare -A PRECOMPILED_URL=(
         x86_64:  github|pdfcpu/pdfcpu|https.*/pdfcpu.*linux.*x86.64.*\.tar\.\w*
         aarch64: github|pdfcpu/pdfcpu|https.*/pdfcpu.*linux.*arm64.*\.tar\.\w*
         armv7l:  github|pdfcpu/pdfcpu|https.*/pdfcpu.*linux.*armv7.*\.tar\.\w*
+        i686:    github|pdfcpu/pdfcpu|https.*/pdfcpu.*linux.*i386.*\.tar\.\w*
     "
 
     ["rayomd"]="
