@@ -2285,4 +2285,5 @@ __run_run_in_sandbox() {
         "true" "$([[ -e "$HOME/sandbox_test" ]] && echo true || echo false)"
     rm -f -- "$HOME/sandbox_test"
 }
+
 _main "$@"
