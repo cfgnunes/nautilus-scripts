@@ -45,7 +45,7 @@ _checklist_menu() {
     [[ -t 0 ]] || return 2
 
     # Helper functions.
-    # shellcheck disable=SC2317,SC2329
+    # shellcheck disable=SC2329
     __restore_terminal() {
         local stty=$1
         local row=$2

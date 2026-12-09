@@ -161,7 +161,6 @@ _cleanup_on_exit() {
     local items_to_remove=""
     items_to_remove=$(cat -- "$TEMP_DIR_ITEMS_TO_REMOVE/"* 2>/dev/null)
 
-    # shellcheck disable=SC2016
     printf "%s" "$items_to_remove" | xargs \
         --no-run-if-empty \
         --delimiter="$ITEM_SEP" \

@@ -242,7 +242,7 @@ __invoke_guarded() {
     local message_file=$1
     shift
 
-    # shellcheck disable=SC2317,SC2329
+    # shellcheck disable=SC2329
     (
         _display_error_box() {
             printf "%s" "$1" >"$message_file"
@@ -372,7 +372,7 @@ __run_delete_items() {
     local info_file="$_TEMP_DIR/delete_info"
 
     # Always use 'rm' and never the real trash. Answer comes from the argument.
-    # shellcheck disable=SC2317,SC2329
+    # shellcheck disable=SC2329
     __delete_with() {
         local answer=$1
         shift
@@ -557,7 +557,7 @@ __run_get_available_file_manager() {
     local output=""
     local exit_code=0
 
-    # shellcheck disable=SC2317,SC2329
+    # shellcheck disable=SC2329
     __fm_with() {
         # Names differ from the locals of the tested function (dynamic scope).
         local stub_default=$1
@@ -1379,7 +1379,7 @@ __run_precompiled_resolve_url() {
     local output=""
     local exit_code=0
 
-    # shellcheck disable=SC2317,SC2329
+    # shellcheck disable=SC2329
     __resolve_with_stub() {
         _url_grep() {
             printf "%s\n" "$1" >>"$_TEMP_DIR/url_grep_args"
@@ -2066,7 +2066,7 @@ __run_xdg_get_default_app() {
     local exit_code=0
 
     # Hide the MIME tools so that no default application is found.
-    # shellcheck disable=SC2317,SC2329
+    # shellcheck disable=SC2329
     __xdg_without_tools() {
         (
             _command_exists() { return 1; }

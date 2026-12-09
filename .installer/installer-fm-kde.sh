@@ -44,7 +44,6 @@ _install_actions_kio_servicemenus() {
         _kio_servicemenu_create_file \
         _list_traslation_files
 
-    # shellcheck disable=SC2016
     _list_scripts | xargs --null --no-run-if-empty --max-procs="$max_procs" \
         -I {} bash -c '_kio_servicemenu_create_file "$1" "$2"' _ {} \
         "$temp_dir" || return 1

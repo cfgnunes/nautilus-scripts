@@ -112,7 +112,6 @@ _install_actions_pcmanfm() {
         _sanitize_string
 
     # Sub-categories (sub-menus).
-    # shellcheck disable=SC2016
     find -L "$INSTALL_DIR" -mindepth 1 -type d \
         "${IGNORE_FIND_PATHS[@]}" -print0 2>/dev/null |
         xargs --null --no-run-if-empty --max-procs="$max_procs" \
@@ -120,7 +119,6 @@ _install_actions_pcmanfm() {
             "$temp_dir" || return 1
 
     # Scripts (actions).
-    # shellcheck disable=SC2016
     _list_scripts | xargs --null --no-run-if-empty --max-procs="$max_procs" \
         -I {} bash -c '_pcmanfm_create_action_file "$1" "$2"' _ {} \
         "$temp_dir" || return 1
