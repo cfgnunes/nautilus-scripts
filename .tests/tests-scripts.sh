@@ -1006,7 +1006,7 @@ _main() {
     echo "Content of 'Test'." >"$temp_dir/Test crc32 prefix.txt"
     checksum=$(rhash --printf="%{crc32}" -- "$temp_dir/Test crc32 prefix.txt")
     __test_script "Rename files/Rename: Add CRC32 prefix" "empty" \
-        "($checksum) Test crc32 prefix.txt" \
+        "$checksum - Test crc32 prefix.txt" \
         "$temp_dir/Test crc32 prefix.txt"
 
     __test_begin
