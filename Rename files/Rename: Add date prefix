@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# install_mime_type=all/allfiles;
+# install_icon_kde=edit-rename
+
+# Source the file '.common-functions.sh'.
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+ROOT_DIR=$(grep --only-matching "^.*scripts[^/]*" <<<"$SCRIPT_DIR")
+source "$ROOT_DIR/.common-functions.sh"
+
+_main() {
+    local -a input_files=()
+    local output_dir=""
+
+    _display_wait_box ""
+    _get_files "par_type=file" "input_files"
+
+    # Execute the function '_main_task' for each file in parallel.
+    _run_task_parallel "input_files" "$output_dir"
+    _display_result_box ""
+}
+
+_main_task() {
+    local input_file=$1
+    local output_dir=$2
+    local output_file=""
+    local dir=""
+    local filename=""
+    local std_output=""
+    local exit_code=1
+
+    dir=$(dirname -- "$input_file")
+    filename=$(basename -- "$input_file")
+
+    # Get the modification date of the file (YYYY-MM-DD).
+    std_output=$(date --reference="$input_file" "+%Y-%m-%d" 2>&1)
+    exit_code=$?
+
+    # Accept only a valid date. Warnings captured by '2>&1' or
+    # an empty output are treated as failures.
+    if ((exit_code == 0)) && [[ ! "$std_output" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        exit_code=1
+    fi
+    _check_output "$exit_code" "$std_output" "$input_file" "" || return 1
+
+    # If a YYYY-MM-DD prefix already exists, replace it.
+    if [[ "$filename" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}[[:space:]]+-[[:space:]]+(.+)$ ]]; then
+        filename=${BASH_REMATCH[1]}
+    fi
+    output_file="$std_output - $filename"
+
+    # Skip renaming if the file already has the correct date prefix.
+    [[ "$(basename -- "$input_file")" == "$output_file" ]] && return 0
+
+    _move_file "skip" "$input_file" "$dir/$output_file" || return 1
+}
+
+_main "$@"

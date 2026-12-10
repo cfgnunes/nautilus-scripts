@@ -1010,6 +1010,12 @@ _main() {
         "$temp_dir/Test crc32 prefix.txt"
 
     __test_begin
+    echo "Content of 'Test'." >"$temp_dir/Test date prefix.txt"
+    touch -d "2021-03-04 12:00" "$temp_dir/Test date prefix.txt"
+    __test_script "Rename files/Rename: Add date prefix" "empty" \
+        "2021-03-04 - Test date prefix.txt" \
+        "$temp_dir/Test date prefix.txt"
+    __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test-rename.txt"
     __test_script "Rename files/Rename: Change dashes to spaces" "empty" \
         "Test rename.txt" "$temp_dir/Test-rename.txt"
