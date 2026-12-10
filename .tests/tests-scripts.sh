@@ -872,7 +872,7 @@ _main() {
         -DateTimeOriginal="2020:01:02 03:04:05" \
         -- "$temp_dir/Test image.jpg" >/dev/null
     __test_script "Image/Image: Metadata/Image: Rename from metadata" \
-        "empty" "2020-01-02_03-04-05_Test image.jpg" \
+        "empty" "2020-01-02_03-04-05 - Test image.jpg" \
         "$temp_dir/Test image.jpg"
     __check_path_missing "$temp_dir/Test image.jpg"
 
