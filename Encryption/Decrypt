@@ -38,29 +38,34 @@ _main_task() {
 
     output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=strip")
 
+    # Decrypt into a temporary local directory.
+    local temp_dir_extract=""
+    temp_dir_extract=$(_make_temp_dir_local "$output_dir" "$output_file") || return 1
+    local temp_file=""
+    temp_file="$temp_dir_extract/$(basename -- "$output_file")"
+
     # Run the main process.
-    std_output=$(gpg --batch --yes --decrypt --output "$output_file" -- "$input_file" 2>&1)
-    _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
+    std_output=$(gpg --batch --yes --decrypt --output "$temp_file" -- "$input_file" 2>&1)
+    _check_output "$?" "$std_output" "$input_file" "$temp_file" || return 1
 
     # If the output file is a tar archive, extract it.
     local file_mime=""
-    file_mime=$(_get_file_mime "$output_file")
+    file_mime=$(_get_file_mime "$temp_file")
     if [[ "$file_mime" == "application/x-tar" ]]; then
         # Create a temporary local directory for extraction.
-        local basename=""
-        local temp_dir_local=""
-        basename=$(basename -- "$input_file")             # Remove the path.
-        basename=$(_strip_filename_extension "$basename") # Remove the extension.
-        temp_dir_local=$(_make_temp_dir_local "$output_dir" ".$basename") || return 1
+        local temp_dir_extract_tar=""
+        temp_dir_extract_tar=$(_make_temp_dir_local "$output_dir" "$output_file") || return 1
 
-        _directory_push "$temp_dir_local" || return 1
+        _directory_push "$temp_dir_extract_tar" || return 1
         std_output=$(_run_in_sandbox "$output_dir" "false" \
-            tar --extract --file="$output_file" 2>&1)
+            tar --extract --file="$temp_file" 2>&1)
         _check_output "$?" "$std_output" "$input_file" "" || return 1
         _directory_pop || return 1
-        rm -f -- "$output_file"
-        mv -- "$temp_dir_local" "$output_file"
+        mv -- "$temp_dir_extract_tar" "$output_file"
+    else
+        mv -- "$temp_file" "$output_file"
     fi
+    rm -rf -- "$temp_dir_extract"
 }
 
 _main "$@"

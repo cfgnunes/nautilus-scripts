@@ -1762,22 +1762,24 @@ _make_temp_dir() {
 #
 # Description:
 #   This function creates a temporary directory in a location and returns its
-#   path. The directory is created using 'mktemp', with a custom prefix
-#   (basename). It also generates a temporary file to track the directory to be
-#   removed later.
+#   path. The directory is created using 'mktemp', as a directory named
+#   '<basename>.XXXXXXXX.tmp'. It also generates a temporary file to track the
+#   directory to be removed later.
 #
 # Parameters:
 #   $1 (output_dir): The directory where the temporary directory will be
 #      created.
-#   $2 (basename): The prefix for the temporary directory name.
+#   $2 (basename): The name used in the temporary directory name.
 _make_temp_dir_local() {
     local output_dir=$1
     local basename=$2
     local temp_dir=""
     local item_remove=""
 
+    basename=$(basename -- "$basename")
+
     temp_dir=$(mktemp --directory \
-        --tmpdir="$output_dir" "$basename.XXXXXXXX.tmp") || return 1
+        --tmpdir="$output_dir" ".$basename.XXXXXXXX.tmp") || return 1
 
     # Remember to remove this directory after exit.
     item_remove=$(mktemp --tmpdir="$TEMP_DIR_ITEMS_TO_REMOVE" 2>/dev/null) ||

@@ -1242,11 +1242,11 @@ __run_make_temp_dir_local() {
     local output=""
 
     __create_temp_files
-    temp_dir=$(_make_temp_dir_local "$_TEMP_DIR_TEST" "local_test")
+    temp_dir=$(_make_temp_dir_local "$_TEMP_DIR_TEST" "/usr/local_test.bak")
     __test_path_exists "Create local temporary directory." "true" "$temp_dir"
     output=$(basename -- "$temp_dir")
-    __test_equal "Directory uses custom prefix." "local_test." \
-        "${output:0:11}"
+    __test_equal "Directory uses custom prefix." ".local_test.bak" \
+        "${output:0:15}"
     output=$(cat -- "$TEMP_DIR_ITEMS_TO_REMOVE/"* 2>/dev/null)
     __test_equal "Directory is scheduled for removal." "true" \
         "$(grep --quiet --fixed-strings "$temp_dir" <<<"$output" &&
