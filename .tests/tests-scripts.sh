@@ -233,7 +233,7 @@ __generate_fixture_targz() {
     echo "Content of 'Test archive'." >"$side/Test archive 1"
     echo "Content of 'Test archive 2'." >"$side/Test archive 2"
     (
-        cd -- "$side" || exit 1
+        cd -- "$side" || return 1
         tar --create --gzip --file="$dest" -- \
             "Test archive 1" "Test archive 2"
     )
@@ -545,7 +545,7 @@ _main() {
     __check_file_nonempty "$temp_dir/Test flatten/Deep file.txt"
     __check_path_missing "$temp_dir/Test flatten/Sub dir"
     (
-        cd -- "$temp_dir/Test flatten" || exit 1
+        cd -- "$temp_dir/Test flatten" || return 1
         bash undo-flatten.sh
     )
     __check_file_nonempty "$temp_dir/Test flatten/Keep file.txt"

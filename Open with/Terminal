@@ -65,7 +65,7 @@ _open_local_directory() {
     if [[ "$app" == "ptyxis" ]]; then
         "$app" --new-window --working-directory "$directory" &
     else
-        cd -- "$directory" || exit 1
+        cd -- "$directory" || return 1
         unset "OLDPWD"
         "$app" &
     fi

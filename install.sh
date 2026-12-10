@@ -421,7 +421,7 @@ _bootstrap_repository() {
     # Run the installer from the extracted directory.
     _echo_info "Running installation from extracted files..."
     _echo ""
-    cd "$extracted_dir" || exit 1
+    cd "$extracted_dir" || return 1
     bash install.sh "$@"
     install_exit=$?
 
