@@ -65,15 +65,14 @@ _main_task() {
     fi
     _check_output "$exit_code" "$std_output" "$input_file" "" || return 1
 
-    # If an 8-hex CRC32 prefix already exists:
-    # keep it when correct, otherwise replace.
+    # If an 8-hex CRC32 prefix already exists, replace it.
     if [[ "$filename" =~ ^([0-9a-fA-F]{8})[[:space:]]+-[[:space:]]+(.*)$ ]]; then
-        local old_crc="${BASH_REMATCH[1]}"
-        local base_name="${BASH_REMATCH[2]}"
-        [[ "${old_crc,,}" == "${std_output,,}" ]] && return 0
-        filename=$base_name
+        filename=${BASH_REMATCH[2]}
     fi
     output_file="$std_output - $filename"
+
+    # Skip renaming if the file already has the correct CRC32 prefix.
+    [[ "$(basename -- "$input_file")" == "$output_file" ]] && return 0
 
     _move_file "skip" "$input_file" "$dir/$output_file" || return 1
 }
