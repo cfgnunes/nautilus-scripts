@@ -40,7 +40,7 @@ _main_task() {
         # Archive the directory contents without the parent directory.
         _directory_push "$input_file" || return 1
 
-        # Include hidden files in the archive.
+        # Include hidden items in the archive.
         shopt -s dotglob
         items=(*)
         shopt -u dotglob
