@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "이름 변경: CRC32 접두사 추가"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "이름 변경: 날짜 접두사 추가"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "이름 변경: 접두사 제거"
 
@@ -1545,14 +1549,6 @@ msgstr "파일 유형 표시"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "이미지: 메타데이터 표시"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG: SVGZ로 압축"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG: SVGZ 압축 해제"
 
 #: Menu
 msgid "SVG: Convert to PDF"

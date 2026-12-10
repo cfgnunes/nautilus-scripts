@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "שינוי שם: הוספת קידומת CRC32"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "שינוי שם: הוספת קידומת תאריך"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "שינוי שם: הסרת קידומות"
 
@@ -1545,14 +1549,6 @@ msgstr "הצגת סוגי קבצים"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "תמונה: הצגת נתוני על"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "קובץ SVG: דחיסה לקובץ SVGZ"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "קובצי SVG: פרישׂת קובץ SVGZ דחוס"
 
 #: Menu
 msgid "SVG: Convert to PDF"

@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "名前変更：CRC32プレフィックスを追加"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "名前変更：日付プレフィックスを追加"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "名前変更：プレフィックスを削除"
 
@@ -1545,14 +1549,6 @@ msgstr "ファイルタイプを表示"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "画像：メタデータを表示"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG：SVGZに圧縮"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG：SVGZを解凍"
 
 #: Menu
 msgid "SVG: Convert to PDF"

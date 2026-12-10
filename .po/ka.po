@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "სახელის გადარქმევა: CRC32 პრეფიქსის დამატება"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "სახელის გადარქმევა: თარიღის პრეფიქსის დამატება"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "სახელის გადარქმევა: პრეფიქსების მოცილება"
 
@@ -1545,14 +1549,6 @@ msgstr "ფაილის ტიპების ჩვენება"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "გამოსახულება: მეტამონაცემების ჩვენება"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG: შეკუმშვა SVGZ-ში"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG: SVGZ-ის გაშლა"
 
 #: Menu
 msgid "SVG: Convert to PDF"

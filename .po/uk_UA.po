@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "Перейменувати: додати префікс CRC32"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "Перейменувати: додати префікс з датою"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "Перейменувати: прибрати префікси"
 
@@ -1545,14 +1549,6 @@ msgstr "Показати типи файлів"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "Зображення: показати метадані"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG: стиснути в SVGZ"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG: розпакувати SVGZ"
 
 #: Menu
 msgid "SVG: Convert to PDF"

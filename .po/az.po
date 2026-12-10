@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "Adını dəyiş: CRC32 prefiksi əlavə et"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "Adını dəyiş: Tarix prefiksi əlavə et"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "Adını dəyiş: Prefiksləri sil"
 
@@ -1545,14 +1549,6 @@ msgstr "Fayl növlərini göstər"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "Şəkil: metaməlumatını göstər"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG: SVGZ formatına sıxışdır"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG: SVGZ formatından çıxar"
 
 #: Menu
 msgid "SVG: Convert to PDF"

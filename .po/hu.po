@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "Átnevezés: CRC32 előtag hozzáadása"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "Átnevezés: Dátum előtag hozzáadása"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "Átnevezés: előtagok eltávolítása"
 
@@ -1545,14 +1549,6 @@ msgstr "Fájltípusok megjelenítése"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "Kép: metaadatok megjelenítése"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG: tömörítés SVGZ-be"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG: SVGZ kibontása"
 
 #: Menu
 msgid "SVG: Convert to PDF"

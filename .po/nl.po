@@ -1487,6 +1487,10 @@ msgid "Rename: Add CRC32 prefix"
 msgstr "Naam wĳzigen: CRC32-voorvoegsel toevoegen"
 
 #: Menu
+msgid "Rename: Add date prefix"
+msgstr "Naam wĳzigen: Datumvoorvoegsel toevoegen"
+
+#: Menu
 msgid "Rename: Remove prefixes"
 msgstr "Naam wĳzigen: voorvoegsels wissen"
 
@@ -1545,14 +1549,6 @@ msgstr "Bestandstypen tonen"
 #: Menu
 msgid "Image: Show metadata"
 msgstr "Afbeelding: metagegevens tonen"
-
-#: Menu
-msgid "SVG: Compress to SVGZ"
-msgstr "SVG: comprimeren naar svgz"
-
-#: Menu
-msgid "SVG: Decompress SVGZ"
-msgstr "SVG: svgz decomprimeren"
 
 #: Menu
 msgid "SVG: Convert to PDF"
