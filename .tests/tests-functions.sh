@@ -1373,6 +1373,9 @@ __run_parse_parameters() {
     _parse_parameters "other=1; par_e='a;b'"
     __test_equal "Value with ';' is kept." "a;b" "$par_e"
     __test_equal "Name without 'par_' prefix is accepted." "1" "$other"
+    _parse_parameters "par_a='a|'
+        par_a+='a|'"
+    __test_equal "Value with '|' is kept." "a|a|" "$par_a"
 }
 
 __run_precompiled_resolve_url() {

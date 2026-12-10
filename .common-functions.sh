@@ -628,18 +628,18 @@ _parse_parameters() {
     local operator=""
     local value=""
 
-    # The 'sed' prints each assignment as a 'name|operator|value' line.
-    while IFS='|' read -r name operator value; do
+    # The 'sed' prints each assignment as a 'name/operator/value' line.
+    while IFS=$COL_SEP read -r name operator value; do
         # Append the new value to the existing variable if the operator is '+'.
         [[ -n "$operator" ]] && value="${!name:-}$value"
         printf -v "$name" '%s' "$value"
     done < <(
         # Put each assignment on its own line ('a=1; b=2').
         sed -E 's/;\s*(\w+\+?=)/\n\1/g' <<<"$parameters" |
-            # Trim, remove outer quotes and print only 'name|operator|value'.
-            sed -E -n 's/^\s+//; s/(\s|;)+$//
-                s/^(\w+\+?=)(["'\''])(.*)\2$/\1\3/
-                s/^(\w+)(\+?)=/\1|\2|/p'
+            # Trim, remove outer quotes and print only 'name/operator/value'.
+            sed -E -n "s/^\s+//; s/(\s|;)+$//
+                s/^(\w+\+?=)([\"'])(.*)\2$/\1\3/
+                s/^(\w+)(\+?)=/\1$COL_SEP\2$COL_SEP/p"
     )
 }
 
