@@ -33,7 +33,6 @@ _main_task() {
     local output_dir=$2
     local ids_encrypt=$3
     local output_file=""
-    local std_output=""
 
     # Determine if the input is a directory or a file.
     if [[ -d "$input_file" ]]; then
@@ -49,31 +48,8 @@ _main_task() {
         output_file=$(_get_output_filename "$input_file" "$output_dir" \
             "par_extension_opt=append; par_extension=tar.gpg")
 
-        # Create a temporary local directory for archiving.
-        local basename=""
-        local temp_dir_local=""
-        basename=$(basename -- "$input_file")             # Remove the path.
-        basename=$(_strip_filename_extension "$basename") # Remove the extension.
-        temp_dir_local=$(_make_temp_dir_local "$output_dir" ".$basename") || return 1
-
-        # Archive the contents of the directory into a temporary tar file.
-        local temp_archive="$temp_dir_local/archive.tar"
-        _directory_push "$input_file" || return 1
-        local -a items=()
-        # Include hidden files in the archive.
-        shopt -s dotglob
-        items=(*)
-        shopt -u dotglob
-        std_output=$(_run_in_sandbox "$output_dir" "false" \
-            tar -cf "$temp_archive" -- "${items[@]}" 2>&1)
-        _check_output "$?" "$std_output" "$input_file" "$temp_archive" || return 1
-        _directory_pop || return 1
-
-        # Encrypt the archived file using GPG.
-        _run_gpg "$temp_archive" "$output_file" "$ids_encrypt"
-
-        # Remove the temporary directory (local directory).
-        rm -rf -- "$temp_dir_local"
+        # Archive the directory and encrypt it in a single pipeline (tar | gpg).
+        _run_gpg "$input_file" "$output_file" "$ids_encrypt"
     else
         # Generate the output filename for regular files.
         output_file=$(_get_output_filename "$input_file" "$output_dir" \
@@ -89,6 +65,7 @@ _run_gpg() {
     local output_file=$2
     local ids_encrypt=$3
     local std_output=""
+    local exit_code=0
 
     IFS=$ITEM_SEP
 
@@ -96,12 +73,30 @@ _run_gpg() {
     read -r -a ids <<<"$ids_encrypt"
     local -a recipients=("${ids[@]/#/--recipient=}")
 
-    std_output=$(gpg --batch --yes \
-        --encrypt "${recipients[@]}" \
-        --output "$output_file" \
-        -- "$input_file" 2>&1)
-
-    _check_output "$?" "$std_output" "$input_file" "$output_file" || return 1
+    local -a gpg_args=(
+        --batch --yes
+        --encrypt "${recipients[@]}"
+        --output "$output_file"
+    )
+    if [[ -d "$input_file" ]]; then
+        # Stream the directory as a tar archive directly into GPG.
+        std_output=$(
+            set -o pipefail
+            cd -- "$input_file" || return 1
+            # Include hidden items in the archive.
+            shopt -s dotglob
+            items=(*)
+            {
+                _run_in_sandbox "" "false" tar -cf - -- "${items[@]}" |
+                    gpg "${gpg_args[@]}"
+            } 2>&1
+        )
+        exit_code=$?
+    else
+        std_output=$(gpg "${gpg_args[@]}" -- "$input_file" 2>&1)
+        exit_code=$?
+    fi
+    _check_output "$exit_code" "$std_output" "$input_file" "$output_file" || return 1
 }
 
 _import_key() {
