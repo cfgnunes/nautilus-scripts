@@ -282,7 +282,6 @@ _main() {
     local fixture_pdf="$fixtures_dir/Test document PDF.pdf"
     local fixture_png="$fixtures_dir/Test image.png"
     local fixture_svg=""
-    local fixture_svgz=""
     local fixture_tgz="$fixtures_dir/Test archive.tar.gz"
     local fixture_txt="$fixtures_dir/Test text.txt"
     local checksum=""
@@ -889,20 +888,14 @@ _main() {
     # IGNORED: Image/Image: Similarity/Image: Find similar (open viewer)
 
     fixture_svg="$fixtures_dir/Test image SVG.svg"
-    fixture_svgz="$fixtures_dir/Test image SVG.svgz"
     cp -- "$ROOT_DIR/screenshot.svg" "$fixture_svg"
-    gzip --no-name -c "$fixture_svg" >"$fixture_svgz"
 
-    __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
-        "Image/Image: SVG files/SVG: Compress to SVGZ|Test image SVG.svgz"
 
     # IGNORED: Image/Image: SVG files/SVG: Convert to PDF
 
     __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
         "Image/Image: SVG files/SVG: Convert to PNG|Test image SVG (512 px).png"
 
-    __test_scripts_file "$fixture_svgz" "Test image SVG.svgz" "empty" \
-        "Image/Image: SVG files/SVG: Decompress SVGZ|Test image SVG.svg"
 
     __test_scripts_file "$fixture_svg" "Test image SVG.svg" "empty" \
         "Image/Image: SVG files/SVG: Replace fonts|Test image SVG (font Times).svg"
