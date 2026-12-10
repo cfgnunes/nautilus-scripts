@@ -27,7 +27,6 @@ _main_task() {
     local filename=""
     local filename_base=""
     local filename_extension=""
-    local regex="^(\([^)]*\)|\[[^]]*\])[[:space:]]+(.*)$"
 
     dir=$(dirname -- "$input_file")
     filename=$(basename -- "$input_file")
@@ -41,24 +40,13 @@ _main_task() {
         filename_extension=$(_get_filename_extension "$filename")
     fi
 
-    # Remove a leading "(...)" or "[...]" block as a single prefix, otherwise
-    # the first space-separated word.
-    if [[ "$filename_base" =~ $regex ]]; then
-        filename_base="${BASH_REMATCH[2]}"
-        filename_base=${filename_base#"${filename_base%%[![:space:]]*}"}
-        filename_base=${filename_base%"${filename_base##*[![:space:]]}"}
-        [[ -z "$filename_base" ]] && return 0
-        output_file="$filename_base$filename_extension"
-    else
-        filename_base=${filename_base#"${filename_base%%[![:space:]]*}"}
-        filename_base=${filename_base%"${filename_base##*[![:space:]]}"}
-        # Single word: nothing to remove.
-        [[ "$filename_base" != *[[:space:]]* ]] && return 0
-        # Remove the first word and the whitespace after it.
-        filename_base=${filename_base#"${filename_base%%[[:space:]]*}"}
-        filename_base=${filename_base#"${filename_base%%[![:space:]]*}"}
-        output_file="$filename_base$filename_extension"
-    fi
+    # Remove a leading "(...)" or "[...]" block, otherwise the first word.
+    filename_base=$(sed -E '
+        s/^\s+//
+        s/^(\([^)]*\)|\[[^]]*\]|\S+)(\s|\s-\s|\s_\s)+//
+    ' <<<"$filename_base")
+    output_file="$filename_base$filename_extension"
+    [[ -z "$filename_base" || "$output_file" == "$filename" ]] && return 0
 
     # Run the main process.
     _move_file "skip" "$input_file" "$dir/$output_file" || return 1
