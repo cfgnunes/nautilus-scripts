@@ -32,27 +32,32 @@ _main_task() {
     local std_output=""
     local exit_code=0
     local param="core.sshCommand=ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=3"
-    local ssh_url=$input_file
 
     # Determine the directory name for cloning.
-    local dir_name=${ssh_url##*/}
+    local dir_name=${input_file##*/}
     dir_name=$(_get_output_filename "$output_dir/${dir_name%.git}" "$output_dir" "par_extension_opt=preserve")
 
-    # Run the main process.
     # Attempt 1: Try cloning using SSH.
-    #   https://host/owner/repo.git -> git@host:owner/repo.git
-    if [[ "$ssh_url" =~ ^https?://([^/@]+)/(.*)$ ]]; then
-        ssh_url="git@${BASH_REMATCH[1]}:${BASH_REMATCH[2]}"
-    fi
+    local ssh_url=""
+    ssh_url=$(sed -E 's#^(https?|git)://([^/@]+@)?([^/:]+)(:[0-9]+)?/#git@\3:#' <<<"$input_file")
     std_output=$(GIT_TERMINAL_PROMPT=0 LC_ALL=C.UTF-8 \
         git -c "$param" clone -q -- "$ssh_url" "$dir_name" 2>&1)
     exit_code=$?
 
-    # Attempt 2: If the first attempt failed, clone using the original URL.
-    ssh_url=$input_file
-    if ((exit_code != 0)) && [[ "$ssh_url" != "git@"* ]]; then
+    [[ $exit_code -eq 0 ]] && return 0
+
+    # Attempt 2: If SSH failed due to an error, try HTTPS.
+    local https_url=""
+    https_url=$(sed -En '
+        \#^https://#{p;b}
+        s#^(http|ssh|git)://([^/@]+@)?([^/:]+)(:[0-9]+)?/#https://\3/#
+        s#^git@([^:/]+):#https://\1/#
+        s#^https://ssh\.#https://#
+        \#^https://#p
+    ' <<<"$input_file")
+    if [[ -n "$https_url" ]]; then
         std_output=$(GIT_TERMINAL_PROMPT=0 LC_ALL=C.UTF-8 \
-            git -c "$param" clone -q -- "$ssh_url" "$dir_name" 2>&1)
+            git -c "$param" clone -q -- "$https_url" "$dir_name" 2>&1)
         exit_code=$?
     fi
 
@@ -81,7 +86,8 @@ _extract_git_urls() {
         if [[ "$url" != *".git" ]]; then
             # Ignore links that are not repositories.
             [[ "$url" =~ $regex ]] || return
-            url=${BASH_REMATCH[1]}.git
+            # Keep the full path: the repository may be inside subgroups.
+            url=$url.git
         fi
         printf "%s\n" "$url"
     }
