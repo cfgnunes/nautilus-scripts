@@ -175,7 +175,7 @@ _get_command() {
         ["bz"]="bzip2 7za"
         ["bz3"]="bzip3"
         ["br"]="brotli"
-        ["cab"]="cabextract bsdtar"
+        ["cab"]="cabextract 7za"
         ["cpio"]="cpio bsdtar"
         ["dar"]="dar"
         ["deb"]="ar"
