@@ -999,106 +999,106 @@ _main() {
     # IGNORED: Open with/Terminal (synced panes)
 
     # -------------------------------------------------------------------------
-    # SECTION: Rename files
+    # SECTION: Rename
     # -------------------------------------------------------------------------
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test date prefix.txt"
     touch -d "2021-03-04 12:00" "$temp_dir/Test date prefix.txt"
-    __test_script "Rename files/Rename: Add date prefix" "empty" \
+    __test_script "Rename/Rename: Add date prefix" "empty" \
         "2021-03-04 - Test date prefix.txt" \
         "$temp_dir/Test date prefix.txt"
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test-rename.txt"
-    __test_script "Rename files/Rename: Change dashes to spaces" "empty" \
+    __test_script "Rename/Rename: Change dashes to spaces" "empty" \
         "Test rename.txt" "$temp_dir/Test-rename.txt"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test rename.txt"
-    __test_script "Rename files/Rename: Change spaces to dashes" "empty" \
+    __test_script "Rename/Rename: Change spaces to dashes" "empty" \
         "Test-rename.txt" "$temp_dir/Test rename.txt"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Extra Test rename prefixes.txt"
-    __test_script "Rename files/Rename: Remove prefixes" "empty" \
+    __test_script "Rename/Rename: Remove prefixes" "empty" \
         "Test rename prefixes.txt" \
         "$temp_dir/Extra Test rename prefixes.txt"
 
     __test_begin
     echo "Content of 'Test'." \
         >"$temp_dir/(prefix extra) Test rename prefixes2.txt"
-    __test_script "Rename files/Rename: Remove prefixes" "empty" \
+    __test_script "Rename/Rename: Remove prefixes" "empty" \
         "Test rename prefixes2.txt" \
         "$temp_dir/(prefix extra) Test rename prefixes2.txt"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test rename suffixes extra.txt"
-    __test_script "Rename files/Rename: Remove suffixes" "empty" \
+    __test_script "Rename/Rename: Remove suffixes" "empty" \
         "Test rename suffixes.txt" \
         "$temp_dir/Test rename suffixes extra.txt"
 
     __test_begin
     echo "Content of 'Test'." \
         >"$temp_dir/Test rename suffixes2 (suffix extra).txt"
-    __test_script "Rename files/Rename: Remove suffixes" "empty" \
+    __test_script "Rename/Rename: Remove suffixes" "empty" \
         "Test rename suffixes2.txt" \
         "$temp_dir/Test rename suffixes2 (suffix extra).txt"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test rename.txt"
-    __test_script "Rename files/Rename: To lowercase" "empty" \
+    __test_script "Rename/Rename: To lowercase" "empty" \
         "test rename.txt" "$temp_dir/Test rename.txt"
 
     __test_begin
     mkdir -p -- "$temp_dir/Test Rename/Sub Dir"
     echo "Content of 'Test'." >"$temp_dir/Test Rename/Top File.txt"
     echo "Content of 'Test'." >"$temp_dir/Test Rename/Sub Dir/File Name.txt"
-    __test_script "Rename files/Rename: To lowercase (recursive)" "empty" \
+    __test_script "Rename/Rename: To lowercase (recursive)" "empty" \
         "test rename/sub dir/file name.txt" "$temp_dir/Test Rename"
     __check_file_nonempty "$temp_dir/test rename/top file.txt"
     __check_path_missing "$temp_dir/Test Rename"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/test rename.txt"
-    __test_script "Rename files/Rename: To sentence case" "empty" \
+    __test_script "Rename/Rename: To sentence case" "empty" \
         "Test rename.txt" "$temp_dir/test rename.txt"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/test rename.txt"
-    __test_script "Rename files/Rename: To title case" "empty" \
+    __test_script "Rename/Rename: To title case" "empty" \
         "Test Rename.txt" "$temp_dir/test rename.txt"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/o'connor best.mp3"
-    __test_script "Rename files/Rename: To title case" "empty" \
+    __test_script "Rename/Rename: To title case" "empty" \
         "O'Connor Best.mp3" "$temp_dir/o'connor best.mp3"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/d'angelo live.mp3"
-    __test_script "Rename files/Rename: To title case" "empty" \
+    __test_script "Rename/Rename: To title case" "empty" \
         "D'Angelo Live.mp3" "$temp_dir/d'angelo live.mp3"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/part xi.mkv"
-    __test_script "Rename files/Rename: To title case" "empty" \
+    __test_script "Rename/Rename: To title case" "empty" \
         "Part XI.mkv" "$temp_dir/part xi.mkv"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/viagem ao centro da terra.pdf"
-    __test_script "Rename files/Rename: To title case" "empty" \
+    __test_script "Rename/Rename: To title case" "empty" \
         "Viagem ao Centro da Terra.pdf" \
         "$temp_dir/viagem ao centro da terra.pdf"
 
     __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test rename.txt"
-    __test_script "Rename files/Rename: To uppercase" "empty" \
+    __test_script "Rename/Rename: To uppercase" "empty" \
         "TEST RENAME.TXT" "$temp_dir/Test rename.txt"
 
     __test_begin
     mkdir -p -- "$temp_dir/Test Rename/Sub Dir"
     echo "Content of 'Test'." >"$temp_dir/Test Rename/Top File.txt"
     echo "Content of 'Test'." >"$temp_dir/Test Rename/Sub Dir/File Name.txt"
-    __test_script "Rename files/Rename: To uppercase (recursive)" "empty" \
+    __test_script "Rename/Rename: To uppercase (recursive)" "empty" \
         "TEST RENAME/SUB DIR/FILE NAME.TXT" "$temp_dir/Test Rename"
     __check_file_nonempty "$temp_dir/TEST RENAME/TOP FILE.TXT"
     __check_path_missing "$temp_dir/Test Rename"
