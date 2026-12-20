@@ -1483,10 +1483,6 @@ msgid "PDF: Split into single-page PDFs"
 msgstr "PDF: felosztás egyoldalas PDF-ekre"
 
 #: Menu
-msgid "Rename: Add CRC32 prefix"
-msgstr "Átnevezés: CRC32 előtag hozzáadása"
-
-#: Menu
 msgid "Rename: Add date prefix"
 msgstr "Átnevezés: Dátum előtag hozzáadása"
 

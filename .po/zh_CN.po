@@ -1483,10 +1483,6 @@ msgid "PDF: Split into single-page PDFs"
 msgstr "PDF：拆分为单页 PDF"
 
 #: Menu
-msgid "Rename: Add CRC32 prefix"
-msgstr "重命名：添加 CRC32 前缀"
-
-#: Menu
 msgid "Rename: Add date prefix"
 msgstr "重命名：添加日期前缀"
 

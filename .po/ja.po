@@ -1483,10 +1483,6 @@ msgid "PDF: Split into single-page PDFs"
 msgstr "PDF：単一ページごとのPDFに分割"
 
 #: Menu
-msgid "Rename: Add CRC32 prefix"
-msgstr "名前変更：CRC32プレフィックスを追加"
-
-#: Menu
 msgid "Rename: Add date prefix"
 msgstr "名前変更：日付プレフィックスを追加"
 

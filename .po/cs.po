@@ -1483,10 +1483,6 @@ msgid "PDF: Split into single-page PDFs"
 msgstr "PDF: rozdělit na jednostránkové PDF"
 
 #: Menu
-msgid "Rename: Add CRC32 prefix"
-msgstr "Přejmenovat: přidat předponu CRC32"
-
-#: Menu
 msgid "Rename: Add date prefix"
 msgstr "Přejmenovat: přidat předponu s datem"
 

@@ -1483,10 +1483,6 @@ msgid "PDF: Split into single-page PDFs"
 msgstr "PDF: დაყოფა ერთგვერდიან PDF-ებად"
 
 #: Menu
-msgid "Rename: Add CRC32 prefix"
-msgstr "სახელის გადარქმევა: CRC32 პრეფიქსის დამატება"
-
-#: Menu
 msgid "Rename: Add date prefix"
 msgstr "სახელის გადარქმევა: თარიღის პრეფიქსის დამატება"
 
