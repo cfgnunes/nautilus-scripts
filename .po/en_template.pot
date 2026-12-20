@@ -534,7 +534,7 @@ msgid "Open with"
 msgstr ""
 
 #: Menu
-msgid "Rename files"
+msgid "Rename"
 msgstr ""
 
 #: Menu

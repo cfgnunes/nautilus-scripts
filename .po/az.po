@@ -535,8 +535,8 @@ msgid "Open with"
 msgstr "Bununla aç"
 
 #: Menu
-msgid "Rename files"
-msgstr "Faylların adını dəyiş"
+msgid "Rename"
+msgstr "Adını dəyiş"
 
 #: Menu
 msgid "Media: Metadata"

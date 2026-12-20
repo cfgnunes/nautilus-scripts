@@ -535,8 +535,8 @@ msgid "Open with"
 msgstr "გახსნა პროგრამით"
 
 #: Menu
-msgid "Rename files"
-msgstr "ფაილების სახელის გადარქმევა"
+msgid "Rename"
+msgstr "სახელის გადარქმევა"
 
 #: Menu
 msgid "Media: Metadata"

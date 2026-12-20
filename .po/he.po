@@ -535,8 +535,8 @@ msgid "Open with"
 msgstr "פתיחה באמצעות"
 
 #: Menu
-msgid "Rename files"
-msgstr "שינוי שם קבצים"
+msgid "Rename"
+msgstr "שינוי שם"
 
 #: Menu
 msgid "Media: Metadata"
