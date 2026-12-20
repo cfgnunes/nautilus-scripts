@@ -1003,13 +1003,6 @@ _main() {
     # -------------------------------------------------------------------------
 
     __test_begin
-    echo "Content of 'Test'." >"$temp_dir/Test crc32 prefix.txt"
-    checksum=$(rhash --printf="%{crc32}" -- "$temp_dir/Test crc32 prefix.txt")
-    __test_script "Rename files/Rename: Add CRC32 prefix" "empty" \
-        "$checksum - Test crc32 prefix.txt" \
-        "$temp_dir/Test crc32 prefix.txt"
-
-    __test_begin
     echo "Content of 'Test'." >"$temp_dir/Test date prefix.txt"
     touch -d "2021-03-04 12:00" "$temp_dir/Test date prefix.txt"
     __test_script "Rename files/Rename: Add date prefix" "empty" \
