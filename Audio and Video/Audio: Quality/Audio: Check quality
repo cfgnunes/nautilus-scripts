@@ -49,7 +49,7 @@ _main_task() {
     local status=$str_low
 
     # NOTE: 'sinc' filter fails when the band is not below the Nyquist
-    # frequency, and rates up to 40 kHz cannot contain the 19k-20k band.
+    # frequency, and rates up to 40 kHz cannot contain the 19.6k-20k band.
     local sample_rate=""
     sample_rate=$(_run_in_sandbox "$output_dir" "false" \
         soxi -r "$input_file" 2>/dev/null)
@@ -58,36 +58,33 @@ _main_task() {
         return 0
     fi
 
-    # Run the main process.
-    std_output=$(_run_in_sandbox "$output_dir" "false" \
-        sox "$input_file" -n remix 1 sinc "19k-20k" stat 2>&1)
-    _check_output "$?" "$std_output" "$input_file" "" || return 1
-
-    std_output=$(grep --ignore-case "^Mean.*norm" <<<"$std_output")
-    std_output=$(cut -d ":" -f 2 <<<"$std_output")
-    std_output=$(tr -d " " <<<"$std_output")
-
-    status=$str_high
-    if [[ -z "$std_output" ]]; then
-        status=$str_low
-    elif [[ "$std_output" == "0.00000"* ]]; then
-        status=$str_medium
-    fi
-
-    if [[ "$status" == "$str_medium" ]]; then
+    # Measure the RMS level (dBFS) of each band in the first channel. A band
+    # has content if its level is above the threshold, which sits above the
+    # noise floor of the 'sinc' filter and of 16-bit quantization.
+    local threshold="-110"
+    local -a bands=("19.6k-20k" "17k-19k")
+    local band=""
+    local level=""
+    local has_high="false"
+    local has_medium="false"
+    for band in "${bands[@]}"; do
         std_output=$(_run_in_sandbox "$output_dir" "false" \
-            sox "$input_file" -n remix 1 sinc "17k-18k" stat 2>&1)
+            sox "$input_file" -n remix 1 sinc "$band" stats 2>&1)
         _check_output "$?" "$std_output" "$input_file" "" || return 1
-
-        std_output=$(grep --ignore-case "^Mean.*norm" <<<"$std_output")
-        std_output=$(cut -d ":" -f 2 <<<"$std_output")
-        std_output=$(tr -d " " <<<"$std_output")
-
-        if [[ -z "$std_output" ]]; then
-            status=$str_low
-        elif [[ "$std_output" == "0.00000"* ]]; then
-            status=$str_low
+        level=$(awk '/RMS lev dB/ {print $4}' <<<"$std_output")
+        if [[ "$level" =~ ^-?[0-9.]+$ ]] &&
+            awk -v l="$level" -v t="$threshold" 'BEGIN { exit !(l > t) }'; then
+            if [[ "$band" == "19.6k-20k" ]]; then
+                has_high="true"
+                break
+            fi
+            has_medium="true"
         fi
+    done
+    if [[ "$has_high" == "true" ]]; then
+        status=$str_high
+    elif [[ "$has_medium" == "true" ]]; then
+        status=$str_medium
     fi
 
     _storage_text_write "$status$COL_SEP$(_text_remove_pwd "$input_file")"
