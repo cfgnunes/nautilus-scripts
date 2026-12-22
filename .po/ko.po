@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "이미지: 텍스트 인식 (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "이미지: 투명도"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "이미지: 워터마크"
 
@@ -1121,10 +1117,6 @@ msgstr "이미지: 뒤집기 (가로)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "이미지: 뒤집기 (세로)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "이미지: 색조 변형 생성"
 
 #: Menu
 msgid "Image: Optimize PNG"

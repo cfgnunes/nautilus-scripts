@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "छवि: पाठ पहचान (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "छवि: पारदर्शिता"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "छवि: वॉटरमार्क"
 
@@ -1121,10 +1117,6 @@ msgstr "छवि: पलटें (क्षैतिज)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "छवि: पलटें (ऊर्ध्वाधर)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "छवि: रंगत विविधताएँ उत्पन्न करें"
 
 #: Menu
 msgid "Image: Optimize PNG"

@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Şəkil: Mətn tanıma (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Şəkil: Şəffaflıq"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Şəkil: Su nişanı"
 
@@ -1121,10 +1117,6 @@ msgstr "Şəkil: Üfüqi əks etdir"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Şəkil: Şaquli əks etdir"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Şəkil: Rəng çaları variasiyaları yarat"
 
 #: Menu
 msgid "Image: Optimize PNG"

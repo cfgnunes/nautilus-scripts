@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Imagen: Reconocimiento de texto (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Imagen: Transparencia"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Imagen: Marca de agua"
 
@@ -1121,10 +1117,6 @@ msgstr "Imagen: Voltear (horizontal)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Imagen: Voltear (vertical)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Imagen: Generar variaciones de matiz"
 
 #: Menu
 msgid "Image: Optimize PNG"

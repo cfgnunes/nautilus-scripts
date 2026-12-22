@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "画像：テキスト認識 (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "画像：透明度"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "画像：透かし"
 
@@ -1121,10 +1117,6 @@ msgstr "画像：反転 (水平)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "画像：反転 (垂直)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "画像：色調のバリエーションを生成"
 
 #: Menu
 msgid "Image: Optimize PNG"

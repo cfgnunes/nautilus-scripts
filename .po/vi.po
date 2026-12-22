@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Hình ảnh: Nhận diện văn bản (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Hình ảnh: Độ trong suốt"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Hình ảnh: Watermark"
 
@@ -1121,10 +1117,6 @@ msgstr "Hình ảnh: Lật (ngang)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Hình ảnh: Lật (dọc)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Hình ảnh: Tạo các biến thể sắc thái"
 
 #: Menu
 msgid "Image: Optimize PNG"

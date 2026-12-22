@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "תמונה: זיהוי טקסט (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "תמונה: שקיפות"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "תמונה: סימן מים"
 
@@ -1121,10 +1117,6 @@ msgstr "תמונה: היפוך (אופקי)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "תמונה: היפוך (אנכי)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "תמונה: יצירת וריאציות גוון"
 
 #: Menu
 msgid "Image: Optimize PNG"

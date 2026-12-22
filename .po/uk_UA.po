@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Зображення: розпізнавання тексту (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Зображення: прозорість"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Зображення: водяний знак"
 
@@ -1121,10 +1117,6 @@ msgstr "Зображення: віддзеркалити (горизонталь
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Зображення: віддзеркалити (вертикально)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Зображення: створити варіації відтінків"
 
 #: Menu
 msgid "Image: Optimize PNG"

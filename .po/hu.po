@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Kép: szövegfelismerés (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Kép: átlátszóság"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Kép: vízjel"
 
@@ -1121,10 +1117,6 @@ msgstr "Kép: tükrözés (vízszintes)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Kép: tükrözés (függőleges)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Kép: árnyalatváltozatok létrehozása"
 
 #: Menu
 msgid "Image: Optimize PNG"

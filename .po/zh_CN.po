@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "图像：文字识别（OCR）"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "图像：透明度"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "图像：水印"
 
@@ -1121,10 +1117,6 @@ msgstr "图像：翻转（水平）"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "图像：翻转（垂直）"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "图像：生成色调变体"
 
 #: Menu
 msgid "Image: Optimize PNG"

@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Beeld: Teksherkenning (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Beeld: Deursigtigheid"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Beeld: Watermerk"
 
@@ -1121,10 +1117,6 @@ msgstr "Beeld: Keer om (horisontaal)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Beeld: Keer om (vertikaal)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Beeld: Genereer skakeringsvariasies"
 
 #: Menu
 msgid "Image: Optimize PNG"

@@ -611,10 +611,6 @@ msgid "Image: Text recognition (OCR)"
 msgstr "Görüntü: Metin tanıma (OCR)"
 
 #: Menu
-msgid "Image: Transparency"
-msgstr "Görüntü: Şeffaflık"
-
-#: Menu
 msgid "Image: Watermark"
 msgstr "Görüntü: Filigran"
 
@@ -1121,10 +1117,6 @@ msgstr "Görüntü: Çevir (yatay)"
 #: Menu
 msgid "Image: Flip (vertical)"
 msgstr "Görüntü: Çevir (dikey)"
-
-#: Menu
-msgid "Image: Generate hue variations"
-msgstr "Görüntü: Ton varyasyonları oluştur"
 
 #: Menu
 msgid "Image: Optimize PNG"
