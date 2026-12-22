@@ -926,13 +926,13 @@ _main() {
     # IGNORED: Image/Image: Text recognition (OCR)/Image: Perform OCR (Spanish)
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Transparency/Image: Alpha to black|Test image (bg black).png" \
-        "Image/Image: Transparency/Image: Alpha to magenta|Test image (bg magenta).png" \
-        "Image/Image: Transparency/Image: Alpha to white|Test image (bg white).png" \
-        "Image/Image: Transparency/Image: Background to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Color black to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Color magenta to alpha|Test image (alpha).png" \
-        "Image/Image: Transparency/Image: Color white to alpha|Test image (alpha).png"
+        "Image/Image: Color/Image: Alpha to black|Test image (bg black).png" \
+        "Image/Image: Color/Image: Alpha to magenta|Test image (bg magenta).png" \
+        "Image/Image: Color/Image: Alpha to white|Test image (bg white).png" \
+        "Image/Image: Color/Image: Background to alpha|Test image (alpha).png" \
+        "Image/Image: Color/Image: Color black to alpha|Test image (alpha).png" \
+        "Image/Image: Color/Image: Color magenta to alpha|Test image (alpha).png" \
+        "Image/Image: Color/Image: Color white to alpha|Test image (alpha).png"
 
     # IGNORED: Image/Image: Watermark/Image: Add watermark (center)
     # IGNORED: Image/Image: Watermark/Image: Add watermark (north)
