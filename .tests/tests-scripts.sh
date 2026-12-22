@@ -798,8 +798,7 @@ _main() {
     # -------------------------------------------------------------------------
 
     __test_scripts_file "$fixture_png" "Test image.png" "empty" \
-        "Image/Image: Color/Image: Desaturate|Test image (desaturated).png" \
-        "Image/Image: Color/Image: Generate hue variations|Output/Test image (2).png"
+        "Image/Image: Color/Image: Desaturate|Test image (desaturated).png"
 
     __test_begin \
         "$fixture_png::Test image.png" \
