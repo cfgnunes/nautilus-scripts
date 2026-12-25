@@ -51,10 +51,10 @@ _create_links() {
     # Delete only the files that still have the old date.
     find "$dst_dir" -type l ! -newermt '@1' -delete 2>/dev/null
 
-    # Remove broken symlinks left by a previous install.
+    # Remove broken symlinks.
     find "$dst_dir" -type l -xtype l -delete 2>/dev/null
 
-    # Remove empty directories left by a previous install.
+    # Remove empty directories.
     find "$dst_dir" -type d -empty -delete 2>/dev/null
 
     # Move shared files to the parent directory if a sub-category is used.
