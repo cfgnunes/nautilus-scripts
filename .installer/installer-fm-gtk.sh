@@ -49,10 +49,10 @@ _create_links() {
         "${IGNORE_FIND_PATHS[@]}" -print0 2>/dev/null)
 
     # Delete only the files that still have the old date.
-    find "$dst_dir" -type l -lname "$INSTALL_DIR/*" ! -newermt '@1' -delete 2>/dev/null
+    find "$dst_dir" -type l ! -newermt '@1' -delete 2>/dev/null
 
     # Remove broken symlinks left by a previous install.
-    find "$dst_dir" -type l -xtype l -lname "$INSTALL_DIR/*" -delete 2>/dev/null
+    find "$dst_dir" -type l -xtype l -delete 2>/dev/null
 
     # Remove empty directories left by a previous install.
     find "$dst_dir" -type d -empty -delete 2>/dev/null
