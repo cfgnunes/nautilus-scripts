@@ -17,7 +17,7 @@ _create_links() {
     # Files from an old installer:
     # Reset the modification timestamp, to mark the files as "old".
     find "$dst_dir" -type l -lname "$HOME/.local/share/scripts/*" \
-        ! -name '[0-9]*' -exec touch -h -d '@0' -- {} +
+        -exec touch -h -d '@0' -- {} +
 
     ln -sfn -- "$INSTALL_DIR/.po" "$dst_dir/.po"
 
