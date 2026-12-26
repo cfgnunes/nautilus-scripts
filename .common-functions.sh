@@ -2519,6 +2519,56 @@ _display_input_text_box() {
     printf "%s" "$input"
 }
 
+# Function: _display_input_scale
+#
+# Description:
+#   This function displays a scale (slider) dialog (GUI or terminal) to request
+#   a numeric value from the user.
+#
+# Parameters:
+#   $1 (message): The message or prompt to display to the user.
+#   $2 (default_value): Optional. Initial value of the scale. Default: 0.
+#   $3 (min_value): Optional. Minimum value of the scale. Default: 0.
+#   $4 (max_value): Optional. Maximum value of the scale. Default: 100.
+_display_input_scale() {
+    local message=$1
+    local default_value=${2:-0}
+    local min_value=${3:-0}
+    local max_value=${4:-100}
+    local input=""
+
+    local btn_ok=""
+    btn_ok="$(_i18n 'OK')"
+    local btn_cancel=""
+    btn_cancel="$(_i18n 'Cancel')"
+
+    _wait_box_lock
+    if ! _is_gui_session; then
+        if [[ "${DEBUG:-}" != "true" ]]; then
+            echo -e -n "$MSG_INFO $message " >&2
+            read -r input </dev/tty
+            echo >&2
+        fi
+    elif _command_exists "zenity"; then
+        input=$(zenity --title="$(_get_script_name)" \
+            --width="$GUI_INFO_WIDTH" --text="$message" \
+            --cancel-label="${btn_cancel}" --ok-label="${btn_ok}" \
+            --scale --value="$default_value" \
+            --min-value="$min_value" --max-value="$max_value" \
+            2>/dev/null) || _exit_script
+    elif _command_exists "yad"; then
+        input=$(yad --title="$(_get_script_name)" --center \
+            --width="$GUI_INFO_WIDTH" --text="$message" \
+            --button="${btn_cancel}:1" --button="${btn_ok}:0" \
+            --scale --value="$default_value" \
+            --min-value="$min_value" --max-value="$max_value" \
+            2>/dev/null) || _exit_script
+    fi
+    _wait_box_unlock
+
+    printf "%s" "$input"
+}
+
 # Function: _display_password_box
 #
 # Description:
