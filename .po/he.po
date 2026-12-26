@@ -1794,11 +1794,11 @@ msgstr "הסקריפטים כבר מעודכנים."
 msgid "The scripts will be updated."
 msgstr "הסקריפטים יעודכנו."
 
-msgid "Current version:"
-msgstr "גרסה נוכחית:"
+msgid "Version (installed):"
+msgstr "גרסה (מותקנת):"
 
-msgid "Latest version:"
-msgstr "גרסה אחרונה:"
+msgid "Version (available):"
+msgstr "גרסה (זמינה):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "הסקריפטים מתעדכנים. נא להמתין..."

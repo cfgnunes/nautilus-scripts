@@ -1794,11 +1794,11 @@ msgstr "Die skripte is reeds op datum."
 msgid "The scripts will be updated."
 msgstr "Die skripte sal opgedateer word."
 
-msgid "Current version:"
-msgstr "Huidige weergawe:"
+msgid "Version (installed):"
+msgstr "Weergawe (geïnstalleer):"
 
-msgid "Latest version:"
-msgstr "Nuutste weergawe:"
+msgid "Version (available):"
+msgstr "Weergawe (beskikbaar):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Dateer die skripte op. Wag asseblief..."

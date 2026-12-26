@@ -1794,11 +1794,11 @@ msgstr "Scripturile sunt deja actualizate."
 msgid "The scripts will be updated."
 msgstr "Scripturile vor fi actualizate."
 
-msgid "Current version:"
-msgstr "Versiunea curentă:"
+msgid "Version (installed):"
+msgstr "Versiune (instalată):"
 
-msgid "Latest version:"
-msgstr "Cea mai recentă versiune:"
+msgid "Version (available):"
+msgstr "Versiune (disponibilă):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Se actualizează scripturile. Vă rugăm să așteptați..."

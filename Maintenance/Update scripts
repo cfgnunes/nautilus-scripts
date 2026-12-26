@@ -57,11 +57,11 @@ _main() {
     msg="$(_i18n 'The scripts will be updated.')"
     if [[ -n "$installed_version" ]]; then
         msg+="\n"
-        msg+="$(_i18n 'Current version:') $installed_version"
+        msg+="$(_i18n 'Version (installed):') $installed_version"
     fi
     if [[ -n "$latest_version" ]]; then
         msg+="\n"
-        msg+="$(_i18n 'Latest version:') $latest_version"
+        msg+="$(_i18n 'Version (available):') $latest_version"
     fi
     msg+="\n\n"
     msg+="$(_i18n 'Would you like to continue?')"

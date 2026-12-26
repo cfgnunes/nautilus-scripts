@@ -1794,11 +1794,11 @@ msgstr "De scripts zijn al up-to-date."
 msgid "The scripts will be updated."
 msgstr "De scripts worden bijgewerkt."
 
-msgid "Current version:"
-msgstr "Huidige versie:"
+msgid "Version (installed):"
+msgstr "Versie (geïnstalleerd):"
 
-msgid "Latest version:"
-msgstr "Nieuwste versie:"
+msgid "Version (available):"
+msgstr "Versie (beschikbaar):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Bezig met bijwerken van de scripts. Een ogenblik geduld..."

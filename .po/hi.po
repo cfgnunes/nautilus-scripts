@@ -1794,11 +1794,11 @@ msgstr "स्क्रिप्ट पहले से अप-टू-डेट 
 msgid "The scripts will be updated."
 msgstr "स्क्रिप्ट अपडेट की जाएँगी।"
 
-msgid "Current version:"
-msgstr "वर्तमान संस्करण:"
+msgid "Version (installed):"
+msgstr "संस्करण (स्थापित):"
 
-msgid "Latest version:"
-msgstr "नवीनतम संस्करण:"
+msgid "Version (available):"
+msgstr "संस्करण (उपलब्ध):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "स्क्रिप्ट अपडेट कर रहा है। कृपया प्रतीक्षा करें..."

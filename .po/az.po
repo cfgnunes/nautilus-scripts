@@ -1794,11 +1794,11 @@ msgstr "Skriptlər artıq günceldir."
 msgid "The scripts will be updated."
 msgstr "Skriptlər yenilənəcək."
 
-msgid "Current version:"
-msgstr "Cari versiya:"
+msgid "Version (installed):"
+msgstr "Versiya (quraşdırılmış):"
 
-msgid "Latest version:"
-msgstr "Son versiya:"
+msgid "Version (available):"
+msgstr "Versiya (mövcud):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Skriptlər yenilənir. Zəhmət olmasa gözləyin..."

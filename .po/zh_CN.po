@@ -1794,11 +1794,11 @@ msgstr "脚本已是最新版本。"
 msgid "The scripts will be updated."
 msgstr "脚本将被更新。"
 
-msgid "Current version:"
-msgstr "当前版本："
+msgid "Version (installed):"
+msgstr "版本（已安装）："
 
-msgid "Latest version:"
-msgstr "最新版本："
+msgid "Version (available):"
+msgstr "版本（可用）："
 
 msgid "Updating the scripts. Please wait..."
 msgstr "正在更新脚本，请稍候..."

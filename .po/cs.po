@@ -1794,11 +1794,11 @@ msgstr "Skripty jsou již aktuální."
 msgid "The scripts will be updated."
 msgstr "Skripty budou aktualizovány."
 
-msgid "Current version:"
-msgstr "Aktuální verze:"
+msgid "Version (installed):"
+msgstr "Verze (nainstalovaná):"
 
-msgid "Latest version:"
-msgstr "Nejnovější verze:"
+msgid "Version (available):"
+msgstr "Verze (dostupná):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Aktualizace skriptů. Čekejte prosím..."

@@ -1793,10 +1793,10 @@ msgstr ""
 msgid "The scripts will be updated."
 msgstr ""
 
-msgid "Current version:"
+msgid "Version (installed):"
 msgstr ""
 
-msgid "Latest version:"
+msgid "Version (available):"
 msgstr ""
 
 msgid "Updating the scripts. Please wait..."

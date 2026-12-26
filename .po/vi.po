@@ -1794,11 +1794,11 @@ msgstr "Các script đã được cập nhật."
 msgid "The scripts will be updated."
 msgstr "Các script sẽ được cập nhật."
 
-msgid "Current version:"
-msgstr "Phiên bản hiện tại:"
+msgid "Version (installed):"
+msgstr "Phiên bản (đã cài đặt):"
 
-msgid "Latest version:"
-msgstr "Phiên bản mới nhất:"
+msgid "Version (available):"
+msgstr "Phiên bản (khả dụng):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Đang cập nhật các script. Vui lòng đợi..."

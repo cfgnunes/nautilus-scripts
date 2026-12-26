@@ -1794,11 +1794,11 @@ msgstr "Скрипты уже обновлены."
 msgid "The scripts will be updated."
 msgstr "Скрипты будут обновлены."
 
-msgid "Current version:"
-msgstr "Текущая версия:"
+msgid "Version (installed):"
+msgstr "Версия (установленная):"
 
-msgid "Latest version:"
-msgstr "Последняя версия:"
+msgid "Version (available):"
+msgstr "Версия (доступна):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Обновление скриптов. Пожалуйста, подождите..."

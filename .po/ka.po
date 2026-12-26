@@ -1794,11 +1794,11 @@ msgstr "სკრიპტები უკვე განახლებულ�
 msgid "The scripts will be updated."
 msgstr "სკრიპტები განახლდება."
 
-msgid "Current version:"
-msgstr "მიმდინარე ვერსია:"
+msgid "Version (installed):"
+msgstr "ვერსია (დაყენებული):"
 
-msgid "Latest version:"
-msgstr "უახლესი ვერსია:"
+msgid "Version (available):"
+msgstr "ვერსია (ხელმისაწვდომი):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "მიმდინარეობს სკრიპტების განახლება. გთხოვთ, დაელოდოთ..."

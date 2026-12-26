@@ -1794,11 +1794,11 @@ msgstr "스크립트가 이미 최신 버전입니다."
 msgid "The scripts will be updated."
 msgstr "스크립트가 업데이트됩니다."
 
-msgid "Current version:"
-msgstr "현재 버전:"
+msgid "Version (installed):"
+msgstr "버전 (설치됨):"
 
-msgid "Latest version:"
-msgstr "최신 버전:"
+msgid "Version (available):"
+msgstr "버전 (사용 가능):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "스크립트를 업데이트하는 중입니다. 잠시만 기다려 주십시오..."

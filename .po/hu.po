@@ -1794,11 +1794,11 @@ msgstr "A szkriptek már naprakészek."
 msgid "The scripts will be updated."
 msgstr "A szkriptek frissítve lesznek."
 
-msgid "Current version:"
-msgstr "Jelenlegi verzió:"
+msgid "Version (installed):"
+msgstr "Verzió (telepítve):"
 
-msgid "Latest version:"
-msgstr "Legújabb verzió:"
+msgid "Version (available):"
+msgstr "Verzió (elérhető):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "A szkriptek frissítése. Kérjük, várjon..."

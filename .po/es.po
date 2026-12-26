@@ -1794,11 +1794,11 @@ msgstr "Los scripts ya están actualizados."
 msgid "The scripts will be updated."
 msgstr "Los scripts serán actualizados."
 
-msgid "Current version:"
-msgstr "Versión actual:"
+msgid "Version (installed):"
+msgstr "Versión (instalada):"
 
-msgid "Latest version:"
-msgstr "Última versión:"
+msgid "Version (available):"
+msgstr "Versión (disponible):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Actualizando los scripts. Por favor, espere..."

@@ -1794,11 +1794,11 @@ msgstr "Betikler zaten güncel."
 msgid "The scripts will be updated."
 msgstr "Betikler güncellenecek."
 
-msgid "Current version:"
-msgstr "Geçerli sürüm:"
+msgid "Version (installed):"
+msgstr "Sürüm (kurulu):"
 
-msgid "Latest version:"
-msgstr "En son sürüm:"
+msgid "Version (available):"
+msgstr "Sürüm (kullanılabilir):"
 
 msgid "Updating the scripts. Please wait..."
 msgstr "Betikler güncelleniyor. Lütfen bekleyin..."
