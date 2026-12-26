@@ -28,7 +28,7 @@ set -u
 
 APP_FULL_NAME="Enhanced File Manager Actions"
 APP_NAME="nautilus-scripts"
-APP_VERSION="35.2.1"
+APP_VERSION="35.3"
 
 # Use the home directory from the passwd database if '$HOME' is undefined.
 HOME=${HOME:-$(eval echo ~)}
