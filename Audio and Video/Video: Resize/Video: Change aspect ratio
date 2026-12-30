@@ -55,6 +55,7 @@ _main_task() {
     std_output=$(_run_in_sandbox "$output_dir" "false" \
         ffmpeg -hide_banner -y \
         -i "$input_file" \
+        -map_metadata 0 \
         -map 0 \
         -c copy \
         -aspect "$TASK_USER_INPUT" \
