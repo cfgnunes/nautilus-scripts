@@ -423,6 +423,18 @@ _main() {
         "Audio and Video/Video: Convert/Video: Convert to MP4|Test video (2).mp4" \
         "Audio and Video/Video: Convert/Video: Convert to WebM|Test video.webm"
 
+    # Remux a dated copy so the test also works with cached, undated fixtures.
+    __test_begin
+    ffmpeg -hide_banner -y -i "$fixture_mp4" -c copy \
+        -metadata creation_time=2020-01-02T03:04:05Z \
+        -- "$temp_dir/Dated video.mp4" &>/dev/null
+    __test_script "Audio and Video/Video: Convert/Video: Convert to MKV" \
+        "empty" "Dated video.mkv" "$temp_dir/Dated video.mp4"
+    ffprobe -v error -show_entries format_tags=creation_time \
+        -of default=noprint_wrappers=1:nokey=1 "$temp_dir/Dated video.mkv" |
+        grep -F "2020-01-02T03:04:05" >"$temp_dir/creation_time.txt"
+    __check_file_nonempty "$temp_dir/creation_time.txt"
+
     __test_scripts_file "$fixture_mp4" "Test video.mp4" "empty" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (horizontal)|Test video (flipped-h).mp4" \
         "Audio and Video/Video: Flip, Rotate/Video: Flip (vertical)|Test video (flipped-v).mp4" \

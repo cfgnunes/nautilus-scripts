@@ -54,6 +54,7 @@ _main_task() {
     std_output=$(_run_in_sandbox "$output_dir" "false" \
         ffmpeg -hide_banner -y \
         -i "$input_file" \
+        -map_metadata 0 \
         -filter:v "setpts=PTS/$TASK_USER_INPUT" \
         -filter:a "atempo=$TASK_USER_INPUT" \
         -- "$output_file" 2>&1)
